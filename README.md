@@ -6,7 +6,29 @@ Complete bilingual (**Khmer & English**) Human Resources Management System style
 
 - **Interactive UI Preview:** https://gitechcode.github.io/hr-system-sokha/
   - Includes **Dashboard**, **Live Office Floor (Radar)**, **Scan Check-In Kiosk**, and **Staff Mobile App**.
-  - *Note:* GitHub Pages hosts static HTML/CSS/JS only (it cannot run PHP/Laravel/SQLite directly). For the live backend with database persistence, Excel exports, payroll, and auth, run locally or deploy to Render / Railway / Fly.io / PHP hosting.
+  - *Note:* GitHub Pages hosts static HTML/CSS/JS only (it cannot run PHP/Laravel/SQLite directly).
+
+## Free Full-Stack Hosting (Alwaysdata — PHP 8.2+ & SQLite/MySQL)
+
+1. Register a free account at https://www.alwaysdata.com/en/register/ (choose **Free 100 MB** plan).
+2. In Alwaysdata Admin:
+   - **Environment → PHP:** select **PHP 8.3** (or **8.2**).
+   - **Remote access → SSH:** enable SSH / password or key login.
+3. Connect via SSH and run:
+   ```bash
+   git clone https://github.com/Gitechcode/hr-system-sokha.git ~/www/hr-system-sokha
+   cd ~/www/hr-system-sokha
+   bash deploy/alwaysdata.sh https://YOUR-NAME.alwaysdata.net
+   ```
+4. In Alwaysdata Admin → **Web → Sites → Edit** your default site:
+   - Set **Type** to `PHP`
+   - Set **Working directory / Root directory** to `/www/hr-system-sokha/public`
+   - Save and open `https://YOUR-NAME.alwaysdata.net`!
+
+To update later after pushing new code to GitHub:
+```bash
+cd ~/www/hr-system-sokha && git pull && bash deploy/alwaysdata.sh https://YOUR-NAME.alwaysdata.net
+```
 
 ## Quick Start
 
