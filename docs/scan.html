@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attendance Check-In | Sokha HR Company</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --ink: #1f2933;
+      --ink-secondary: #495057;
+      --ink-muted: #6c757d;
+      --line: #dee2e6;
+      --line-subtle: #f1f5f9;
+      /* Exact Sokha HR Brand Palette */
+      --b-blue: #0070b8;
+      --b-sky: #2f96e2;
+      --b-green: #0d8a3e;
+      --b-yellow: #f5c000;
+      --b-red: #db3b48;
+      --b-slate: #6c757d;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(#d5dfe9 1px, transparent 1px);
+      background-size: 18px 18px;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", "Noto Sans Khmer", "Khmer OS Battambang", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .khmer {
+      font-family: "Noto Sans Khmer", "Khmer OS Battambang", "Khmer Sangam MN", -apple-system, sans-serif;
+    }
+
+    /* Minimal Top Navigation */
+    .topbar {
+      height: 60px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--b-blue);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sep { color: #cbd5e1; font-weight: 400; }
+    .brand-sub { color: var(--b-blue); font-weight: 600; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--line-subtle);
+      color: var(--ink);
+    }
+
+    .nav-link-outline {
+      border-color: var(--b-blue);
+      background: var(--b-blue);
+      color: #fff;
+    }
+    .nav-link-outline:hover { background: #005d99; color: #fff; }
+
+    /* Main Workspace */
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 3.5rem;
+    }
+
+    /* Toast Feedback Banner */
+    .toast {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      font-size: 0.88rem;
+      border: 1px solid transparent;
+    }
+    .toast-ok { background: #eef9f2; border-color: #a7dfbc; color: var(--b-green); }
+    .toast-warn { background: #fdf0f1; border-color: #f3c1c6; color: var(--b-red); }
+    .toast strong { font-weight: 600; }
+
+    /* Asymmetric Calm 2-Column Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    /* Left Hero Clock */
+    .clock-block {
+      margin-bottom: 1.75rem;
+    }
+
+    .live-clock {
+      font-size: 3.1rem;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .live-clock .sec {
+      color: var(--b-blue);
+      font-weight: 500;
+      font-size: 2rem;
+      margin-inline-start: 0.15rem;
+    }
+
+    .live-date {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      margin-top: 0.5rem;
+    }
+
+    .summary-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 0.95rem;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .summary-sep { color: #d1d5db; }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .dot-emerald { background: var(--b-green); }
+    .dot-blue { background: var(--b-blue); }
+    .dot-rose { background: var(--b-red); }
+    .dot-gray { background: var(--b-slate); }
+
+    /* Branded Primary Kiosk Card (distinct from Dashboard!) */
+    .terminal-card {
+      background: var(--surface);
+      border: 1px solid #dbe4ee;
+      border-top: 3.5px solid var(--b-blue);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.55rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    /* Segmented Pill Control */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 999px;
+      margin-bottom: 1.35rem;
+    }
+
+    .seg-btn {
+      padding: 0.45rem 0.5rem;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-secondary);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .seg-btn[aria-selected="true"] {
+      background: var(--b-blue);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0, 112, 184, 0.25);
+    }
+
+    /* Form Controls */
+    .field { margin-bottom: 1.15rem; }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .label-hint {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .select,
+    .code-input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .select {
+      padding: 0.6rem 0.8rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .code-input {
+      padding: 0.78rem 0.95rem 0.78rem 2.55rem;
+      font-size: 1.12rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .code-input::placeholder { color: #d1d5db; font-weight: 500; }
+
+    .select:focus,
+    .code-input:focus {
+      outline: none;
+      border-color: var(--b-blue);
+      box-shadow: 0 0 0 3px rgba(0, 112, 184, 0.14);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      inset-inline-start: 0.85rem;
+      color: var(--b-blue);
+      pointer-events: none;
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 0.2rem;
+      padding: 0.78rem 1rem;
+      border: 0;
+      border-radius: 999px;
+      background: var(--b-green);
+      color: #fff;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.14s ease, transform 0.08s ease;
+      box-shadow: 0 4px 12px rgba(13, 138, 62, 0.22);
+    }
+    .btn-primary:hover { opacity: 0.93; }
+    .btn-primary:active { transform: scale(0.99); }
+
+    .cam-btn {
+      width: 100%;
+      margin-top: 0.65rem;
+      padding: 0.62rem 0.75rem;
+      border: 1px solid #b8d8f2;
+      border-radius: 999px;
+      background: #eff7fd;
+      color: var(--b-blue);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .cam-btn:hover { background: #dff0fc; color: #005892; }
+
+    .viewfinder {
+      display: none;
+      margin-top: 0.75rem;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--line);
+    }
+    .viewfinder video { width: 100%; max-height: 220px; display: block; object-fit: cover; }
+
+    /* Quiet Branded Mobile QR Card Underneath */
+    .qr-footer {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.15rem;
+      padding: 0.9rem 1rem;
+      background: var(--surface);
+      border: 1px solid #dbe4ee;
+      border-left: 4px solid var(--b-yellow);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .qr-box {
+      width: 68px;
+      height: 68px;
+      padding: 4px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .qr-box img { width: 100%; height: 100%; display: block; }
+
+    .qr-copy {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+    .qr-copy strong { color: var(--ink); font-weight: 700; display: block; }
+    .qr-copy a {
+      color: var(--b-blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .qr-copy a:hover { text-decoration: underline; }
+
+    /* Right Column: Branded Floating Activity Feed Card */
+    .feed-panel {
+      background: var(--surface);
+      border: 1px solid #dbe4ee;
+      border-top: 3.5px solid var(--b-green);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .feed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .feed-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .count-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--b-green);
+      background: rgba(13, 138, 62, 0.12);
+      padding: 0.12rem 0.52rem;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .search-input {
+      width: 210px;
+      padding: 0.38rem 0.78rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      background: #f8fafc;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.82rem;
+    }
+    .search-input::placeholder { color: var(--ink-muted); }
+    .search-input:focus { outline: none; border-color: var(--b-blue); }
+
+    .feed-list {
+      max-height: 560px;
+      overflow-y: auto;
+    }
+
+    .feed-row {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.78rem 0.35rem;
+      border-bottom: 1px solid var(--line-subtle);
+      transition: background 0.12s ease;
+    }
+    .feed-row:hover {
+      background: #f8fafc;
+      border-radius: 8px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: #eef4fa;
+      color: var(--b-blue);
+      border: 2px solid var(--b-blue);
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .avatar.av-early { background: #eef9f2; color: var(--b-green); border-color: var(--b-green); }
+    .avatar.av-late { background: #fdf0f1; color: var(--b-red); border-color: var(--b-red); }
+
+    .row-main { flex: 1; min-width: 0; }
+
+    .row-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .row-sub {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 0.1rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .row-times {
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-main {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.45rem;
+    }
+
+    .time-out {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-top: 0.1rem;
+    }
+
+    .status-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .st-early { color: var(--b-green); font-weight: 600; }
+    .st-good { color: var(--b-blue); font-weight: 600; }
+    .st-late { color: var(--b-red); font-weight: 600; }
+
+    .empty {
+      padding: 3rem 1rem;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .page { padding: 2rem 1.25rem; }
+      .search-input { width: 150px; }
+    }
+
+    @media (max-width: 520px) {
+      .live-clock { font-size: 2.4rem; }
+      .live-clock .sec { font-size: 1.5rem; }
+      .brand-sep, .brand-sub { display: none; }
+      .feed-header { flex-wrap: wrap; }
+      .search-input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./scan.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">HR</span>
+        <span>Sokha HR Company</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Attendance</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Quick links">
+        <button type="button" id="sound-toggle" class="nav-link" aria-pressed="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--b-blue)" stroke-width="2.2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <span id="sound-label">Sound on</span>
+        </button>
+        <a href="./staff.html" class="nav-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--b-green)" stroke-width="2.2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span>Staff App</span>
+        </a>
+        <a href="./dashboard.html" class="nav-link nav-link-outline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    
+    
+    <div class="layout">
+      <!-- Left: Calm Clock + Focused Scan Card -->
+      <section aria-label="Check-in terminal">
+        <div class="clock-block">
+          <div class="live-clock" aria-live="off">
+            <span id="clock-hm">--:--</span><span id="clock-sec" class="sec">:--</span>
+          </div>
+          <div id="live-date" class="live-date">Thursday, 31 December 2026</div>
+          <div class="summary-line">
+            <span class="summary-item"><span class="dot dot-emerald"></span><strong>2</strong> / 20 checked in</span>
+            <span class="summary-sep">·</span>
+            <span class="summary-item"><span class="dot dot-blue"></span>0 on time</span>
+            <span class="summary-sep">·</span>
+            <span class="summary-item"><span class="dot dot-rose"></span>2 late</span>
+          </div>
+        </div>
+
+        <div class="terminal-card">
+          <form id="scan-form" method="POST" action="./scan.html/submit">
+            <input type="hidden" name="_token" value="Zz2mI7W1GmbUlZSlz4BTcYsldMVCx1OrVIynhrgH" autocomplete="off">            <input type="hidden" id="scan-method" name="method" value="kiosk_code">
+            <input type="hidden" id="scan-mode" name="mode" value="auto">
+
+            <div class="segmented" role="tablist" aria-label="Scan mode">
+              <button type="button" class="seg-btn" data-mode="auto" role="tab" aria-selected="true">Auto</button>
+              <button type="button" class="seg-btn" data-mode="check_in" role="tab" aria-selected="false">Check in</button>
+              <button type="button" class="seg-btn" data-mode="check_out" role="tab" aria-selected="false">Check out</button>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="kiosk-shift" class="khmer">Shift · វេនការងារ</label>
+                <span class="label-hint">Late auto-calculated</span>
+              </div>
+              <select id="kiosk-shift" name="shift_id" class="select khmer">
+                                  <option value="1" selected>
+                    Morning Shift (8AM–5PM) · 08:00 – 17:00
+                  </option>
+                                  <option value="4" >
+                    Flexible / Open Hours · Flexible / បត់បែន
+                  </option>
+                                  <option value="2" >
+                    Mid Shift (10AM–7PM) · 10:00 – 19:00
+                  </option>
+                                  <option value="3" >
+                    Afternoon Shift (1PM–10PM) · 13:00 – 22:00
+                  </option>
+                              </select>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="employee_code" class="khmer">Employee ID or QR · អត្តលេខ</label>
+                <span class="label-hint">Enter to submit</span>
+              </div>
+              <div class="input-wrap">
+                <svg class="input-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+                <input type="text" id="employee_code" name="employee_code" list="employee-codes-list" class="code-input" placeholder="EMP-001" required autofocus autocomplete="off">
+                <datalist id="employee-codes-list">
+                                      <option value="EMP-001">SRENG SREYNATH</option>
+                                      <option value="EMP-002">MORM SOKCHEA</option>
+                                      <option value="EMP-003">LONG THANNAT</option>
+                                      <option value="EMP-004">CHAN DARA</option>
+                                      <option value="EMP-005">SREY LEAK</option>
+                                      <option value="EMP-006">VANNA PISETH</option>
+                                      <option value="EMP-007">RITHY SOVANN</option>
+                                      <option value="EMP-008">BOPHA KIM</option>
+                                      <option value="EMP-009">CHEA RATTANA</option>
+                                      <option value="EMP-010">MEAS SOKHA</option>
+                                      <option value="EMP-011">NEANG SOPHEAP</option>
+                                      <option value="EMP-012">HENG VIRAK</option>
+                                      <option value="EMP-013">KIM SREYNEANG</option>
+                                      <option value="EMP-014">PHAN BUNTHOEUN</option>
+                                      <option value="EMP-015">SOK CHANDY</option>
+                                      <option value="EMP-016">OUK SAMNANG</option>
+                                      <option value="EMP-017">LENG MALY</option>
+                                      <option value="EMP-018">LY SOPHANITH</option>
+                                      <option value="EMP-019">MOTH PUTUTDOM</option>
+                                      <option value="EMP-020">YOU SEA</option>
+                                  </datalist>
+              </div>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn-primary">Check in / out</button>
+
+            <button type="button" id="start-camera-btn" class="cam-btn">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              <span class="khmer">Scan with camera · ស្កេនតាមកាមេរ៉ា</span>
+            </button>
+            <button type="button" id="stop-camera-btn" class="cam-btn" style="display:none; color:#dc2626; border-color:#fecaca;">Stop camera</button>
+
+            <div id="camera-status" style="font-size:0.76rem; color:#6b7280; text-align:center; margin-top:0.45rem;"></div>
+            <div id="camera-box" class="viewfinder">
+              <video id="camera-video" playsinline muted></video>
+            </div>
+          </form>
+        </div>
+
+        <div class="qr-footer">
+          <div class="qr-box">
+            <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJxci1zdmcgcXJjb2RlIiB2aWV3Qm94PSIwIDAgMzcgMzciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KPHBhdGggY2xhc3M9InFyLWRhdGEgbGlnaHQgcXJjb2RlIiBmaWxsPSIjZmZmIiBkPSJNMTQgNCBoMSB2MSBoLTFaIE0xNSA0IGgxIHYxIGgtMVogTTE4IDQgaDEgdjEgaC0xWiBNMTkgNCBoMSB2MSBoLTFaIE0yMSA0IGgxIHYxIGgtMVogTTIyIDQgaDEgdjEgaC0xWiBNMjQgNCBoMSB2MSBoLTFaIE0xMyA1IGgxIHYxIGgtMVogTTE3IDUgaDEgdjEgaC0xWiBNMjEgNSBoMSB2MSBoLTFaIE0yMiA1IGgxIHYxIGgtMVogTTE1IDYgaDEgdjEgaC0xWiBNMTkgNiBoMSB2MSBoLTFaIE0yMSA2IGgxIHYxIGgtMVogTTIyIDYgaDEgdjEgaC0xWiBNMjQgNiBoMSB2MSBoLTFaIE0xNiA3IGgxIHYxIGgtMVogTTIwIDcgaDEgdjEgaC0xWiBNMjEgNyBoMSB2MSBoLTFaIE0yMyA3IGgxIHYxIGgtMVogTTEzIDggaDEgdjEgaC0xWiBNMTUgOCBoMSB2MSBoLTFaIE0xNiA4IGgxIHYxIGgtMVogTTE3IDggaDEgdjEgaC0xWiBNMTkgOCBoMSB2MSBoLTFaIE0yMCA4IGgxIHYxIGgtMVogTTE0IDkgaDEgdjEgaC0xWiBNMTUgOSBoMSB2MSBoLTFaIE0xNiA5IGgxIHYxIGgtMVogTTE4IDkgaDEgdjEgaC0xWiBNMTkgOSBoMSB2MSBoLTFaIE0yMCA5IGgxIHYxIGgtMVogTTIyIDkgaDEgdjEgaC0xWiBNMjQgOSBoMSB2MSBoLTFaIE0xNSAxMSBoMSB2MSBoLTFaIE0xOSAxMSBoMSB2MSBoLTFaIE0yMiAxMSBoMSB2MSBoLTFaIE0yMyAxMSBoMSB2MSBoLTFaIE0xMyAxMiBoMSB2MSBoLTFaIE0xNiAxMiBoMSB2MSBoLTFaIE0xNyAxMiBoMSB2MSBoLTFaIE0yMCAxMiBoMSB2MSBoLTFaIE0yMiAxMiBoMSB2MSBoLTFaIE01IDEzIGgxIHYxIGgtMVogTTExIDEzIGgxIHYxIGgtMVogTTEzIDEzIGgxIHYxIGgtMVogTTE2IDEzIGgxIHYxIGgtMVogTTE3IDEzIGgxIHYxIGgtMVogTTIwIDEzIGgxIHYxIGgtMVogTTIxIDEzIGgxIHYxIGgtMVogTTIyIDEzIGgxIHYxIGgtMVogTTIzIDEzIGgxIHYxIGgtMVogTTI3IDEzIGgxIHYxIGgtMVogTTI4IDEzIGgxIHYxIGgtMVogTTMwIDEzIGgxIHYxIGgtMVogTTMxIDEzIGgxIHYxIGgtMVogTTcgMTQgaDEgdjEgaC0xWiBNOSAxNCBoMSB2MSBoLTFaIE0xMSAxNCBoMSB2MSBoLTFaIE0xNCAxNCBoMSB2MSBoLTFaIE0xNSAxNCBoMSB2MSBoLTFaIE0xNiAxNCBoMSB2MSBoLTFaIE0xOCAxNCBoMSB2MSBoLTFaIE0xOSAxNCBoMSB2MSBoLTFaIE0yMCAxNCBoMSB2MSBoLTFaIE0yMSAxNCBoMSB2MSBoLTFaIE0yMyAxNCBoMSB2MSBoLTFaIE0yNCAxNCBoMSB2MSBoLTFaIE0yNSAxNCBoMSB2MSBoLTFaIE0yNiAxNCBoMSB2MSBoLTFaIE0yNyAxNCBoMSB2MSBoLTFaIE0yOSAxNCBoMSB2MSBoLTFaIE03IDE1IGgxIHYxIGgtMVogTTggMTUgaDEgdjEgaC0xWiBNOSAxNSBoMSB2MSBoLTFaIE0xMSAxNSBoMSB2MSBoLTFaIE0xMiAxNSBoMSB2MSBoLTFaIE0xMyAxNSBoMSB2MSBoLTFaIE0xNCAxNSBoMSB2MSBoLTFaIE0xNiAxNSBoMSB2MSBoLTFaIE0xNyAxNSBoMSB2MSBoLTFaIE0xOCAxNSBoMSB2MSBoLTFaIE0yMCAxNSBoMSB2MSBoLTFaIE0yNCAxNSBoMSB2MSBoLTFaIE0yNiAxNSBoMSB2MSBoLTFaIE0yNyAxNSBoMSB2MSBoLTFaIE0zMCAxNSBoMSB2MSBoLTFaIE0zMiAxNSBoMSB2MSBoLTFaIE00IDE2IGgxIHYxIGgtMVogTTYgMTYgaDEgdjEgaC0xWiBNMTIgMTYgaDEgdjEgaC0xWiBNMTMgMTYgaDEgdjEgaC0xWiBNMTQgMTYgaDEgdjEgaC0xWiBNMTUgMTYgaDEgdjEgaC0xWiBNMTcgMTYgaDEgdjEgaC0xWiBNMTggMTYgaDEgdjEgaC0xWiBNMTkgMTYgaDEgdjEgaC0xWiBNMjIgMTYgaDEgdjEgaC0xWiBNMjMgMTYgaDEgdjEgaC0xWiBNMjcgMTYgaDEgdjEgaC0xWgpNMjggMTYgaDEgdjEgaC0xWiBNMzAgMTYgaDEgdjEgaC0xWiBNNiAxNyBoMSB2MSBoLTFaIE03IDE3IGgxIHYxIGgtMVogTTExIDE3IGgxIHYxIGgtMVogTTE0IDE3IGgxIHYxIGgtMVogTTE4IDE3IGgxIHYxIGgtMVogTTIyIDE3IGgxIHYxIGgtMVogTTIzIDE3IGgxIHYxIGgtMVogTTI3IDE3IGgxIHYxIGgtMVogTTI4IDE3IGgxIHYxIGgtMVogTTMxIDE3IGgxIHYxIGgtMVogTTcgMTggaDEgdjEgaC0xWiBNOSAxOCBoMSB2MSBoLTFaIE0xMiAxOCBoMSB2MSBoLTFaIE0xNCAxOCBoMSB2MSBoLTFaIE0xNyAxOCBoMSB2MSBoLTFaIE0yMiAxOCBoMSB2MSBoLTFaIE0yMyAxOCBoMSB2MSBoLTFaIE0yNCAxOCBoMSB2MSBoLTFaIE0yNiAxOCBoMSB2MSBoLTFaIE0yOSAxOCBoMSB2MSBoLTFaIE0zMCAxOCBoMSB2MSBoLTFaIE00IDE5IGgxIHYxIGgtMVogTTYgMTkgaDEgdjEgaC0xWiBNOSAxOSBoMSB2MSBoLTFaIE0xMiAxOSBoMSB2MSBoLTFaIE0xMyAxOSBoMSB2MSBoLTFaIE0xNSAxOSBoMSB2MSBoLTFaIE0xOSAxOSBoMSB2MSBoLTFaIE0yMiAxOSBoMSB2MSBoLTFaIE0yMyAxOSBoMSB2MSBoLTFaIE0yNCAxOSBoMSB2MSBoLTFaIE0yNSAxOSBoMSB2MSBoLTFaIE0yOCAxOSBoMSB2MSBoLTFaIE0zMCAxOSBoMSB2MSBoLTFaIE0zMiAxOSBoMSB2MSBoLTFaIE03IDIwIGgxIHYxIGgtMVogTTkgMjAgaDEgdjEgaC0xWiBNMTMgMjAgaDEgdjEgaC0xWiBNMTQgMjAgaDEgdjEgaC0xWiBNMTYgMjAgaDEgdjEgaC0xWiBNMTcgMjAgaDEgdjEgaC0xWiBNMjIgMjAgaDEgdjEgaC0xWiBNMjMgMjAgaDEgdjEgaC0xWiBNMjcgMjAgaDEgdjEgaC0xWiBNMjggMjAgaDEgdjEgaC0xWiBNMjkgMjAgaDEgdjEgaC0xWiBNMzAgMjAgaDEgdjEgaC0xWiBNNCAyMSBoMSB2MSBoLTFaIE02IDIxIGgxIHYxIGgtMVogTTExIDIxIGgxIHYxIGgtMVogTTEyIDIxIGgxIHYxIGgtMVogTTE0IDIxIGgxIHYxIGgtMVogTTE2IDIxIGgxIHYxIGgtMVogTTE3IDIxIGgxIHYxIGgtMVogTTIwIDIxIGgxIHYxIGgtMVogTTIzIDIxIGgxIHYxIGgtMVogTTI1IDIxIGgxIHYxIGgtMVogTTI3IDIxIGgxIHYxIGgtMVogTTI4IDIxIGgxIHYxIGgtMVogTTI5IDIxIGgxIHYxIGgtMVogTTMxIDIxIGgxIHYxIGgtMVogTTUgMjIgaDEgdjEgaC0xWiBNNiAyMiBoMSB2MSBoLTFaIE03IDIyIGgxIHYxIGgtMVogTTE1IDIyIGgxIHYxIGgtMVogTTE2IDIyIGgxIHYxIGgtMVogTTE4IDIyIGgxIHYxIGgtMVogTTE5IDIyIGgxIHYxIGgtMVogTTIwIDIyIGgxIHYxIGgtMVogTTIxIDIyIGgxIHYxIGgtMVogTTIyIDIyIGgxIHYxIGgtMVogTTIzIDIyIGgxIHYxIGgtMVogTTI0IDIyIGgxIHYxIGgtMVogTTI1IDIyIGgxIHYxIGgtMVogTTI4IDIyIGgxIHYxIGgtMVogTTMwIDIyIGgxIHYxIGgtMVogTTQgMjMgaDEgdjEgaC0xWiBNNiAyMyBoMSB2MSBoLTFaIE04IDIzIGgxIHYxIGgtMVogTTkgMjMgaDEgdjEgaC0xWiBNMTMgMjMgaDEgdjEgaC0xWiBNMTYgMjMgaDEgdjEgaC0xWiBNMTcgMjMgaDEgdjEgaC0xWiBNMTggMjMgaDEgdjEgaC0xWiBNMjAgMjMgaDEgdjEgaC0xWiBNMjIgMjMgaDEgdjEgaC0xWiBNMjMgMjMgaDEgdjEgaC0xWiBNMjQgMjMgaDEgdjEgaC0xWiBNMjUgMjMgaDEgdjEgaC0xWiBNMjggMjMgaDEgdjEgaC0xWiBNMzAgMjMgaDEgdjEgaC0xWiBNMzIgMjMgaDEgdjEgaC0xWiBNNSAyNCBoMSB2MSBoLTFaIE04IDI0IGgxIHYxIGgtMVogTTE1IDI0IGgxIHYxIGgtMVogTTE3IDI0IGgxIHYxIGgtMVogTTE4IDI0IGgxIHYxIGgtMVogTTE5IDI0IGgxIHYxIGgtMVoKTTIwIDI0IGgxIHYxIGgtMVogTTIxIDI0IGgxIHYxIGgtMVogTTIyIDI0IGgxIHYxIGgtMVogTTIzIDI0IGgxIHYxIGgtMVogTTI5IDI0IGgxIHYxIGgtMVogTTMwIDI0IGgxIHYxIGgtMVogTTMxIDI0IGgxIHYxIGgtMVogTTMyIDI0IGgxIHYxIGgtMVogTTE0IDI1IGgxIHYxIGgtMVogTTE4IDI1IGgxIHYxIGgtMVogTTE5IDI1IGgxIHYxIGgtMVogTTIwIDI1IGgxIHYxIGgtMVogTTIxIDI1IGgxIHYxIGgtMVogTTIzIDI1IGgxIHYxIGgtMVogTTI5IDI1IGgxIHYxIGgtMVogTTEzIDI2IGgxIHYxIGgtMVogTTE3IDI2IGgxIHYxIGgtMVogTTE5IDI2IGgxIHYxIGgtMVogTTIwIDI2IGgxIHYxIGgtMVogTTIyIDI2IGgxIHYxIGgtMVogTTMwIDI2IGgxIHYxIGgtMVogTTEzIDI3IGgxIHYxIGgtMVogTTE1IDI3IGgxIHYxIGgtMVogTTIzIDI3IGgxIHYxIGgtMVogTTI5IDI3IGgxIHYxIGgtMVogTTMwIDI3IGgxIHYxIGgtMVogTTMyIDI3IGgxIHYxIGgtMVogTTEzIDI4IGgxIHYxIGgtMVogTTE2IDI4IGgxIHYxIGgtMVogTTE3IDI4IGgxIHYxIGgtMVogTTIwIDI4IGgxIHYxIGgtMVogTTIyIDI4IGgxIHYxIGgtMVogTTIzIDI4IGgxIHYxIGgtMVogTTI5IDI4IGgxIHYxIGgtMVogTTMwIDI4IGgxIHYxIGgtMVogTTMxIDI4IGgxIHYxIGgtMVogTTEzIDI5IGgxIHYxIGgtMVogTTE2IDI5IGgxIHYxIGgtMVogTTE3IDI5IGgxIHYxIGgtMVogTTE5IDI5IGgxIHYxIGgtMVogTTIwIDI5IGgxIHYxIGgtMVogTTIxIDI5IGgxIHYxIGgtMVogTTIyIDI5IGgxIHYxIGgtMVogTTIzIDI5IGgxIHYxIGgtMVogTTI1IDI5IGgxIHYxIGgtMVogTTI2IDI5IGgxIHYxIGgtMVogTTI5IDI5IGgxIHYxIGgtMVogTTEzIDMwIGgxIHYxIGgtMVogTTE0IDMwIGgxIHYxIGgtMVogTTE1IDMwIGgxIHYxIGgtMVogTTE2IDMwIGgxIHYxIGgtMVogTTE4IDMwIGgxIHYxIGgtMVogTTE5IDMwIGgxIHYxIGgtMVogTTIxIDMwIGgxIHYxIGgtMVogTTI0IDMwIGgxIHYxIGgtMVogTTI2IDMwIGgxIHYxIGgtMVogTTI5IDMwIGgxIHYxIGgtMVogTTMxIDMwIGgxIHYxIGgtMVogTTEzIDMxIGgxIHYxIGgtMVogTTE2IDMxIGgxIHYxIGgtMVogTTE3IDMxIGgxIHYxIGgtMVogTTE4IDMxIGgxIHYxIGgtMVogTTI1IDMxIGgxIHYxIGgtMVogTTI2IDMxIGgxIHYxIGgtMVogTTI3IDMxIGgxIHYxIGgtMVogTTI5IDMxIGgxIHYxIGgtMVogTTMwIDMxIGgxIHYxIGgtMVogTTMyIDMxIGgxIHYxIGgtMVogTTE1IDMyIGgxIHYxIGgtMVogTTE3IDMyIGgxIHYxIGgtMVogTTE4IDMyIGgxIHYxIGgtMVogTTE5IDMyIGgxIHYxIGgtMVogTTIyIDMyIGgxIHYxIGgtMVogTTIzIDMyIGgxIHYxIGgtMVogTTI1IDMyIGgxIHYxIGgtMVogTTI4IDMyIGgxIHYxIGgtMVogTTI5IDMyIGgxIHYxIGgtMVogTTMwIDMyIGgxIHYxIGgtMVoiLz4KPHBhdGggY2xhc3M9InFyLWZpbmRlciBsaWdodCBxcmNvZGUiIGZpbGw9IiNmZmYiIGQ9Ik01IDUgaDEgdjEgaC0xWiBNNiA1IGgxIHYxIGgtMVogTTcgNSBoMSB2MSBoLTFaIE04IDUgaDEgdjEgaC0xWiBNOSA1IGgxIHYxIGgtMVogTTI3IDUgaDEgdjEgaC0xWiBNMjggNSBoMSB2MSBoLTFaIE0yOSA1IGgxIHYxIGgtMVogTTMwIDUgaDEgdjEgaC0xWiBNMzEgNSBoMSB2MSBoLTFaIE01IDYgaDEgdjEgaC0xWiBNOSA2IGgxIHYxIGgtMVogTTI3IDYgaDEgdjEgaC0xWiBNMzEgNiBoMSB2MSBoLTFaIE01IDcgaDEgdjEgaC0xWiBNOSA3IGgxIHYxIGgtMVogTTI3IDcgaDEgdjEgaC0xWiBNMzEgNyBoMSB2MSBoLTFaIE01IDggaDEgdjEgaC0xWiBNOSA4IGgxIHYxIGgtMVogTTI3IDggaDEgdjEgaC0xWiBNMzEgOCBoMSB2MSBoLTFaIE01IDkgaDEgdjEgaC0xWiBNNiA5IGgxIHYxIGgtMVogTTcgOSBoMSB2MSBoLTFaIE04IDkgaDEgdjEgaC0xWiBNOSA5IGgxIHYxIGgtMVogTTI3IDkgaDEgdjEgaC0xWiBNMjggOSBoMSB2MSBoLTFaIE0yOSA5IGgxIHYxIGgtMVogTTMwIDkgaDEgdjEgaC0xWiBNMzEgOSBoMSB2MSBoLTFaIE01IDI3IGgxIHYxIGgtMVogTTYgMjcgaDEgdjEgaC0xWiBNNyAyNyBoMSB2MSBoLTFaIE04IDI3IGgxIHYxIGgtMVogTTkgMjcgaDEgdjEgaC0xWiBNNSAyOCBoMSB2MSBoLTFaIE05IDI4IGgxIHYxIGgtMVogTTUgMjkgaDEgdjEgaC0xWiBNOSAyOSBoMSB2MSBoLTFaIE01IDMwIGgxIHYxIGgtMVogTTkgMzAgaDEgdjEgaC0xWiBNNSAzMSBoMSB2MSBoLTFaIE02IDMxIGgxIHYxIGgtMVogTTcgMzEgaDEgdjEgaC0xWiBNOCAzMSBoMSB2MSBoLTFaIE05IDMxIGgxIHYxIGgtMVoiLz4KPHBhdGggY2xhc3M9InFyLXNlcGFyYXRvciBsaWdodCBxcmNvZGUiIGZpbGw9IiNmZmYiIGQ9Ik0xMSA0IGgxIHYxIGgtMVogTTI1IDQgaDEgdjEgaC0xWiBNMTEgNSBoMSB2MSBoLTFaIE0yNSA1IGgxIHYxIGgtMVogTTExIDYgaDEgdjEgaC0xWiBNMjUgNiBoMSB2MSBoLTFaIE0xMSA3IGgxIHYxIGgtMVogTTI1IDcgaDEgdjEgaC0xWiBNMTEgOCBoMSB2MSBoLTFaIE0yNSA4IGgxIHYxIGgtMVogTTExIDkgaDEgdjEgaC0xWiBNMjUgOSBoMSB2MSBoLTFaIE0xMSAxMCBoMSB2MSBoLTFaIE0yNSAxMCBoMSB2MSBoLTFaIE00IDExIGgxIHYxIGgtMVogTTUgMTEgaDEgdjEgaC0xWiBNNiAxMSBoMSB2MSBoLTFaIE03IDExIGgxIHYxIGgtMVogTTggMTEgaDEgdjEgaC0xWiBNOSAxMSBoMSB2MSBoLTFaIE0xMCAxMSBoMSB2MSBoLTFaIE0xMSAxMSBoMSB2MSBoLTFaIE0yNSAxMSBoMSB2MSBoLTFaIE0yNiAxMSBoMSB2MSBoLTFaIE0yNyAxMSBoMSB2MSBoLTFaIE0yOCAxMSBoMSB2MSBoLTFaIE0yOSAxMSBoMSB2MSBoLTFaIE0zMCAxMSBoMSB2MSBoLTFaIE0zMSAxMSBoMSB2MSBoLTFaIE0zMiAxMSBoMSB2MSBoLTFaIE00IDI1IGgxIHYxIGgtMVogTTUgMjUgaDEgdjEgaC0xWiBNNiAyNSBoMSB2MSBoLTFaIE03IDI1IGgxIHYxIGgtMVogTTggMjUgaDEgdjEgaC0xWiBNOSAyNSBoMSB2MSBoLTFaIE0xMCAyNSBoMSB2MSBoLTFaIE0xMSAyNSBoMSB2MSBoLTFaIE0xMSAyNiBoMSB2MSBoLTFaIE0xMSAyNyBoMSB2MSBoLTFaIE0xMSAyOCBoMSB2MSBoLTFaIE0xMSAyOSBoMSB2MSBoLTFaIE0xMSAzMCBoMSB2MSBoLTFaIE0xMSAzMSBoMSB2MSBoLTFaIE0xMSAzMiBoMSB2MSBoLTFaIi8+CjxwYXRoIGNsYXNzPSJxci1hbGlnbm1lbnQgbGlnaHQgcXJjb2RlIiBmaWxsPSIjZmZmIiBkPSJNMjUgMjUgaDEgdjEgaC0xWiBNMjYgMjUgaDEgdjEgaC0xWiBNMjcgMjUgaDEgdjEgaC0xWiBNMjUgMjYgaDEgdjEgaC0xWiBNMjcgMjYgaDEgdjEgaC0xWiBNMjUgMjcgaDEgdjEgaC0xWiBNMjYgMjcgaDEgdjEgaC0xWiBNMjcgMjcgaDEgdjEgaC0xWiIvPgo8cGF0aCBjbGFzcz0icXItdGltaW5nIGxpZ2h0IHFyY29kZSIgZmlsbD0iI2ZmZiIgZD0iTTEzIDEwIGgxIHYxIGgtMVogTTE1IDEwIGgxIHYxIGgtMVogTTE3IDEwIGgxIHYxIGgtMVogTTE5IDEwIGgxIHYxIGgtMVogTTIxIDEwIGgxIHYxIGgtMVogTTIzIDEwIGgxIHYxIGgtMVogTTEwIDEzIGgxIHYxIGgtMVogTTEwIDE1IGgxIHYxIGgtMVogTTEwIDE3IGgxIHYxIGgtMVogTTEwIDE5IGgxIHYxIGgtMVogTTEwIDIxIGgxIHYxIGgtMVogTTEwIDIzIGgxIHYxIGgtMVoiLz4KPHBhdGggY2xhc3M9InFyLWZvcm1hdCBsaWdodCBxcmNvZGUiIGZpbGw9IiNmZmYiIGQ9Ik0xMiA0IGgxIHYxIGgtMVogTTEyIDUgaDEgdjEgaC0xWiBNMTIgNyBoMSB2MSBoLTFaIE0xMiA4IGgxIHYxIGgtMVogTTEyIDkgaDEgdjEgaC0xWiBNNyAxMiBoMSB2MSBoLTFaIE0yNyAxMiBoMSB2MSBoLTFaIE0yOCAxMiBoMSB2MSBoLTFaIE0yOSAxMiBoMSB2MSBoLTFaIE0zMSAxMiBoMSB2MSBoLTFaIE0zMiAxMiBoMSB2MSBoLTFaIE0xMiAyOSBoMSB2MSBoLTFaIi8+CjxwYXRoIGNsYXNzPSJxci1xdWlldHpvbmUgbGlnaHQgcXJjb2RlIiBmaWxsPSIjZmZmIiBkPSJNMCAwIGgxIHYxIGgtMVogTTEgMCBoMSB2MSBoLTFaIE0yIDAgaDEgdjEgaC0xWiBNMyAwIGgxIHYxIGgtMVogTTQgMCBoMSB2MSBoLTFaIE01IDAgaDEgdjEgaC0xWiBNNiAwIGgxIHYxIGgtMVogTTcgMCBoMSB2MSBoLTFaIE04IDAgaDEgdjEgaC0xWiBNOSAwIGgxIHYxIGgtMVogTTEwIDAgaDEgdjEgaC0xWiBNMTEgMCBoMSB2MSBoLTFaIE0xMiAwIGgxIHYxIGgtMVogTTEzIDAgaDEgdjEgaC0xWiBNMTQgMCBoMSB2MSBoLTFaIE0xNSAwIGgxIHYxIGgtMVogTTE2IDAgaDEgdjEgaC0xWiBNMTcgMCBoMSB2MSBoLTFaIE0xOCAwIGgxIHYxIGgtMVogTTE5IDAgaDEgdjEgaC0xWiBNMjAgMCBoMSB2MSBoLTFaIE0yMSAwIGgxIHYxIGgtMVogTTIyIDAgaDEgdjEgaC0xWiBNMjMgMCBoMSB2MSBoLTFaIE0yNCAwIGgxIHYxIGgtMVogTTI1IDAgaDEgdjEgaC0xWiBNMjYgMCBoMSB2MSBoLTFaIE0yNyAwIGgxIHYxIGgtMVogTTI4IDAgaDEgdjEgaC0xWiBNMjkgMCBoMSB2MSBoLTFaIE0zMCAwIGgxIHYxIGgtMVogTTMxIDAgaDEgdjEgaC0xWiBNMzIgMCBoMSB2MSBoLTFaIE0zMyAwIGgxIHYxIGgtMVogTTM0IDAgaDEgdjEgaC0xWiBNMzUgMCBoMSB2MSBoLTFaIE0zNiAwIGgxIHYxIGgtMVogTTAgMSBoMSB2MSBoLTFaIE0xIDEgaDEgdjEgaC0xWiBNMiAxIGgxIHYxIGgtMVogTTMgMSBoMSB2MSBoLTFaIE00IDEgaDEgdjEgaC0xWiBNNSAxIGgxIHYxIGgtMVogTTYgMSBoMSB2MSBoLTFaIE03IDEgaDEgdjEgaC0xWiBNOCAxIGgxIHYxIGgtMVogTTkgMSBoMSB2MSBoLTFaIE0xMCAxIGgxIHYxIGgtMVogTTExIDEgaDEgdjEgaC0xWiBNMTIgMSBoMSB2MSBoLTFaIE0xMyAxIGgxIHYxIGgtMVogTTE0IDEgaDEgdjEgaC0xWiBNMTUgMSBoMSB2MSBoLTFaIE0xNiAxIGgxIHYxIGgtMVogTTE3IDEgaDEgdjEgaC0xWiBNMTggMSBoMSB2MSBoLTFaIE0xOSAxIGgxIHYxIGgtMVogTTIwIDEgaDEgdjEgaC0xWiBNMjEgMSBoMSB2MSBoLTFaIE0yMiAxIGgxIHYxIGgtMVogTTIzIDEgaDEgdjEgaC0xWiBNMjQgMSBoMSB2MSBoLTFaIE0yNSAxIGgxIHYxIGgtMVogTTI2IDEgaDEgdjEgaC0xWiBNMjcgMSBoMSB2MSBoLTFaIE0yOCAxIGgxIHYxIGgtMVogTTI5IDEgaDEgdjEgaC0xWiBNMzAgMSBoMSB2MSBoLTFaIE0zMSAxIGgxIHYxIGgtMVogTTMyIDEgaDEgdjEgaC0xWiBNMzMgMSBoMSB2MSBoLTFaIE0zNCAxIGgxIHYxIGgtMVogTTM1IDEgaDEgdjEgaC0xWiBNMzYgMSBoMSB2MSBoLTFaIE0wIDIgaDEgdjEgaC0xWiBNMSAyIGgxIHYxIGgtMVogTTIgMiBoMSB2MSBoLTFaIE0zIDIgaDEgdjEgaC0xWiBNNCAyIGgxIHYxIGgtMVogTTUgMiBoMSB2MSBoLTFaIE02IDIgaDEgdjEgaC0xWiBNNyAyIGgxIHYxIGgtMVogTTggMiBoMSB2MSBoLTFaIE05IDIgaDEgdjEgaC0xWiBNMTAgMiBoMSB2MSBoLTFaIE0xMSAyIGgxIHYxIGgtMVogTTEyIDIgaDEgdjEgaC0xWiBNMTMgMiBoMSB2MSBoLTFaIE0xNCAyIGgxIHYxIGgtMVogTTE1IDIgaDEgdjEgaC0xWiBNMTYgMiBoMSB2MSBoLTFaIE0xNyAyIGgxIHYxIGgtMVogTTE4IDIgaDEgdjEgaC0xWiBNMTkgMiBoMSB2MSBoLTFaIE0yMCAyIGgxIHYxIGgtMVogTTIxIDIgaDEgdjEgaC0xWiBNMjIgMiBoMSB2MSBoLTFaIE0yMyAyIGgxIHYxIGgtMVogTTI0IDIgaDEgdjEgaC0xWiBNMjUgMiBoMSB2MSBoLTFaCk0yNiAyIGgxIHYxIGgtMVogTTI3IDIgaDEgdjEgaC0xWiBNMjggMiBoMSB2MSBoLTFaIE0yOSAyIGgxIHYxIGgtMVogTTMwIDIgaDEgdjEgaC0xWiBNMzEgMiBoMSB2MSBoLTFaIE0zMiAyIGgxIHYxIGgtMVogTTMzIDIgaDEgdjEgaC0xWiBNMzQgMiBoMSB2MSBoLTFaIE0zNSAyIGgxIHYxIGgtMVogTTM2IDIgaDEgdjEgaC0xWiBNMCAzIGgxIHYxIGgtMVogTTEgMyBoMSB2MSBoLTFaIE0yIDMgaDEgdjEgaC0xWiBNMyAzIGgxIHYxIGgtMVogTTQgMyBoMSB2MSBoLTFaIE01IDMgaDEgdjEgaC0xWiBNNiAzIGgxIHYxIGgtMVogTTcgMyBoMSB2MSBoLTFaIE04IDMgaDEgdjEgaC0xWiBNOSAzIGgxIHYxIGgtMVogTTEwIDMgaDEgdjEgaC0xWiBNMTEgMyBoMSB2MSBoLTFaIE0xMiAzIGgxIHYxIGgtMVogTTEzIDMgaDEgdjEgaC0xWiBNMTQgMyBoMSB2MSBoLTFaIE0xNSAzIGgxIHYxIGgtMVogTTE2IDMgaDEgdjEgaC0xWiBNMTcgMyBoMSB2MSBoLTFaIE0xOCAzIGgxIHYxIGgtMVogTTE5IDMgaDEgdjEgaC0xWiBNMjAgMyBoMSB2MSBoLTFaIE0yMSAzIGgxIHYxIGgtMVogTTIyIDMgaDEgdjEgaC0xWiBNMjMgMyBoMSB2MSBoLTFaIE0yNCAzIGgxIHYxIGgtMVogTTI1IDMgaDEgdjEgaC0xWiBNMjYgMyBoMSB2MSBoLTFaIE0yNyAzIGgxIHYxIGgtMVogTTI4IDMgaDEgdjEgaC0xWiBNMjkgMyBoMSB2MSBoLTFaIE0zMCAzIGgxIHYxIGgtMVogTTMxIDMgaDEgdjEgaC0xWiBNMzIgMyBoMSB2MSBoLTFaIE0zMyAzIGgxIHYxIGgtMVogTTM0IDMgaDEgdjEgaC0xWiBNMzUgMyBoMSB2MSBoLTFaIE0zNiAzIGgxIHYxIGgtMVogTTAgNCBoMSB2MSBoLTFaIE0xIDQgaDEgdjEgaC0xWiBNMiA0IGgxIHYxIGgtMVogTTMgNCBoMSB2MSBoLTFaIE0zMyA0IGgxIHYxIGgtMVogTTM0IDQgaDEgdjEgaC0xWiBNMzUgNCBoMSB2MSBoLTFaIE0zNiA0IGgxIHYxIGgtMVogTTAgNSBoMSB2MSBoLTFaIE0xIDUgaDEgdjEgaC0xWiBNMiA1IGgxIHYxIGgtMVogTTMgNSBoMSB2MSBoLTFaIE0zMyA1IGgxIHYxIGgtMVogTTM0IDUgaDEgdjEgaC0xWiBNMzUgNSBoMSB2MSBoLTFaIE0zNiA1IGgxIHYxIGgtMVogTTAgNiBoMSB2MSBoLTFaIE0xIDYgaDEgdjEgaC0xWiBNMiA2IGgxIHYxIGgtMVogTTMgNiBoMSB2MSBoLTFaIE0zMyA2IGgxIHYxIGgtMVogTTM0IDYgaDEgdjEgaC0xWiBNMzUgNiBoMSB2MSBoLTFaIE0zNiA2IGgxIHYxIGgtMVogTTAgNyBoMSB2MSBoLTFaIE0xIDcgaDEgdjEgaC0xWiBNMiA3IGgxIHYxIGgtMVogTTMgNyBoMSB2MSBoLTFaIE0zMyA3IGgxIHYxIGgtMVogTTM0IDcgaDEgdjEgaC0xWiBNMzUgNyBoMSB2MSBoLTFaIE0zNiA3IGgxIHYxIGgtMVogTTAgOCBoMSB2MSBoLTFaIE0xIDggaDEgdjEgaC0xWiBNMiA4IGgxIHYxIGgtMVogTTMgOCBoMSB2MSBoLTFaIE0zMyA4IGgxIHYxIGgtMVogTTM0IDggaDEgdjEgaC0xWiBNMzUgOCBoMSB2MSBoLTFaIE0zNiA4IGgxIHYxIGgtMVogTTAgOSBoMSB2MSBoLTFaIE0xIDkgaDEgdjEgaC0xWiBNMiA5IGgxIHYxIGgtMVogTTMgOSBoMSB2MSBoLTFaIE0zMyA5IGgxIHYxIGgtMVogTTM0IDkgaDEgdjEgaC0xWiBNMzUgOSBoMSB2MSBoLTFaIE0zNiA5IGgxIHYxIGgtMVogTTAgMTAgaDEgdjEgaC0xWiBNMSAxMCBoMSB2MSBoLTFaIE0yIDEwIGgxIHYxIGgtMVogTTMgMTAgaDEgdjEgaC0xWgpNMzMgMTAgaDEgdjEgaC0xWiBNMzQgMTAgaDEgdjEgaC0xWiBNMzUgMTAgaDEgdjEgaC0xWiBNMzYgMTAgaDEgdjEgaC0xWiBNMCAxMSBoMSB2MSBoLTFaIE0xIDExIGgxIHYxIGgtMVogTTIgMTEgaDEgdjEgaC0xWiBNMyAxMSBoMSB2MSBoLTFaIE0zMyAxMSBoMSB2MSBoLTFaIE0zNCAxMSBoMSB2MSBoLTFaIE0zNSAxMSBoMSB2MSBoLTFaIE0zNiAxMSBoMSB2MSBoLTFaIE0wIDEyIGgxIHYxIGgtMVogTTEgMTIgaDEgdjEgaC0xWiBNMiAxMiBoMSB2MSBoLTFaIE0zIDEyIGgxIHYxIGgtMVogTTMzIDEyIGgxIHYxIGgtMVogTTM0IDEyIGgxIHYxIGgtMVogTTM1IDEyIGgxIHYxIGgtMVogTTM2IDEyIGgxIHYxIGgtMVogTTAgMTMgaDEgdjEgaC0xWiBNMSAxMyBoMSB2MSBoLTFaIE0yIDEzIGgxIHYxIGgtMVogTTMgMTMgaDEgdjEgaC0xWiBNMzMgMTMgaDEgdjEgaC0xWiBNMzQgMTMgaDEgdjEgaC0xWiBNMzUgMTMgaDEgdjEgaC0xWiBNMzYgMTMgaDEgdjEgaC0xWiBNMCAxNCBoMSB2MSBoLTFaIE0xIDE0IGgxIHYxIGgtMVogTTIgMTQgaDEgdjEgaC0xWiBNMyAxNCBoMSB2MSBoLTFaIE0zMyAxNCBoMSB2MSBoLTFaIE0zNCAxNCBoMSB2MSBoLTFaIE0zNSAxNCBoMSB2MSBoLTFaIE0zNiAxNCBoMSB2MSBoLTFaIE0wIDE1IGgxIHYxIGgtMVogTTEgMTUgaDEgdjEgaC0xWiBNMiAxNSBoMSB2MSBoLTFaIE0zIDE1IGgxIHYxIGgtMVogTTMzIDE1IGgxIHYxIGgtMVogTTM0IDE1IGgxIHYxIGgtMVogTTM1IDE1IGgxIHYxIGgtMVogTTM2IDE1IGgxIHYxIGgtMVogTTAgMTYgaDEgdjEgaC0xWiBNMSAxNiBoMSB2MSBoLTFaIE0yIDE2IGgxIHYxIGgtMVogTTMgMTYgaDEgdjEgaC0xWiBNMzMgMTYgaDEgdjEgaC0xWiBNMzQgMTYgaDEgdjEgaC0xWiBNMzUgMTYgaDEgdjEgaC0xWiBNMzYgMTYgaDEgdjEgaC0xWiBNMCAxNyBoMSB2MSBoLTFaIE0xIDE3IGgxIHYxIGgtMVogTTIgMTcgaDEgdjEgaC0xWiBNMyAxNyBoMSB2MSBoLTFaIE0zMyAxNyBoMSB2MSBoLTFaIE0zNCAxNyBoMSB2MSBoLTFaIE0zNSAxNyBoMSB2MSBoLTFaIE0zNiAxNyBoMSB2MSBoLTFaIE0wIDE4IGgxIHYxIGgtMVogTTEgMTggaDEgdjEgaC0xWiBNMiAxOCBoMSB2MSBoLTFaIE0zIDE4IGgxIHYxIGgtMVogTTMzIDE4IGgxIHYxIGgtMVogTTM0IDE4IGgxIHYxIGgtMVogTTM1IDE4IGgxIHYxIGgtMVogTTM2IDE4IGgxIHYxIGgtMVogTTAgMTkgaDEgdjEgaC0xWiBNMSAxOSBoMSB2MSBoLTFaIE0yIDE5IGgxIHYxIGgtMVogTTMgMTkgaDEgdjEgaC0xWiBNMzMgMTkgaDEgdjEgaC0xWiBNMzQgMTkgaDEgdjEgaC0xWiBNMzUgMTkgaDEgdjEgaC0xWiBNMzYgMTkgaDEgdjEgaC0xWiBNMCAyMCBoMSB2MSBoLTFaIE0xIDIwIGgxIHYxIGgtMVogTTIgMjAgaDEgdjEgaC0xWiBNMyAyMCBoMSB2MSBoLTFaIE0zMyAyMCBoMSB2MSBoLTFaIE0zNCAyMCBoMSB2MSBoLTFaIE0zNSAyMCBoMSB2MSBoLTFaIE0zNiAyMCBoMSB2MSBoLTFaIE0wIDIxIGgxIHYxIGgtMVogTTEgMjEgaDEgdjEgaC0xWiBNMiAyMSBoMSB2MSBoLTFaIE0zIDIxIGgxIHYxIGgtMVogTTMzIDIxIGgxIHYxIGgtMVogTTM0IDIxIGgxIHYxIGgtMVogTTM1IDIxIGgxIHYxIGgtMVogTTM2IDIxIGgxIHYxIGgtMVogTTAgMjIgaDEgdjEgaC0xWiBNMSAyMiBoMSB2MSBoLTFaIE0yIDIyIGgxIHYxIGgtMVogTTMgMjIgaDEgdjEgaC0xWiBNMzMgMjIgaDEgdjEgaC0xWiBNMzQgMjIgaDEgdjEgaC0xWiBNMzUgMjIgaDEgdjEgaC0xWiBNMzYgMjIgaDEgdjEgaC0xWgpNMCAyMyBoMSB2MSBoLTFaIE0xIDIzIGgxIHYxIGgtMVogTTIgMjMgaDEgdjEgaC0xWiBNMyAyMyBoMSB2MSBoLTFaIE0zMyAyMyBoMSB2MSBoLTFaIE0zNCAyMyBoMSB2MSBoLTFaIE0zNSAyMyBoMSB2MSBoLTFaIE0zNiAyMyBoMSB2MSBoLTFaIE0wIDI0IGgxIHYxIGgtMVogTTEgMjQgaDEgdjEgaC0xWiBNMiAyNCBoMSB2MSBoLTFaIE0zIDI0IGgxIHYxIGgtMVogTTMzIDI0IGgxIHYxIGgtMVogTTM0IDI0IGgxIHYxIGgtMVogTTM1IDI0IGgxIHYxIGgtMVogTTM2IDI0IGgxIHYxIGgtMVogTTAgMjUgaDEgdjEgaC0xWiBNMSAyNSBoMSB2MSBoLTFaIE0yIDI1IGgxIHYxIGgtMVogTTMgMjUgaDEgdjEgaC0xWiBNMzMgMjUgaDEgdjEgaC0xWiBNMzQgMjUgaDEgdjEgaC0xWiBNMzUgMjUgaDEgdjEgaC0xWiBNMzYgMjUgaDEgdjEgaC0xWiBNMCAyNiBoMSB2MSBoLTFaIE0xIDI2IGgxIHYxIGgtMVogTTIgMjYgaDEgdjEgaC0xWiBNMyAyNiBoMSB2MSBoLTFaIE0zMyAyNiBoMSB2MSBoLTFaIE0zNCAyNiBoMSB2MSBoLTFaIE0zNSAyNiBoMSB2MSBoLTFaIE0zNiAyNiBoMSB2MSBoLTFaIE0wIDI3IGgxIHYxIGgtMVogTTEgMjcgaDEgdjEgaC0xWiBNMiAyNyBoMSB2MSBoLTFaIE0zIDI3IGgxIHYxIGgtMVogTTMzIDI3IGgxIHYxIGgtMVogTTM0IDI3IGgxIHYxIGgtMVogTTM1IDI3IGgxIHYxIGgtMVogTTM2IDI3IGgxIHYxIGgtMVogTTAgMjggaDEgdjEgaC0xWiBNMSAyOCBoMSB2MSBoLTFaIE0yIDI4IGgxIHYxIGgtMVogTTMgMjggaDEgdjEgaC0xWiBNMzMgMjggaDEgdjEgaC0xWiBNMzQgMjggaDEgdjEgaC0xWiBNMzUgMjggaDEgdjEgaC0xWiBNMzYgMjggaDEgdjEgaC0xWiBNMCAyOSBoMSB2MSBoLTFaIE0xIDI5IGgxIHYxIGgtMVogTTIgMjkgaDEgdjEgaC0xWiBNMyAyOSBoMSB2MSBoLTFaIE0zMyAyOSBoMSB2MSBoLTFaIE0zNCAyOSBoMSB2MSBoLTFaIE0zNSAyOSBoMSB2MSBoLTFaIE0zNiAyOSBoMSB2MSBoLTFaIE0wIDMwIGgxIHYxIGgtMVogTTEgMzAgaDEgdjEgaC0xWiBNMiAzMCBoMSB2MSBoLTFaIE0zIDMwIGgxIHYxIGgtMVogTTMzIDMwIGgxIHYxIGgtMVogTTM0IDMwIGgxIHYxIGgtMVogTTM1IDMwIGgxIHYxIGgtMVogTTM2IDMwIGgxIHYxIGgtMVogTTAgMzEgaDEgdjEgaC0xWiBNMSAzMSBoMSB2MSBoLTFaIE0yIDMxIGgxIHYxIGgtMVogTTMgMzEgaDEgdjEgaC0xWiBNMzMgMzEgaDEgdjEgaC0xWiBNMzQgMzEgaDEgdjEgaC0xWiBNMzUgMzEgaDEgdjEgaC0xWiBNMzYgMzEgaDEgdjEgaC0xWiBNMCAzMiBoMSB2MSBoLTFaIE0xIDMyIGgxIHYxIGgtMVogTTIgMzIgaDEgdjEgaC0xWiBNMyAzMiBoMSB2MSBoLTFaIE0zMyAzMiBoMSB2MSBoLTFaIE0zNCAzMiBoMSB2MSBoLTFaIE0zNSAzMiBoMSB2MSBoLTFaIE0zNiAzMiBoMSB2MSBoLTFaIE0wIDMzIGgxIHYxIGgtMVogTTEgMzMgaDEgdjEgaC0xWiBNMiAzMyBoMSB2MSBoLTFaIE0zIDMzIGgxIHYxIGgtMVogTTQgMzMgaDEgdjEgaC0xWiBNNSAzMyBoMSB2MSBoLTFaIE02IDMzIGgxIHYxIGgtMVogTTcgMzMgaDEgdjEgaC0xWiBNOCAzMyBoMSB2MSBoLTFaIE05IDMzIGgxIHYxIGgtMVogTTEwIDMzIGgxIHYxIGgtMVogTTExIDMzIGgxIHYxIGgtMVogTTEyIDMzIGgxIHYxIGgtMVogTTEzIDMzIGgxIHYxIGgtMVogTTE0IDMzIGgxIHYxIGgtMVogTTE1IDMzIGgxIHYxIGgtMVogTTE2IDMzIGgxIHYxIGgtMVogTTE3IDMzIGgxIHYxIGgtMVogTTE4IDMzIGgxIHYxIGgtMVogTTE5IDMzIGgxIHYxIGgtMVoKTTIwIDMzIGgxIHYxIGgtMVogTTIxIDMzIGgxIHYxIGgtMVogTTIyIDMzIGgxIHYxIGgtMVogTTIzIDMzIGgxIHYxIGgtMVogTTI0IDMzIGgxIHYxIGgtMVogTTI1IDMzIGgxIHYxIGgtMVogTTI2IDMzIGgxIHYxIGgtMVogTTI3IDMzIGgxIHYxIGgtMVogTTI4IDMzIGgxIHYxIGgtMVogTTI5IDMzIGgxIHYxIGgtMVogTTMwIDMzIGgxIHYxIGgtMVogTTMxIDMzIGgxIHYxIGgtMVogTTMyIDMzIGgxIHYxIGgtMVogTTMzIDMzIGgxIHYxIGgtMVogTTM0IDMzIGgxIHYxIGgtMVogTTM1IDMzIGgxIHYxIGgtMVogTTM2IDMzIGgxIHYxIGgtMVogTTAgMzQgaDEgdjEgaC0xWiBNMSAzNCBoMSB2MSBoLTFaIE0yIDM0IGgxIHYxIGgtMVogTTMgMzQgaDEgdjEgaC0xWiBNNCAzNCBoMSB2MSBoLTFaIE01IDM0IGgxIHYxIGgtMVogTTYgMzQgaDEgdjEgaC0xWiBNNyAzNCBoMSB2MSBoLTFaIE04IDM0IGgxIHYxIGgtMVogTTkgMzQgaDEgdjEgaC0xWiBNMTAgMzQgaDEgdjEgaC0xWiBNMTEgMzQgaDEgdjEgaC0xWiBNMTIgMzQgaDEgdjEgaC0xWiBNMTMgMzQgaDEgdjEgaC0xWiBNMTQgMzQgaDEgdjEgaC0xWiBNMTUgMzQgaDEgdjEgaC0xWiBNMTYgMzQgaDEgdjEgaC0xWiBNMTcgMzQgaDEgdjEgaC0xWiBNMTggMzQgaDEgdjEgaC0xWiBNMTkgMzQgaDEgdjEgaC0xWiBNMjAgMzQgaDEgdjEgaC0xWiBNMjEgMzQgaDEgdjEgaC0xWiBNMjIgMzQgaDEgdjEgaC0xWiBNMjMgMzQgaDEgdjEgaC0xWiBNMjQgMzQgaDEgdjEgaC0xWiBNMjUgMzQgaDEgdjEgaC0xWiBNMjYgMzQgaDEgdjEgaC0xWiBNMjcgMzQgaDEgdjEgaC0xWiBNMjggMzQgaDEgdjEgaC0xWiBNMjkgMzQgaDEgdjEgaC0xWiBNMzAgMzQgaDEgdjEgaC0xWiBNMzEgMzQgaDEgdjEgaC0xWiBNMzIgMzQgaDEgdjEgaC0xWiBNMzMgMzQgaDEgdjEgaC0xWiBNMzQgMzQgaDEgdjEgaC0xWiBNMzUgMzQgaDEgdjEgaC0xWiBNMzYgMzQgaDEgdjEgaC0xWiBNMCAzNSBoMSB2MSBoLTFaIE0xIDM1IGgxIHYxIGgtMVogTTIgMzUgaDEgdjEgaC0xWiBNMyAzNSBoMSB2MSBoLTFaIE00IDM1IGgxIHYxIGgtMVogTTUgMzUgaDEgdjEgaC0xWiBNNiAzNSBoMSB2MSBoLTFaIE03IDM1IGgxIHYxIGgtMVogTTggMzUgaDEgdjEgaC0xWiBNOSAzNSBoMSB2MSBoLTFaIE0xMCAzNSBoMSB2MSBoLTFaIE0xMSAzNSBoMSB2MSBoLTFaIE0xMiAzNSBoMSB2MSBoLTFaIE0xMyAzNSBoMSB2MSBoLTFaIE0xNCAzNSBoMSB2MSBoLTFaIE0xNSAzNSBoMSB2MSBoLTFaIE0xNiAzNSBoMSB2MSBoLTFaIE0xNyAzNSBoMSB2MSBoLTFaIE0xOCAzNSBoMSB2MSBoLTFaIE0xOSAzNSBoMSB2MSBoLTFaIE0yMCAzNSBoMSB2MSBoLTFaIE0yMSAzNSBoMSB2MSBoLTFaIE0yMiAzNSBoMSB2MSBoLTFaIE0yMyAzNSBoMSB2MSBoLTFaIE0yNCAzNSBoMSB2MSBoLTFaIE0yNSAzNSBoMSB2MSBoLTFaIE0yNiAzNSBoMSB2MSBoLTFaIE0yNyAzNSBoMSB2MSBoLTFaIE0yOCAzNSBoMSB2MSBoLTFaIE0yOSAzNSBoMSB2MSBoLTFaIE0zMCAzNSBoMSB2MSBoLTFaIE0zMSAzNSBoMSB2MSBoLTFaIE0zMiAzNSBoMSB2MSBoLTFaIE0zMyAzNSBoMSB2MSBoLTFaIE0zNCAzNSBoMSB2MSBoLTFaIE0zNSAzNSBoMSB2MSBoLTFaIE0zNiAzNSBoMSB2MSBoLTFaIE0wIDM2IGgxIHYxIGgtMVogTTEgMzYgaDEgdjEgaC0xWiBNMiAzNiBoMSB2MSBoLTFaIE0zIDM2IGgxIHYxIGgtMVogTTQgMzYgaDEgdjEgaC0xWiBNNSAzNiBoMSB2MSBoLTFaIE02IDM2IGgxIHYxIGgtMVogTTcgMzYgaDEgdjEgaC0xWiBNOCAzNiBoMSB2MSBoLTFaCk05IDM2IGgxIHYxIGgtMVogTTEwIDM2IGgxIHYxIGgtMVogTTExIDM2IGgxIHYxIGgtMVogTTEyIDM2IGgxIHYxIGgtMVogTTEzIDM2IGgxIHYxIGgtMVogTTE0IDM2IGgxIHYxIGgtMVogTTE1IDM2IGgxIHYxIGgtMVogTTE2IDM2IGgxIHYxIGgtMVogTTE3IDM2IGgxIHYxIGgtMVogTTE4IDM2IGgxIHYxIGgtMVogTTE5IDM2IGgxIHYxIGgtMVogTTIwIDM2IGgxIHYxIGgtMVogTTIxIDM2IGgxIHYxIGgtMVogTTIyIDM2IGgxIHYxIGgtMVogTTIzIDM2IGgxIHYxIGgtMVogTTI0IDM2IGgxIHYxIGgtMVogTTI1IDM2IGgxIHYxIGgtMVogTTI2IDM2IGgxIHYxIGgtMVogTTI3IDM2IGgxIHYxIGgtMVogTTI4IDM2IGgxIHYxIGgtMVogTTI5IDM2IGgxIHYxIGgtMVogTTMwIDM2IGgxIHYxIGgtMVogTTMxIDM2IGgxIHYxIGgtMVogTTMyIDM2IGgxIHYxIGgtMVogTTMzIDM2IGgxIHYxIGgtMVogTTM0IDM2IGgxIHYxIGgtMVogTTM1IDM2IGgxIHYxIGgtMVogTTM2IDM2IGgxIHYxIGgtMVoiLz4KPHBhdGggY2xhc3M9InFyLWRhcmttb2R1bGUgZGFyayBxcmNvZGUiIGZpbGw9IiMwMDAiIGQ9Ik0xMiAyNSBoMSB2MSBoLTFaIi8+CjxwYXRoIGNsYXNzPSJxci1kYXRhLWRhcmsgZGFyayBxcmNvZGUiIGZpbGw9IiMwMDAiIGQ9Ik0xMyA0IGgxIHYxIGgtMVogTTE2IDQgaDEgdjEgaC0xWiBNMTcgNCBoMSB2MSBoLTFaIE0yMCA0IGgxIHYxIGgtMVogTTIzIDQgaDEgdjEgaC0xWiBNMTQgNSBoMSB2MSBoLTFaIE0xNSA1IGgxIHYxIGgtMVogTTE2IDUgaDEgdjEgaC0xWiBNMTggNSBoMSB2MSBoLTFaIE0xOSA1IGgxIHYxIGgtMVogTTIwIDUgaDEgdjEgaC0xWiBNMjMgNSBoMSB2MSBoLTFaIE0yNCA1IGgxIHYxIGgtMVogTTEzIDYgaDEgdjEgaC0xWiBNMTQgNiBoMSB2MSBoLTFaIE0xNiA2IGgxIHYxIGgtMVogTTE3IDYgaDEgdjEgaC0xWiBNMTggNiBoMSB2MSBoLTFaIE0yMCA2IGgxIHYxIGgtMVogTTIzIDYgaDEgdjEgaC0xWiBNMTMgNyBoMSB2MSBoLTFaIE0xNCA3IGgxIHYxIGgtMVogTTE1IDcgaDEgdjEgaC0xWiBNMTcgNyBoMSB2MSBoLTFaIE0xOCA3IGgxIHYxIGgtMVogTTE5IDcgaDEgdjEgaC0xWiBNMjIgNyBoMSB2MSBoLTFaIE0yNCA3IGgxIHYxIGgtMVogTTE0IDggaDEgdjEgaC0xWiBNMTggOCBoMSB2MSBoLTFaIE0yMSA4IGgxIHYxIGgtMVogTTIyIDggaDEgdjEgaC0xWiBNMjMgOCBoMSB2MSBoLTFaIE0yNCA4IGgxIHYxIGgtMVogTTEzIDkgaDEgdjEgaC0xWiBNMTcgOSBoMSB2MSBoLTFaIE0yMSA5IGgxIHYxIGgtMVogTTIzIDkgaDEgdjEgaC0xWiBNMTMgMTEgaDEgdjEgaC0xWiBNMTQgMTEgaDEgdjEgaC0xWiBNMTYgMTEgaDEgdjEgaC0xWiBNMTcgMTEgaDEgdjEgaC0xWiBNMTggMTEgaDEgdjEgaC0xWiBNMjAgMTEgaDEgdjEgaC0xWiBNMjEgMTEgaDEgdjEgaC0xWiBNMjQgMTEgaDEgdjEgaC0xWiBNMTQgMTIgaDEgdjEgaC0xWiBNMTUgMTIgaDEgdjEgaC0xWiBNMTggMTIgaDEgdjEgaC0xWiBNMTkgMTIgaDEgdjEgaC0xWiBNMjEgMTIgaDEgdjEgaC0xWiBNMjMgMTIgaDEgdjEgaC0xWiBNMjQgMTIgaDEgdjEgaC0xWiBNNCAxMyBoMSB2MSBoLTFaIE02IDEzIGgxIHYxIGgtMVogTTcgMTMgaDEgdjEgaC0xWiBNOCAxMyBoMSB2MSBoLTFaIE05IDEzIGgxIHYxIGgtMVogTTEyIDEzIGgxIHYxIGgtMVogTTE0IDEzIGgxIHYxIGgtMVogTTE1IDEzIGgxIHYxIGgtMVogTTE4IDEzIGgxIHYxIGgtMVogTTE5IDEzIGgxIHYxIGgtMVogTTI0IDEzIGgxIHYxIGgtMVogTTI1IDEzIGgxIHYxIGgtMVogTTI2IDEzIGgxIHYxIGgtMVogTTI5IDEzIGgxIHYxIGgtMVogTTMyIDEzIGgxIHYxIGgtMVogTTQgMTQgaDEgdjEgaC0xWiBNNSAxNCBoMSB2MSBoLTFaIE02IDE0IGgxIHYxIGgtMVogTTggMTQgaDEgdjEgaC0xWiBNMTIgMTQgaDEgdjEgaC0xWiBNMTMgMTQgaDEgdjEgaC0xWiBNMTcgMTQgaDEgdjEgaC0xWiBNMjIgMTQgaDEgdjEgaC0xWiBNMjggMTQgaDEgdjEgaC0xWiBNMzAgMTQgaDEgdjEgaC0xWiBNMzEgMTQgaDEgdjEgaC0xWiBNMzIgMTQgaDEgdjEgaC0xWiBNNCAxNSBoMSB2MSBoLTFaIE01IDE1IGgxIHYxIGgtMVogTTYgMTUgaDEgdjEgaC0xWiBNMTUgMTUgaDEgdjEgaC0xWiBNMTkgMTUgaDEgdjEgaC0xWiBNMjEgMTUgaDEgdjEgaC0xWiBNMjIgMTUgaDEgdjEgaC0xWiBNMjMgMTUgaDEgdjEgaC0xWiBNMjUgMTUgaDEgdjEgaC0xWiBNMjggMTUgaDEgdjEgaC0xWiBNMjkgMTUgaDEgdjEgaC0xWiBNMzEgMTUgaDEgdjEgaC0xWiBNNSAxNiBoMSB2MSBoLTFaIE03IDE2IGgxIHYxIGgtMVogTTggMTYgaDEgdjEgaC0xWiBNOSAxNiBoMSB2MSBoLTFaIE0xMSAxNiBoMSB2MSBoLTFaIE0xNiAxNiBoMSB2MSBoLTFaIE0yMCAxNiBoMSB2MSBoLTFaIE0yMSAxNiBoMSB2MSBoLTFaCk0yNCAxNiBoMSB2MSBoLTFaIE0yNSAxNiBoMSB2MSBoLTFaIE0yNiAxNiBoMSB2MSBoLTFaIE0yOSAxNiBoMSB2MSBoLTFaIE0zMSAxNiBoMSB2MSBoLTFaIE0zMiAxNiBoMSB2MSBoLTFaIE00IDE3IGgxIHYxIGgtMVogTTUgMTcgaDEgdjEgaC0xWiBNOCAxNyBoMSB2MSBoLTFaIE05IDE3IGgxIHYxIGgtMVogTTEyIDE3IGgxIHYxIGgtMVogTTEzIDE3IGgxIHYxIGgtMVogTTE1IDE3IGgxIHYxIGgtMVogTTE2IDE3IGgxIHYxIGgtMVogTTE3IDE3IGgxIHYxIGgtMVogTTE5IDE3IGgxIHYxIGgtMVogTTIwIDE3IGgxIHYxIGgtMVogTTIxIDE3IGgxIHYxIGgtMVogTTI0IDE3IGgxIHYxIGgtMVogTTI1IDE3IGgxIHYxIGgtMVogTTI2IDE3IGgxIHYxIGgtMVogTTI5IDE3IGgxIHYxIGgtMVogTTMwIDE3IGgxIHYxIGgtMVogTTMyIDE3IGgxIHYxIGgtMVogTTQgMTggaDEgdjEgaC0xWiBNNSAxOCBoMSB2MSBoLTFaIE02IDE4IGgxIHYxIGgtMVogTTggMTggaDEgdjEgaC0xWiBNMTEgMTggaDEgdjEgaC0xWiBNMTMgMTggaDEgdjEgaC0xWiBNMTUgMTggaDEgdjEgaC0xWiBNMTYgMTggaDEgdjEgaC0xWiBNMTggMTggaDEgdjEgaC0xWiBNMTkgMTggaDEgdjEgaC0xWiBNMjAgMTggaDEgdjEgaC0xWiBNMjEgMTggaDEgdjEgaC0xWiBNMjUgMTggaDEgdjEgaC0xWiBNMjcgMTggaDEgdjEgaC0xWiBNMjggMTggaDEgdjEgaC0xWiBNMzEgMTggaDEgdjEgaC0xWiBNMzIgMTggaDEgdjEgaC0xWiBNNSAxOSBoMSB2MSBoLTFaIE03IDE5IGgxIHYxIGgtMVogTTggMTkgaDEgdjEgaC0xWiBNMTEgMTkgaDEgdjEgaC0xWiBNMTQgMTkgaDEgdjEgaC0xWiBNMTYgMTkgaDEgdjEgaC0xWiBNMTcgMTkgaDEgdjEgaC0xWiBNMTggMTkgaDEgdjEgaC0xWiBNMjAgMTkgaDEgdjEgaC0xWiBNMjEgMTkgaDEgdjEgaC0xWiBNMjYgMTkgaDEgdjEgaC0xWiBNMjcgMTkgaDEgdjEgaC0xWiBNMjkgMTkgaDEgdjEgaC0xWiBNMzEgMTkgaDEgdjEgaC0xWiBNNCAyMCBoMSB2MSBoLTFaIE01IDIwIGgxIHYxIGgtMVogTTYgMjAgaDEgdjEgaC0xWiBNOCAyMCBoMSB2MSBoLTFaIE0xMSAyMCBoMSB2MSBoLTFaIE0xMiAyMCBoMSB2MSBoLTFaIE0xNSAyMCBoMSB2MSBoLTFaIE0xOCAyMCBoMSB2MSBoLTFaIE0xOSAyMCBoMSB2MSBoLTFaIE0yMCAyMCBoMSB2MSBoLTFaIE0yMSAyMCBoMSB2MSBoLTFaIE0yNCAyMCBoMSB2MSBoLTFaIE0yNSAyMCBoMSB2MSBoLTFaIE0yNiAyMCBoMSB2MSBoLTFaIE0zMSAyMCBoMSB2MSBoLTFaIE0zMiAyMCBoMSB2MSBoLTFaIE01IDIxIGgxIHYxIGgtMVogTTcgMjEgaDEgdjEgaC0xWiBNOCAyMSBoMSB2MSBoLTFaIE05IDIxIGgxIHYxIGgtMVogTTEzIDIxIGgxIHYxIGgtMVogTTE1IDIxIGgxIHYxIGgtMVogTTE4IDIxIGgxIHYxIGgtMVogTTE5IDIxIGgxIHYxIGgtMVogTTIxIDIxIGgxIHYxIGgtMVogTTIyIDIxIGgxIHYxIGgtMVogTTI0IDIxIGgxIHYxIGgtMVogTTI2IDIxIGgxIHYxIGgtMVogTTMwIDIxIGgxIHYxIGgtMVogTTMyIDIxIGgxIHYxIGgtMVogTTQgMjIgaDEgdjEgaC0xWiBNOCAyMiBoMSB2MSBoLTFaIE05IDIyIGgxIHYxIGgtMVogTTExIDIyIGgxIHYxIGgtMVogTTEyIDIyIGgxIHYxIGgtMVogTTEzIDIyIGgxIHYxIGgtMVogTTE0IDIyIGgxIHYxIGgtMVogTTE3IDIyIGgxIHYxIGgtMVogTTI2IDIyIGgxIHYxIGgtMVogTTI3IDIyIGgxIHYxIGgtMVogTTI5IDIyIGgxIHYxIGgtMVogTTMxIDIyIGgxIHYxIGgtMVogTTMyIDIyIGgxIHYxIGgtMVogTTUgMjMgaDEgdjEgaC0xWiBNNyAyMyBoMSB2MSBoLTFaCk0xMSAyMyBoMSB2MSBoLTFaIE0xMiAyMyBoMSB2MSBoLTFaIE0xNCAyMyBoMSB2MSBoLTFaIE0xNSAyMyBoMSB2MSBoLTFaIE0xOSAyMyBoMSB2MSBoLTFaIE0yMSAyMyBoMSB2MSBoLTFaIE0yNiAyMyBoMSB2MSBoLTFaIE0yNyAyMyBoMSB2MSBoLTFaIE0yOSAyMyBoMSB2MSBoLTFaIE0zMSAyMyBoMSB2MSBoLTFaIE00IDI0IGgxIHYxIGgtMVogTTYgMjQgaDEgdjEgaC0xWiBNNyAyNCBoMSB2MSBoLTFaIE05IDI0IGgxIHYxIGgtMVogTTExIDI0IGgxIHYxIGgtMVogTTEyIDI0IGgxIHYxIGgtMVogTTEzIDI0IGgxIHYxIGgtMVogTTE0IDI0IGgxIHYxIGgtMVogTTE2IDI0IGgxIHYxIGgtMVogTTEzIDI1IGgxIHYxIGgtMVogTTE1IDI1IGgxIHYxIGgtMVogTTE2IDI1IGgxIHYxIGgtMVogTTE3IDI1IGgxIHYxIGgtMVogTTIyIDI1IGgxIHYxIGgtMVogTTMwIDI1IGgxIHYxIGgtMVogTTMxIDI1IGgxIHYxIGgtMVogTTMyIDI1IGgxIHYxIGgtMVogTTE0IDI2IGgxIHYxIGgtMVogTTE1IDI2IGgxIHYxIGgtMVogTTE2IDI2IGgxIHYxIGgtMVogTTE4IDI2IGgxIHYxIGgtMVogTTIxIDI2IGgxIHYxIGgtMVogTTIzIDI2IGgxIHYxIGgtMVogTTI5IDI2IGgxIHYxIGgtMVogTTMxIDI2IGgxIHYxIGgtMVogTTMyIDI2IGgxIHYxIGgtMVogTTE0IDI3IGgxIHYxIGgtMVogTTE2IDI3IGgxIHYxIGgtMVogTTE3IDI3IGgxIHYxIGgtMVogTTE4IDI3IGgxIHYxIGgtMVogTTE5IDI3IGgxIHYxIGgtMVogTTIwIDI3IGgxIHYxIGgtMVogTTIxIDI3IGgxIHYxIGgtMVogTTIyIDI3IGgxIHYxIGgtMVogTTMxIDI3IGgxIHYxIGgtMVogTTE0IDI4IGgxIHYxIGgtMVogTTE1IDI4IGgxIHYxIGgtMVogTTE4IDI4IGgxIHYxIGgtMVogTTE5IDI4IGgxIHYxIGgtMVogTTIxIDI4IGgxIHYxIGgtMVogTTMyIDI4IGgxIHYxIGgtMVogTTE0IDI5IGgxIHYxIGgtMVogTTE1IDI5IGgxIHYxIGgtMVogTTE4IDI5IGgxIHYxIGgtMVogTTI0IDI5IGgxIHYxIGgtMVogTTI3IDI5IGgxIHYxIGgtMVogTTI4IDI5IGgxIHYxIGgtMVogTTMwIDI5IGgxIHYxIGgtMVogTTMxIDI5IGgxIHYxIGgtMVogTTMyIDI5IGgxIHYxIGgtMVogTTE3IDMwIGgxIHYxIGgtMVogTTIwIDMwIGgxIHYxIGgtMVogTTIyIDMwIGgxIHYxIGgtMVogTTIzIDMwIGgxIHYxIGgtMVogTTI1IDMwIGgxIHYxIGgtMVogTTI3IDMwIGgxIHYxIGgtMVogTTI4IDMwIGgxIHYxIGgtMVogTTMwIDMwIGgxIHYxIGgtMVogTTMyIDMwIGgxIHYxIGgtMVogTTE0IDMxIGgxIHYxIGgtMVogTTE1IDMxIGgxIHYxIGgtMVogTTE5IDMxIGgxIHYxIGgtMVogTTIwIDMxIGgxIHYxIGgtMVogTTIxIDMxIGgxIHYxIGgtMVogTTIyIDMxIGgxIHYxIGgtMVogTTIzIDMxIGgxIHYxIGgtMVogTTI0IDMxIGgxIHYxIGgtMVogTTI4IDMxIGgxIHYxIGgtMVogTTMxIDMxIGgxIHYxIGgtMVogTTEzIDMyIGgxIHYxIGgtMVogTTE0IDMyIGgxIHYxIGgtMVogTTE2IDMyIGgxIHYxIGgtMVogTTIwIDMyIGgxIHYxIGgtMVogTTIxIDMyIGgxIHYxIGgtMVogTTI0IDMyIGgxIHYxIGgtMVogTTI2IDMyIGgxIHYxIGgtMVogTTI3IDMyIGgxIHYxIGgtMVogTTMxIDMyIGgxIHYxIGgtMVogTTMyIDMyIGgxIHYxIGgtMVoiLz4KPHBhdGggY2xhc3M9InFyLWZpbmRlci1kYXJrIGRhcmsgcXJjb2RlIiBmaWxsPSIjMDAwIiBkPSJNNCA0IGgxIHYxIGgtMVogTTUgNCBoMSB2MSBoLTFaIE02IDQgaDEgdjEgaC0xWiBNNyA0IGgxIHYxIGgtMVogTTggNCBoMSB2MSBoLTFaIE05IDQgaDEgdjEgaC0xWiBNMTAgNCBoMSB2MSBoLTFaIE0yNiA0IGgxIHYxIGgtMVogTTI3IDQgaDEgdjEgaC0xWiBNMjggNCBoMSB2MSBoLTFaIE0yOSA0IGgxIHYxIGgtMVogTTMwIDQgaDEgdjEgaC0xWiBNMzEgNCBoMSB2MSBoLTFaIE0zMiA0IGgxIHYxIGgtMVogTTQgNSBoMSB2MSBoLTFaIE0xMCA1IGgxIHYxIGgtMVogTTI2IDUgaDEgdjEgaC0xWiBNMzIgNSBoMSB2MSBoLTFaIE00IDYgaDEgdjEgaC0xWiBNMTAgNiBoMSB2MSBoLTFaIE0yNiA2IGgxIHYxIGgtMVogTTMyIDYgaDEgdjEgaC0xWiBNNCA3IGgxIHYxIGgtMVogTTEwIDcgaDEgdjEgaC0xWiBNMjYgNyBoMSB2MSBoLTFaIE0zMiA3IGgxIHYxIGgtMVogTTQgOCBoMSB2MSBoLTFaIE0xMCA4IGgxIHYxIGgtMVogTTI2IDggaDEgdjEgaC0xWiBNMzIgOCBoMSB2MSBoLTFaIE00IDkgaDEgdjEgaC0xWiBNMTAgOSBoMSB2MSBoLTFaIE0yNiA5IGgxIHYxIGgtMVogTTMyIDkgaDEgdjEgaC0xWiBNNCAxMCBoMSB2MSBoLTFaIE01IDEwIGgxIHYxIGgtMVogTTYgMTAgaDEgdjEgaC0xWiBNNyAxMCBoMSB2MSBoLTFaIE04IDEwIGgxIHYxIGgtMVogTTkgMTAgaDEgdjEgaC0xWiBNMTAgMTAgaDEgdjEgaC0xWiBNMjYgMTAgaDEgdjEgaC0xWiBNMjcgMTAgaDEgdjEgaC0xWiBNMjggMTAgaDEgdjEgaC0xWiBNMjkgMTAgaDEgdjEgaC0xWiBNMzAgMTAgaDEgdjEgaC0xWiBNMzEgMTAgaDEgdjEgaC0xWiBNMzIgMTAgaDEgdjEgaC0xWiBNNCAyNiBoMSB2MSBoLTFaIE01IDI2IGgxIHYxIGgtMVogTTYgMjYgaDEgdjEgaC0xWiBNNyAyNiBoMSB2MSBoLTFaIE04IDI2IGgxIHYxIGgtMVogTTkgMjYgaDEgdjEgaC0xWiBNMTAgMjYgaDEgdjEgaC0xWiBNNCAyNyBoMSB2MSBoLTFaIE0xMCAyNyBoMSB2MSBoLTFaIE00IDI4IGgxIHYxIGgtMVogTTEwIDI4IGgxIHYxIGgtMVogTTQgMjkgaDEgdjEgaC0xWiBNMTAgMjkgaDEgdjEgaC0xWiBNNCAzMCBoMSB2MSBoLTFaIE0xMCAzMCBoMSB2MSBoLTFaIE00IDMxIGgxIHYxIGgtMVogTTEwIDMxIGgxIHYxIGgtMVogTTQgMzIgaDEgdjEgaC0xWiBNNSAzMiBoMSB2MSBoLTFaIE02IDMyIGgxIHYxIGgtMVogTTcgMzIgaDEgdjEgaC0xWiBNOCAzMiBoMSB2MSBoLTFaIE05IDMyIGgxIHYxIGgtMVogTTEwIDMyIGgxIHYxIGgtMVoiLz4KPHBhdGggY2xhc3M9InFyLWFsaWdubWVudC1kYXJrIGRhcmsgcXJjb2RlIiBmaWxsPSIjMDAwIiBkPSJNMjQgMjQgaDEgdjEgaC0xWiBNMjUgMjQgaDEgdjEgaC0xWiBNMjYgMjQgaDEgdjEgaC0xWiBNMjcgMjQgaDEgdjEgaC0xWiBNMjggMjQgaDEgdjEgaC0xWiBNMjQgMjUgaDEgdjEgaC0xWiBNMjggMjUgaDEgdjEgaC0xWiBNMjQgMjYgaDEgdjEgaC0xWiBNMjYgMjYgaDEgdjEgaC0xWiBNMjggMjYgaDEgdjEgaC0xWiBNMjQgMjcgaDEgdjEgaC0xWiBNMjggMjcgaDEgdjEgaC0xWiBNMjQgMjggaDEgdjEgaC0xWiBNMjUgMjggaDEgdjEgaC0xWiBNMjYgMjggaDEgdjEgaC0xWiBNMjcgMjggaDEgdjEgaC0xWiBNMjggMjggaDEgdjEgaC0xWiIvPgo8cGF0aCBjbGFzcz0icXItdGltaW5nLWRhcmsgZGFyayBxcmNvZGUiIGZpbGw9IiMwMDAiIGQ9Ik0xMiAxMCBoMSB2MSBoLTFaIE0xNCAxMCBoMSB2MSBoLTFaIE0xNiAxMCBoMSB2MSBoLTFaIE0xOCAxMCBoMSB2MSBoLTFaIE0yMCAxMCBoMSB2MSBoLTFaIE0yMiAxMCBoMSB2MSBoLTFaIE0yNCAxMCBoMSB2MSBoLTFaIE0xMCAxMiBoMSB2MSBoLTFaIE0xMCAxNCBoMSB2MSBoLTFaIE0xMCAxNiBoMSB2MSBoLTFaIE0xMCAxOCBoMSB2MSBoLTFaIE0xMCAyMCBoMSB2MSBoLTFaIE0xMCAyMiBoMSB2MSBoLTFaIE0xMCAyNCBoMSB2MSBoLTFaIi8+CjxwYXRoIGNsYXNzPSJxci1mb3JtYXQtZGFyayBkYXJrIHFyY29kZSIgZmlsbD0iIzAwMCIgZD0iTTEyIDYgaDEgdjEgaC0xWiBNMTIgMTEgaDEgdjEgaC0xWiBNNCAxMiBoMSB2MSBoLTFaIE01IDEyIGgxIHYxIGgtMVogTTYgMTIgaDEgdjEgaC0xWiBNOCAxMiBoMSB2MSBoLTFaIE05IDEyIGgxIHYxIGgtMVogTTExIDEyIGgxIHYxIGgtMVogTTEyIDEyIGgxIHYxIGgtMVogTTI1IDEyIGgxIHYxIGgtMVogTTI2IDEyIGgxIHYxIGgtMVogTTMwIDEyIGgxIHYxIGgtMVogTTEyIDI2IGgxIHYxIGgtMVogTTEyIDI3IGgxIHYxIGgtMVogTTEyIDI4IGgxIHYxIGgtMVogTTEyIDMwIGgxIHYxIGgtMVogTTEyIDMxIGgxIHYxIGgtMVogTTEyIDMyIGgxIHYxIGgtMVoiLz4KPHBhdGggY2xhc3M9InFyLWZpbmRlci1kb3QgZGFyayBxcmNvZGUiIGZpbGw9IiMwMDAiIGQ9Ik02IDYgaDEgdjEgaC0xWiBNNyA2IGgxIHYxIGgtMVogTTggNiBoMSB2MSBoLTFaIE0yOCA2IGgxIHYxIGgtMVogTTI5IDYgaDEgdjEgaC0xWiBNMzAgNiBoMSB2MSBoLTFaIE02IDcgaDEgdjEgaC0xWiBNNyA3IGgxIHYxIGgtMVogTTggNyBoMSB2MSBoLTFaIE0yOCA3IGgxIHYxIGgtMVogTTI5IDcgaDEgdjEgaC0xWiBNMzAgNyBoMSB2MSBoLTFaIE02IDggaDEgdjEgaC0xWiBNNyA4IGgxIHYxIGgtMVogTTggOCBoMSB2MSBoLTFaIE0yOCA4IGgxIHYxIGgtMVogTTI5IDggaDEgdjEgaC0xWiBNMzAgOCBoMSB2MSBoLTFaIE02IDI4IGgxIHYxIGgtMVogTTcgMjggaDEgdjEgaC0xWiBNOCAyOCBoMSB2MSBoLTFaIE02IDI5IGgxIHYxIGgtMVogTTcgMjkgaDEgdjEgaC0xWiBNOCAyOSBoMSB2MSBoLTFaIE02IDMwIGgxIHYxIGgtMVogTTcgMzAgaDEgdjEgaC0xWiBNOCAzMCBoMSB2MSBoLTFaIi8+Cjwvc3ZnPgo=" alt="QR code to open kiosk on phone">
+          </div>
+          <div class="qr-copy">
+            <strong>Open on a phone</strong>
+            Scan to check in from your mobile browser. Office code: <strong>SHR-2026</strong>
+                          <br><a href="#demo-backend">Print staff QR badges →</a>
+                      </div>
+        </div>
+      </section>
+
+      <!-- Right: Calm Hairline Activity Feed -->
+      <section class="feed-panel" aria-label="Today's check-ins">
+        <div class="feed-header">
+          <div class="feed-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--b-green)" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            <span>Today</span>
+            <span class="count-badge">2</span>
+          </div>
+          <label for="feed-search" style="position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden;">Search staff</label>
+          <input type="search" id="feed-search" class="search-input" placeholder="Search name or ID…">
+        </div>
+
+        <div class="feed-list" id="scan-feed-list">
+                                  <div class="feed-row">
+              <div class="avatar av-late" aria-hidden="true">SR</div>
+              <div class="row-main">
+                <div class="row-name">SRENG SREYNATH</div>
+                <div class="row-sub">EMP-001 · 08:00 – 17:00</div>
+              </div>
+              <div class="row-times">
+                <div class="time-main">
+                  <span class="status-text st-late">
+                    <span class="dot dot-rose" aria-hidden="true"></span>
+                     Late 300m                   </span>
+                  <span>13:00</span>
+                </div>
+                <div class="time-out">Out 13:00</div>
+              </div>
+            </div>
+                                  <div class="feed-row">
+              <div class="avatar av-late" aria-hidden="true">BO</div>
+              <div class="row-main">
+                <div class="row-name">BOPHA KIM</div>
+                <div class="row-sub">EMP-008 · 08:00 – 17:00</div>
+              </div>
+              <div class="row-times">
+                <div class="time-main">
+                  <span class="status-text st-late">
+                    <span class="dot dot-rose" aria-hidden="true"></span>
+                     Late 300m                   </span>
+                  <span>13:00</span>
+                </div>
+                <div class="time-out">Out —</div>
+              </div>
+            </div>
+                  </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Calm Live Clock (Phnom Penh)
+    function updateClock() {
+      const now = new Date();
+      const parts = now.toLocaleTimeString('en-GB', { hour12: false, timeZone: 'Asia/Phnom_Penh' }).split(':');
+      document.getElementById('clock-hm').textContent = `${parts[0]}:${parts[1]}`;
+      document.getElementById('clock-sec').textContent = `:${parts[2]}`;
+      document.getElementById('live-date').textContent = now.toLocaleDateString('en-GB', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Phnom_Penh'
+      });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Segmented Mode Toggle
+    const modeInput = document.getElementById('scan-mode');
+    const submitBtn = document.getElementById('submit-btn');
+    const labels = { auto: 'Check in / out', check_in: 'Check in', check_out: 'Check out' };
+    document.querySelectorAll('.seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        modeInput.value = btn.dataset.mode;
+        submitBtn.textContent = labels[btn.dataset.mode] || 'Submit';
+        document.querySelectorAll('.seg-btn').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+        document.getElementById('employee_code')?.focus();
+      });
+    });
+
+    // Subtle Sound Toggle
+    let soundOn = localStorage.getItem('kiosk_sound') !== 'off';
+    const soundBtn = document.getElementById('sound-toggle');
+    const soundLbl = document.getElementById('sound-label');
+    function syncSound() {
+      soundBtn.setAttribute('aria-pressed', String(soundOn));
+      soundLbl.textContent = soundOn ? 'Sound on' : 'Muted';
+    }
+    syncSound();
+    soundBtn.addEventListener('click', () => {
+      soundOn = !soundOn;
+      localStorage.setItem('kiosk_sound', soundOn ? 'on' : 'off');
+      syncSound();
+    });
+
+    const fb = document.getElementById('scan-feedback-banner');
+    if (fb && soundOn) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.value = fb.dataset.sound === 'ok' ? 880 : 420;
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+        osc.start(); osc.stop(ctx.currentTime + 0.18);
+      } catch (_) {}
+    }
+
+    // Live Search Filter
+    document.getElementById('feed-search')?.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('#scan-feed-list .feed-row').forEach((row) => {
+        row.style.display = !q || row.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+      });
+    });
+
+    // Camera QR Scanner (native BarcodeDetector)
+    const startBtn = document.getElementById('start-camera-btn');
+    const stopBtn = document.getElementById('stop-camera-btn');
+    const camBox = document.getElementById('camera-box');
+    const video = document.getElementById('camera-video');
+    const camStatus = document.getElementById('camera-status');
+    const codeInput = document.getElementById('employee_code');
+    const methodInput = document.getElementById('scan-method');
+    const form = document.getElementById('scan-form');
+    let stream = null, scanning = false;
+
+    function stopCamera() {
+      scanning = false;
+      if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+      camBox.style.display = 'none';
+      stopBtn.style.display = 'none';
+      startBtn.style.display = 'inline-flex';
+      camStatus.textContent = '';
+    }
+    stopBtn.addEventListener('click', stopCamera);
+
+    startBtn.addEventListener('click', async () => {
+      if (!('BarcodeDetector' in window)) {
+        camStatus.textContent = 'Camera scanning works on Chrome/Edge/Android. You can use a USB scanner or enter an ID above.';
+        return;
+      }
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        video.srcObject = stream;
+        await video.play();
+        camBox.style.display = 'block';
+        startBtn.style.display = 'none';
+        stopBtn.style.display = 'inline-flex';
+        camStatus.textContent = 'Point camera at a staff QR badge…';
+        scanning = true;
+
+        const detector = new BarcodeDetector({ formats: ['qr_code'] });
+        const loop = async () => {
+          if (!scanning) return;
+          try {
+            const codes = await detector.detect(video);
+            if (codes.length > 0) {
+              codeInput.value = codes[0].rawValue.trim();
+              methodInput.value = 'qr_scan';
+              stopCamera();
+              form.submit();
+              return;
+            }
+          } catch (_) {}
+          requestAnimationFrame(loop);
+        };
+        loop();
+      } catch (err) {
+        camStatus.textContent = 'Camera error: ' + err.message;
+      }
+    });
+  </script>
+<style>
+  .gh-demo-bar {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9998;
+    background: rgba(20, 44, 80, 0.94);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .gh-demo-bar .tag {
+    background: #f5c000;
+    color: #142c50;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .gh-demo-bar a {
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 2px 6px;
+    border-radius: 999px;
+  }
+  .gh-demo-bar a:hover { background: rgba(255,255,255,0.16); color: #fff; }
+  @media (max-width: 640px) {
+    .gh-demo-bar { bottom: 8px; gap: 6px; font-size: 11px; padding: 5px 10px; }
+    .gh-demo-bar .tag { display: none; }
+  }
+</style>
+<nav class="gh-demo-bar" aria-label="GitHub Pages preview navigation">
+  <span class="tag">Preview</span>
+  <a href="./index.html">Home</a>
+  <a href="./dashboard.html">Dashboard</a>
+  <a href="./radar.html">Radar</a>
+  <a href="./scan.html">Scan</a>
+  <a href="./staff.html">Staff App</a>
+</nav>
+<script>
+  document.addEventListener('submit', function (e) {
+    if (e.target.matches('[data-demo-form]')) {
+      e.preventDefault();
+      alert('This is a static GitHub Pages preview. Run the Laravel 12 app locally (or deploy to Render / Railway / PHP hosting) for live database saving.');
+    }
+  });
+  document.addEventListener('click', function (e) {
+    const a = e.target.closest('a[href="#demo-backend"]');
+    if (a) {
+      e.preventDefault();
+      alert('Full backend module (available in the Laravel 12 source code on GitHub). Preview pages available: Dashboard, Live Office Floor (Radar), Scan Kiosk, and Staff App.');
+    }
+  });
+</script>
+</body>
+</html>

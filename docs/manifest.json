@@ -1,0 +1,9 @@
+{
+  "name": "Sokha HR Staff App",
+  "short_name": "Sokha HR",
+  "start_url": "/staff",
+  "display": "standalone",
+  "background_color": "#142c50",
+  "theme_color": "#142c50",
+  "description": "Mobile self-service app for staff check-in, leave, overtime, payslips, and HR requests."
+}

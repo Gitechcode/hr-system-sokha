@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Sokha HR Company</title>
+  <link rel="stylesheet" href="./css/hr-system.css">
+  </head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Left Dark Charcoal Sidebar (CheckinMe-inspired) -->
+    <aside id="app-sidebar" class="sidebar" aria-label="Sidebar">
+      <a href="./dashboard.html" class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">HR</div>
+        <div class="brand-meta">
+          <div class="brand-name">Sokha HR Company</div>
+          <div class="brand-code">Code: SHR-2026</div>
+        </div>
+      </a>
+
+      <div class="sidebar-search">
+        <label for="sidebar-search-input" class="visually-hidden">Search menu</label>
+        <input type="search" id="sidebar-search-input" placeholder="Search" autocomplete="off">
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary">
+        <ul id="sidebar-menu">
+          <li class="sidebar-item">
+            <a href="./dashboard.html" class="sidebar-link"  aria-current="page" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 13l4-4"/><circle cx="12" cy="12" r="9"/></svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Employees</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Attendances</span>
+              <span class="sidebar-badge badge-blue">Live</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="./radar.html" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><line x1="12" y1="12" x2="19" y2="5"/></svg>
+              <span>Staff Radar</span>
+              <span class="sidebar-badge badge-gold">New</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="./scan.html" class="sidebar-link" target="_blank" rel="noopener">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span>Scan Check-In</span>
+              <span class="sidebar-badge badge-gold">QR</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="./staff.html" class="sidebar-link" target="_blank" rel="noopener">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              <span>Staff Mobile App</span>
+              <span class="sidebar-badge badge-blue">App</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Shifts</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              <span>Holidays</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="18" y1="8" x2="23" y2="13"/><line x1="23" y1="8" x2="18" y2="13"/></svg>
+              <span>Leave</span>
+              <span class="sidebar-badge badge-gold">1</span>            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span>Overtime</span>
+                          </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Discipline</span>
+              <span class="sidebar-badge badge-gold">New</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>Coaching (1-2-1)</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span>HR Operations</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <span>Payrolls</span>
+              <span class="sidebar-badge badge-gold">New</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span>Feedback</span>
+              <span class="sidebar-badge badge-blue">1</span>            </a>
+          </li>
+
+          <li class="sidebar-item">
+                        <button type="button" class="sidebar-group-btn" aria-expanded="false" aria-controls="submenu-setup">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Setup</span>
+              <span class="sidebar-chevron" aria-hidden="true">&#8250;</span>
+            </button>
+            <ul id="submenu-setup" class="sidebar-submenu"  hidden >
+              <li>
+                <a href="#demo-backend" class="sidebar-link" >
+                  <span>Branches &amp; Depts</span>
+                </a>
+              </li>
+              <li>
+                <a href="#demo-backend" class="sidebar-link" >
+                  <span>Company &amp; KPI Targets</span>
+                </a>
+              </li>
+              <li>
+                <a href="#demo-backend" class="sidebar-link" >
+                  <span>User Accounts</span>
+                </a>
+              </li>
+              <li>
+                <a href="#demo-backend" class="sidebar-link" target="_blank" rel="noopener">
+                  <span>Staff QR ID Badges</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span>Reports</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        Daily HR System v1.0<br>
+        Laravel 12 &bull; SQLite
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="sidebar-toggle" class="icon-btn" aria-label="Toggle sidebar" aria-controls="app-sidebar" aria-expanded="true">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <span class="khmer" style="font-size:0.84rem; color:#495057; font-weight:600;">
+                          ក្រុមហ៊ុន សុខា / Sokha HR Company
+                      </span>
+        </div>
+
+        <div class="topbar-right">
+          <form method="POST" action="#" data-demo-form="1" class="locale-switcher" aria-label="Language display mode">
+            <input type="hidden" name="_token" value="Zz2mI7W1GmbUlZSlz4BTcYsldMVCx1OrVIynhrgH" autocomplete="off">            <button type="submit" name="locale" value="both" class="locale-btn is-active" title="Khmer + English">KM/EN</button>
+            <button type="submit" name="locale" value="en" class="locale-btn " title="English">EN</button>
+            <button type="submit" name="locale" value="km" class="locale-btn " title="Khmer">ខ្មែរ</button>
+          </form>
+
+          <div class="user-chip">
+            <span class="user-avatar" aria-hidden="true">S</span>
+            <span>Sokha Admin</span>
+          </div>
+
+          <button type="button" id="fullscreen-toggle" class="icon-btn" aria-label="Toggle fullscreen">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          </button>
+
+          <form method="POST" action="#" data-demo-form="1" style="margin:0;">
+            <input type="hidden" name="_token" value="Zz2mI7W1GmbUlZSlz4BTcYsldMVCx1OrVIynhrgH" autocomplete="off">            <button type="submit" class="btn btn-outline btn-sm">Logout</button>
+          </form>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content">
+        
+        
+          <div class="page-header">
+    <div class="page-title-wrap">
+      <h1 class="page-title">Dashboard</h1>
+      <a href="./dashboard.html/export-xlsx?date=2026-12-31" class="pill-action pill-green">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export Excel
+      </a>
+      <a href="./dashboard.html/export-csv?date=2026-12-31" class="pill-action">
+        Export CSV
+      </a>
+      <a href="./dashboard.html/print?date=2026-12-31" target="_blank" rel="noopener" class="pill-action pill-navy">
+        Print Report
+      </a>
+      <a href="./radar.html?date=2026-12-31" class="pill-action" style="background:#1d4ed8; color:#fff;">
+        📡 Live Staff Radar
+      </a>
+    </div>
+    <div class="breadcrumb">Dashboard &bull; 2026-12-31</div>
+  </div>
+
+  <!-- CheckinMe-style Hero: Left Filter Column + Vibrant Solid Stat Cards -->
+  <section class="dashboard-hero-grid" aria-label="Filters and workforce summary">
+    <search class="filter-panel">
+      <form method="GET" action="#" data-demo-form="1">
+        <div class="filter-heading">Filter <span class="req" aria-hidden="true">*</span></div>
+        <div class="field">
+          <label for="filter-date" class="visually-hidden">Date</label>
+          <input type="date" id="filter-date" name="date" value="2026-12-31" required>
+        </div>
+
+        <div class="field">
+          <label for="filter-branch">Branch</label>
+          <select id="filter-branch" name="branch_id">
+            <option value="">All Branches</option>
+                          <option value="3" >Battambang Branch</option>
+                          <option value="1" >Phnom Penh HQ</option>
+                          <option value="2" >Siem Reap Branch</option>
+                      </select>
+        </div>
+
+        <div style="display:flex; gap:0.5rem;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">Apply Filter</button>
+          <a href="./dashboard.html" class="btn btn-outline">Today</a>
+        </div>
+      </form>
+    </search>
+
+    <div class="stat-cards-grid">
+      <div class="stat-card bg-blue">
+        <div>
+          <div class="stat-card-label">Active Employees</div>
+          <div class="stat-card-sublabel khmer">បុគ្គលិកសកម្ម</div>        </div>
+        <div class="stat-card-value">20</div>
+        <svg class="stat-card-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+      </div>
+
+      <div class="stat-card bg-green">
+        <div>
+          <div class="stat-card-label">Attendances</div>
+          <div class="stat-card-sublabel khmer">បុគ្គលិកមានវត្តមាន</div>        </div>
+        <div class="stat-card-value">2</div>
+        <svg class="stat-card-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+      </div>
+
+      <div class="stat-card bg-yellow">
+        <div>
+          <div class="stat-card-label">Request Leaves</div>
+          <div class="stat-card-sublabel khmer">សំណើឈប់សម្រាក</div>        </div>
+        <div class="stat-card-value">0</div>
+        <svg class="stat-card-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+      </div>
+
+      <div class="stat-card bg-red">
+        <div>
+          <div class="stat-card-label">Absents</div>
+          <div class="stat-card-sublabel khmer">អវត្តមាន</div>        </div>
+        <div class="stat-card-value">0</div>
+        <svg class="stat-card-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+      </div>
+
+      <div class="stat-card bg-slate">
+        <div>
+          <div class="stat-card-label">Not Yet Started</div>
+          <div class="stat-card-sublabel khmer">មិនទាន់ចូល</div>        </div>
+        <div class="stat-card-value">18</div>
+        <svg class="stat-card-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+      </div>
+
+      <div class="stat-card bg-green">
+        <div>
+          <div class="stat-card-label">Holiday</div>
+          <div class="stat-card-sublabel khmer">ថ្ងៃឈប់សម្រាក</div>        </div>
+        <div class="stat-card-value">0</div>
+        <svg class="stat-card-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+      </div>
+
+      <div class="stat-card bg-blue">
+        <div>
+          <div class="stat-card-label">Dayoff</div>
+          <div class="stat-card-sublabel khmer">ថ្ងៃសម្រាក</div>        </div>
+        <div class="stat-card-value">0</div>
+        <svg class="stat-card-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Joyful HR Pulse Strip: Traffic Heads-Up, Silent Care Alerts & Team Kudos -->
+      <section aria-label="Team pulse and kudos" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:0.85rem; margin-bottom:1.15rem;">
+      
+      
+              <div class="panel-card" style="padding:0.85rem 1rem; margin:0; border-left:4px solid #0284c7; background:#f0f9ff;">
+          <div style="font-size:0.82rem; font-weight:700; color:#075985; margin-bottom:0.35rem;">☕ Top Team Helpers (Kudos)</div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+                          <span style="background:#fff; border:1px solid #bae6fd; color:#0369a1; border-radius:999px; padding:0.18rem 0.58rem; font-size:0.74rem; font-weight:600;">
+                MORM SOKCHEA &times; 3
+              </span>
+                          <span style="background:#fff; border:1px solid #bae6fd; color:#0369a1; border-radius:999px; padding:0.18rem 0.58rem; font-size:0.74rem; font-weight:600;">
+                LY SOPHANITH &times; 1
+              </span>
+                      </div>
+        </div>
+          </section>
+  
+  <!-- Side-by-side Live Panels (Attendances & Absents/Leave/Holiday/Dayoff) -->
+  <section class="split-panels" aria-label="Daily attendance lists">
+    <div class="panel-card">
+      <div class="panel-header-blue">
+        <div class="title-group">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg>
+          <span id="attendances-panel-title">Attendances (2)</span>
+        </div>
+        <a href="#demo-backend" class="btn btn-sm" style="background:rgba(255,255,255,0.2); color:#fff;">Edit Sheet</a>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="attendances-panel-title" class="table-wrapper table-scroll-fixed">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col" style="width:44px; text-align:center;">#</th>
+              <th scope="col">Name</th>
+              <th scope="col">Check</th>
+            </tr>
+          </thead>
+          <tbody>
+                                        <tr>
+                <td style="text-align:center;">1</td>
+                <td>
+                  <div class="emp-name-bold">
+                    SRENG SREYNATH
+                    <span title="Mood: happy">😊</span>                  </div>
+                  <div class="emp-sub">Sale Executive (Phnom Penh HQ)</div>
+                                  </td>
+                <td>
+                  <div>
+                    <span style="color:#6c757d;">In:</span>
+                    2026-12-31 13:00
+                                          <span class="tag-late">late (300m)</span>
+                                        (Phnom Penh HQ)
+                  </div>
+                  <div>
+                    <span style="color:#6c757d;">Out:</span>
+                                          13:00
+                                                            </div>
+                                      <div style="margin-top:0.2rem; display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap; font-size:0.72rem;">
+                                              <span class="status-pill status-achieved" style="padding:0.08rem 0.42rem; font-size:0.68rem;">Fingerprint</span>
+                                                                                      </div>
+                                                        <div style="margin-top:0.25rem;">
+                      <a href="#demo-backend" class="btn btn-outline btn-sm" style="padding:0.12rem 0.42rem; font-size:0.72rem; color:#991b1b; border-color:#fca5a5; background:#fef2f2;">
+                        &#9888; HR Action
+                      </a>
+                    </div>
+                                  </td>
+              </tr>
+                                        <tr>
+                <td style="text-align:center;">2</td>
+                <td>
+                  <div class="emp-name-bold">
+                    BOPHA KIM
+                                      </div>
+                  <div class="emp-sub">Customer Care Lead (Phnom Penh HQ)</div>
+                                  </td>
+                <td>
+                  <div>
+                    <span style="color:#6c757d;">In:</span>
+                    2026-12-31 13:00
+                                          <span class="tag-late">late (300m)</span>
+                                        (Phnom Penh HQ)
+                  </div>
+                  <div>
+                    <span style="color:#6c757d;">Out:</span>
+                                          ---
+                                      </div>
+                                      <div style="margin-top:0.2rem; display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap; font-size:0.72rem;">
+                                                                                      </div>
+                                                        <div style="margin-top:0.25rem;">
+                      <a href="#demo-backend" class="btn btn-outline btn-sm" style="padding:0.12rem 0.42rem; font-size:0.72rem; color:#991b1b; border-color:#fca5a5; background:#fef2f2;">
+                        &#9888; HR Action
+                      </a>
+                    </div>
+                                  </td>
+              </tr>
+                      </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-header-blue">
+        <div class="title-group">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="9" y1="12" x2="15" y2="18"/><line x1="15" y1="12" x2="9" y2="18"/></svg>
+          <span id="exceptions-panel-title">Absents, Leave, Holiday, Dayoff (18)</span>
+        </div>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="exceptions-panel-title" class="table-wrapper table-scroll-fixed">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col" style="width:44px; text-align:center;">#</th>
+              <th scope="col">Name</th>
+              <th scope="col">Note</th>
+            </tr>
+          </thead>
+          <tbody>
+                          <tr>
+                <td style="text-align:center;">1</td>
+                <td>
+                  <div class="emp-name-bold">MORM SOKCHEA</div>
+                  <div class="emp-sub">Operations Staff (Phnom Penh HQ)</div>
+                </td>
+                <td>
+                                      <span class="status-pill status-pending">Not Yet Started</span>
+                                    <div class="emp-sub" style="margin-top:2px;">No check-in yet</div>
+                </td>
+              </tr>
+                          <tr>
+                <td style="text-align:center;">2</td>
+                <td>
+                  <div class="emp-name-bold">LONG THANNAT</div>
+                  <div class="emp-sub">System Specialist (Phnom Penh HQ)</div>
+                </td>
+                <td>
+                                      <span class="status-pill status-pending">Not Yet Started</span>
+                                    <div class="emp-sub" style="margin-top:2px;">No check-in yet</div>
+                </td>
+              </tr>
+                          <tr>
+                <td style="text-align:center;">3</td>
+                <td>
+                  <div class="emp-name-bold">CHAN DARA</div>
+                  <div class="emp-sub">Operations Lead (Phnom Penh HQ)</div>
+                </td>
+                <td>
+                                      <span class="status-pill status-pending">Not Yet Started</span>
+                                    <div class="emp-sub" style="margin-top:2px;">No check-in yet</div>
+                </td>
+              </tr>
+                          <tr>
+                <td style="text-align:center;">4</td>
+                <td>
+                  <div class="emp-name-bold">SREY LEAK</div>
+                  <div class="emp-sub">Sales Supervisor (Phnom Penh HQ)</div>
+                </td>
+                <td>
+                                      <span class="status-pill status-pending">Not Yet Started</span>
+                                    <div class="emp-sub" style="margin-top:2px;">No check-in yet</div>
+                </td>
+              </tr>
+                          <tr>
+                <td style="text-align:center;">5</td>
+                <td>
+                  <div class="emp-name-bold">VANNA PISETH</div>
+                  <div class="emp-sub">Senior Accountant (Phnom Penh HQ)</div>
+                </td>
+                <td>
+                                      <span class="status-pill status-pending">Not Yet Started</span>
+                                    <div class="emp-sub" style="margin-top:2px;">No check-in yet</div>
+                </td>
+              </tr>
+                          <tr>
+                <td style="text-align:center;">6</td>
+                <td>
+                  <div class="emp-name-bold">RITHY SOVANN</div>
+                  <div class="emp-sub">Web Developer (Phnom Penh HQ)</div>
+                </td>
+                <td>
+                                      <span class="status-pill status-pending">Not Yet Started</span>
+                                    <div class="emp-sub" style="margin-top:2px;">No check-in yet</div>
+                </td>
+              </tr>
+                          <tr>
+                <td style="text-align:center;">7</td>
+                <td>
+                  <div class="emp-name-bold">CHEA RATTANA</div>
+                  <div class="emp-sub">Branch Sales (Siem Reap Branch)</div>
+                </td>
+                <td>
+                                      <span class="status-pill status-pending">Not Yet Started</span>
+                                    <div class="emp-sub" style="margin-top:2px;">No check-in yet</div>
+                </td>
+              </tr>
+                          <tr>
+                <td style="text-align:center;">8</td>
+                <td>
+                  <div class="emp-name-bold">MEAS SOKHA</div>
+                  <div class="emp-sub">Store Keeper (Siem Reap Branch)</div>
+                </td>
+                <td>
+                                      <span class="status-pill status-pending">Not Yet Started</span>
+                                    <div class="emp-sub" style="margin-top:2px;">No check-in yet</div>
+                </td>
+              </tr>
+                          <tr>
+                <td style="text-align:center;">9</td>
+                <td>
+                  <div class="emp-name-bold">NEANG SOPHEAP</div>
+                  <div class="emp-sub">Support Agent (Siem Reap Branch)</div>
+                </td>
+                <td>
+                                      <span class="status-pill status-pending">Not Yet Started</span>
+                                    <div class="emp-sub" style="margin-top:2px;">No check-in yet</div>
+                </td>
+              </tr>
+                          <tr>
+                <td style="text-align:center;">10</td>
+                <td>
+                  <div class="emp-name-bold">HENG VIRAK</div>
+                  <div class="emp-sub">Field Officer (Battambang Branch)</div>
+                </td>
+                <td>
+                                      <span class="status-pill status-pending">Not Yet Started</span>
+                                    <div class="emp-sub" style="margin-top:2px;">No check-in yet</div>
+                </td>
+              </tr>
+                          <tr>
+                <td style="text-align:center;">11</td>
+                <td>
+                  <div class="emp-name-bold">KIM SREYNEANG</div>
+                  <div class="emp-sub">Accountant (Battambang Branch)</div>
+                </td>
+                <td>
+                                      <span class="status-pill status-pending">Not Yet Started</span>
+                                    <div class="emp-sub" style="margin-top:2px;">No check-in yet</div>
+                </td>
+              </tr>
+                          <tr>
+                <td style="text-align:center;">12</td>
+                <td>
+                  <div class="emp-name-bold">PHAN BUNTHOEUN</div>
+                  <div class="emp-sub">Logistics Officer (Phnom Penh HQ)</div>
+                </td>
+                <td>
+                                      <span class="status-pill status-pending">Not Yet Started</span>
+                                    <div class="emp-sub" style="margin-top:2px;">No check-in yet</div>
+                </td>
+              </tr>
+                          <tr>
+                <td style="text-align:center;">13</td>
+                <td>
+                  <div class="emp-name-bold">SOK CHANDY</div>
+                  <div class="emp-sub">HR Assistant (Phnom Penh HQ)</div>
+                </td>
+                <td>
+                                      <span class="status-pill status-pending">Not Yet Started</span>
+                                    <div class="emp-sub" style="margin-top:2px;">No check-in yet</div>
+                </td>
+              </tr>
+                          <tr>
+                <td style="text-align:center;">14</td>
+                <td>
+                  <div class="emp-name-bold">OUK SAMNANG</div>
+                  <div class="emp-sub">Sales Representative (Siem Reap Branch)</div>
+                </td>
+                <td>
+                                      <span class="status-pill status-pending">Not Yet Started</span>
+                                    <div class="emp-sub" style="margin-top:2px;">No check-in yet</div>
+                </td>
+              </tr>
+                          <tr>
+                <td style="text-align:center;">15</td>
+                <td>
+                  <div class="emp-name-bold">LENG MALY</div>
+                  <div class="emp-sub">Receptionist (Battambang Branch)</div>
+                </td>
+                <td>
+                                      <span class="status-pill status-pending">Not Yet Started</span>
+                                    <div class="emp-sub" style="margin-top:2px;">No check-in yet</div>
+                </td>
+              </tr>
+                          <tr>
+                <td style="text-align:center;">16</td>
+                <td>
+                  <div class="emp-name-bold">LY SOPHANITH</div>
+                  <div class="emp-sub">Sales Executive (Phnom Penh HQ)</div>
+                </td>
+                <td>
+                                      <span class="status-pill status-pending">Not Yet Started</span>
+                                    <div class="emp-sub" style="margin-top:2px;">No check-in yet</div>
+                </td>
+              </tr>
+                          <tr>
+                <td style="text-align:center;">17</td>
+                <td>
+                  <div class="emp-name-bold">MOTH PUTUTDOM</div>
+                  <div class="emp-sub">Finance Analyst (Phnom Penh HQ)</div>
+                </td>
+                <td>
+                                      <span class="status-pill status-pending">Not Yet Started</span>
+                                    <div class="emp-sub" style="margin-top:2px;">No check-in yet</div>
+                </td>
+              </tr>
+                          <tr>
+                <td style="text-align:center;">18</td>
+                <td>
+                  <div class="emp-name-bold">YOU SEA</div>
+                  <div class="emp-sub">Operations Assistant (Battambang Branch)</div>
+                </td>
+                <td>
+                                      <span class="status-pill status-pending">Not Yet Started</span>
+                                    <div class="emp-sub" style="margin-top:2px;">No check-in yet</div>
+                </td>
+              </tr>
+                      </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Bilingual Daily HR Dashboard (from Daily_HR_Dashboard_Khmer_English.xlsx) -->
+  <section class="excel-card" aria-label="Daily HR KPI Dashboard">
+    <div class="excel-title-bar">
+              <h2 class="khmer">ផ្ទាំងត្រួតពិនិត្យធនធានមនុស្សប្រចាំថ្ងៃ — របាយការណ៍</h2>
+                    <p>DAILY HR DASHBOARD | LIVE REPORTING &amp; KPI MATRIX</p>
+          </div>
+
+    <form method="POST" action="./dashboard.html/save">
+      <input type="hidden" name="_token" value="Zz2mI7W1GmbUlZSlz4BTcYsldMVCx1OrVIynhrgH" autocomplete="off">      <input type="hidden" name="report_date" value="2026-12-31">
+
+      <div class="excel-meta-strip">
+        <div class="field" style="margin:0;">
+          <label for="meta-company">ក្រុមហ៊ុន / Company</label>
+          <input type="text" id="meta-company" name="company_name" value="Sokha HR Company" required>
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="meta-prepared">រៀបចំដោយ / Prepared by</label>
+          <input type="text" id="meta-prepared" name="prepared_by" value="HR Officer" required>
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="meta-status">ស្ថានភាពរបាយការណ៍ / Report Status</label>
+          <select id="meta-status" name="report_status">
+            <option value="draft" selected>Draft / ព្រាង</option>
+            <option value="submitted" >Submitted / បានដាក់ជូន</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="excel-instruction-bar khmer" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem;">
+        <div>
+          បញ្ចូលតួលេខគោលដៅ និងលទ្ធផលក្នុងក្រឡាពណ៌ខៀវ។ Max = តិចល្អ; Min = ច្រើនល្អ។
+                      <br><span style="font-weight:500;">Enter targets &amp; actuals in blue cells (auto-synced from live HR modules). Max = lower is better; Min = higher is better.</span>
+                  </div>
+        <div class="kpi-mini-row" style="margin:0;">
+          <span class="status-pill status-achieved">Achieved: 4</span>
+          <span class="status-pill status-monitor">Monitor: 0</span>
+          <span class="status-pill status-action">Action: 15</span>
+        </div>
+      </div>
+
+      <div tabindex="0" role="region" aria-label="20 HR Indicators table" class="table-wrapper">
+        <table class="excel-table">
+          <thead>
+            <tr>
+              <th scope="col" style="width:48px;">ល.រ.<br>No.</th>
+              <th scope="col" style="min-width:260px; text-align:start;">សូចនាករធនធានមនុស្ស<br>HR indicator</th>
+              <th scope="col" style="width:110px;">ឯកតា<br>Unit</th>
+              <th scope="col" style="width:96px;">គោលដៅ<br>Target</th>
+              <th scope="col" style="width:104px;">លទ្ធផលជាក់ស្តែង<br>Actual</th>
+              <th scope="col" style="width:104px;">ធៀបគោលដៅ<br>Actual / target</th>
+              <th scope="col" style="width:76px;">គម្លាត<br>Gap</th>
+              <th scope="col" style="width:185px;">ស្ថានភាព<br>Status</th>
+              <th scope="col" style="width:74px;">ទិសដៅ<br>Direction</th>
+            </tr>
+          </thead>
+          <tbody>
+                          <tr class="section-banner">
+                <td colspan="9" class="khmer">
+                                      ក. កម្លាំងពលកម្ម និងវត្តមាន / Workforce &amp; Attendance
+                                  </td>
+              </tr>
+                                              <tr class="indicator-row" data-direction="Info" data-auto="2">
+                  <td style="text-align:center; font-weight:700;">1</td>
+                  <td>
+                    <div class="khmer" style="font-weight:600;">បុគ្គលិកតាមកាលវិភាគ</div>                    <div style="color:#475569; font-weight:400;">Scheduled employees</div>                                      </td>
+                  <td style="text-align:center;" class="khmer">
+                     នាក់ / Staff                   </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="target-1" class="visually-hidden">Target for Scheduled employees</label>
+                    <input id="target-1" type="number" step="any" name="targets[1]" value="20" class="excel-num-input js-target">
+                  </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="actual-1" class="visually-hidden">Actual for Scheduled employees</label>
+                    <input id="actual-1" type="number" step="any" name="actuals[1]" value="2" class="excel-num-input js-actual">
+                    <input type="hidden" name="overrides[1]" value="0" class="js-override">
+                  </td>
+                  <td class="js-ratio" style="text-align:center; font-weight:700;">10.0%</td>
+                  <td class="js-gap" style="text-align:center; font-weight:700;">-18</td>
+                  <td class="js-status" style="text-align:center;">
+                    <span class="status-pill status-recorded khmer">
+                       បានកត់ត្រា / Recorded                     </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="dir-badge dir-Info">Info</span>
+                  </td>
+                </tr>
+                                              <tr class="indicator-row" data-direction="Min" data-auto="2">
+                  <td style="text-align:center; font-weight:700;">2</td>
+                  <td>
+                    <div class="khmer" style="font-weight:600;">បុគ្គលិកមានវត្តមាន</div>                    <div style="color:#475569; font-weight:400;">Employees present</div>                                      </td>
+                  <td style="text-align:center;" class="khmer">
+                     នាក់ / Staff                   </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="target-2" class="visually-hidden">Target for Employees present</label>
+                    <input id="target-2" type="number" step="any" name="targets[2]" value="18" class="excel-num-input js-target">
+                  </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="actual-2" class="visually-hidden">Actual for Employees present</label>
+                    <input id="actual-2" type="number" step="any" name="actuals[2]" value="2" class="excel-num-input js-actual">
+                    <input type="hidden" name="overrides[2]" value="0" class="js-override">
+                  </td>
+                  <td class="js-ratio" style="text-align:center; font-weight:700;">11.1%</td>
+                  <td class="js-gap" style="text-align:center; font-weight:700;">-16</td>
+                  <td class="js-status" style="text-align:center;">
+                    <span class="status-pill status-action khmer">
+                       ត្រូវកែលម្អ / Action required                     </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="dir-badge dir-Min">Min</span>
+                  </td>
+                </tr>
+                                              <tr class="indicator-row" data-direction="Min" data-auto="0">
+                  <td style="text-align:center; font-weight:700;">3</td>
+                  <td>
+                    <div class="khmer" style="font-weight:600;">បុគ្គលិកមកទាន់ម៉ោង</div>                    <div style="color:#475569; font-weight:400;">Employees on time</div>                                      </td>
+                  <td style="text-align:center;" class="khmer">
+                     នាក់ / Staff                   </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="target-3" class="visually-hidden">Target for Employees on time</label>
+                    <input id="target-3" type="number" step="any" name="targets[3]" value="17" class="excel-num-input js-target">
+                  </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="actual-3" class="visually-hidden">Actual for Employees on time</label>
+                    <input id="actual-3" type="number" step="any" name="actuals[3]" value="0" class="excel-num-input js-actual">
+                    <input type="hidden" name="overrides[3]" value="0" class="js-override">
+                  </td>
+                  <td class="js-ratio" style="text-align:center; font-weight:700;">0.0%</td>
+                  <td class="js-gap" style="text-align:center; font-weight:700;">-17</td>
+                  <td class="js-status" style="text-align:center;">
+                    <span class="status-pill status-action khmer">
+                       ត្រូវកែលម្អ / Action required                     </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="dir-badge dir-Min">Min</span>
+                  </td>
+                </tr>
+                                              <tr class="indicator-row" data-direction="Max" data-auto="2">
+                  <td style="text-align:center; font-weight:700;">4</td>
+                  <td>
+                    <div class="khmer" style="font-weight:600;">បុគ្គលិកមកយឺត</div>                    <div style="color:#475569; font-weight:400;">Late arrivals</div>                                      </td>
+                  <td style="text-align:center;" class="khmer">
+                     នាក់ / Staff                   </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="target-4" class="visually-hidden">Target for Late arrivals</label>
+                    <input id="target-4" type="number" step="any" name="targets[4]" value="0" class="excel-num-input js-target">
+                  </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="actual-4" class="visually-hidden">Actual for Late arrivals</label>
+                    <input id="actual-4" type="number" step="any" name="actuals[4]" value="2" class="excel-num-input js-actual">
+                    <input type="hidden" name="overrides[4]" value="0" class="js-override">
+                  </td>
+                  <td class="js-ratio" style="text-align:center; font-weight:700;">—</td>
+                  <td class="js-gap" style="text-align:center; font-weight:700;">+2</td>
+                  <td class="js-status" style="text-align:center;">
+                    <span class="status-pill status-action khmer">
+                       ត្រូវកែលម្អ / Action required                     </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="dir-badge dir-Max">Max</span>
+                  </td>
+                </tr>
+                                              <tr class="indicator-row" data-direction="Max" data-auto="600">
+                  <td style="text-align:center; font-weight:700;">5</td>
+                  <td>
+                    <div class="khmer" style="font-weight:600;">រយៈពេលមកយឺតសរុប</div>                    <div style="color:#475569; font-weight:400;">Total late duration</div>                                      </td>
+                  <td style="text-align:center;" class="khmer">
+                     នាទី / Minutes                   </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="target-5" class="visually-hidden">Target for Total late duration</label>
+                    <input id="target-5" type="number" step="any" name="targets[5]" value="0" class="excel-num-input js-target">
+                  </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="actual-5" class="visually-hidden">Actual for Total late duration</label>
+                    <input id="actual-5" type="number" step="any" name="actuals[5]" value="600" class="excel-num-input js-actual">
+                    <input type="hidden" name="overrides[5]" value="0" class="js-override">
+                  </td>
+                  <td class="js-ratio" style="text-align:center; font-weight:700;">—</td>
+                  <td class="js-gap" style="text-align:center; font-weight:700;">+600</td>
+                  <td class="js-status" style="text-align:center;">
+                    <span class="status-pill status-action khmer">
+                       ត្រូវកែលម្អ / Action required                     </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="dir-badge dir-Max">Max</span>
+                  </td>
+                </tr>
+                                              <tr class="indicator-row" data-direction="Max" data-auto="0">
+                  <td style="text-align:center; font-weight:700;">6</td>
+                  <td>
+                    <div class="khmer" style="font-weight:600;">ចេញមុនម៉ោងដោយគ្មានការអនុញ្ញាត</div>                    <div style="color:#475569; font-weight:400;">Unauthorized early departures</div>                                      </td>
+                  <td style="text-align:center;" class="khmer">
+                     ករណី / Cases                   </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="target-6" class="visually-hidden">Target for Unauthorized early departures</label>
+                    <input id="target-6" type="number" step="any" name="targets[6]" value="0" class="excel-num-input js-target">
+                  </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="actual-6" class="visually-hidden">Actual for Unauthorized early departures</label>
+                    <input id="actual-6" type="number" step="any" name="actuals[6]" value="0" class="excel-num-input js-actual">
+                    <input type="hidden" name="overrides[6]" value="0" class="js-override">
+                  </td>
+                  <td class="js-ratio" style="text-align:center; font-weight:700;">—</td>
+                  <td class="js-gap" style="text-align:center; font-weight:700;">0</td>
+                  <td class="js-status" style="text-align:center;">
+                    <span class="status-pill status-achieved khmer">
+                       សម្រេច / Achieved                     </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="dir-badge dir-Max">Max</span>
+                  </td>
+                </tr>
+                                              <tr class="indicator-row" data-direction="Max" data-auto="0">
+                  <td style="text-align:center; font-weight:700;">7</td>
+                  <td>
+                    <div class="khmer" style="font-weight:600;">អវត្តមានដោយគ្មានការអនុញ្ញាត</div>                    <div style="color:#475569; font-weight:400;">Unauthorized absence</div>                                      </td>
+                  <td style="text-align:center;" class="khmer">
+                     នាក់ / Staff                   </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="target-7" class="visually-hidden">Target for Unauthorized absence</label>
+                    <input id="target-7" type="number" step="any" name="targets[7]" value="0" class="excel-num-input js-target">
+                  </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="actual-7" class="visually-hidden">Actual for Unauthorized absence</label>
+                    <input id="actual-7" type="number" step="any" name="actuals[7]" value="0" class="excel-num-input js-actual">
+                    <input type="hidden" name="overrides[7]" value="0" class="js-override">
+                  </td>
+                  <td class="js-ratio" style="text-align:center; font-weight:700;">—</td>
+                  <td class="js-gap" style="text-align:center; font-weight:700;">0</td>
+                  <td class="js-status" style="text-align:center;">
+                    <span class="status-pill status-achieved khmer">
+                       សម្រេច / Achieved                     </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="dir-badge dir-Max">Max</span>
+                  </td>
+                </tr>
+                                        <tr class="section-banner">
+                <td colspan="9" class="khmer">
+                                      ខ. ការគ្រប់គ្រងការឈប់សម្រាក / Leave Management
+                                  </td>
+              </tr>
+                                              <tr class="indicator-row" data-direction="Min" data-auto="0">
+                  <td style="text-align:center; font-weight:700;">8</td>
+                  <td>
+                    <div class="khmer" style="font-weight:600;">សំណើឈប់សម្រាកដែលបានដោះស្រាយ</div>                    <div style="color:#475569; font-weight:400;">Leave requests processed</div>                                      </td>
+                  <td style="text-align:center;" class="khmer">
+                     សំណើ / Requests                   </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="target-8" class="visually-hidden">Target for Leave requests processed</label>
+                    <input id="target-8" type="number" step="any" name="targets[8]" value="2" class="excel-num-input js-target">
+                  </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="actual-8" class="visually-hidden">Actual for Leave requests processed</label>
+                    <input id="actual-8" type="number" step="any" name="actuals[8]" value="0" class="excel-num-input js-actual">
+                    <input type="hidden" name="overrides[8]" value="0" class="js-override">
+                  </td>
+                  <td class="js-ratio" style="text-align:center; font-weight:700;">0.0%</td>
+                  <td class="js-gap" style="text-align:center; font-weight:700;">-2</td>
+                  <td class="js-status" style="text-align:center;">
+                    <span class="status-pill status-action khmer">
+                       ត្រូវកែលម្អ / Action required                     </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="dir-badge dir-Min">Min</span>
+                  </td>
+                </tr>
+                                              <tr class="indicator-row" data-direction="Min" data-auto="0">
+                  <td style="text-align:center; font-weight:700;">9</td>
+                  <td>
+                    <div class="khmer" style="font-weight:600;">សំណើឈប់សម្រាកដែលបានអនុម័តត្រឹមត្រូវ</div>                    <div style="color:#475569; font-weight:400;">Leave requests properly authorized</div>                                      </td>
+                  <td style="text-align:center;" class="khmer">
+                     សំណើ / Requests                   </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="target-9" class="visually-hidden">Target for Leave requests properly authorized</label>
+                    <input id="target-9" type="number" step="any" name="targets[9]" value="2" class="excel-num-input js-target">
+                  </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="actual-9" class="visually-hidden">Actual for Leave requests properly authorized</label>
+                    <input id="actual-9" type="number" step="any" name="actuals[9]" value="0" class="excel-num-input js-actual">
+                    <input type="hidden" name="overrides[9]" value="0" class="js-override">
+                  </td>
+                  <td class="js-ratio" style="text-align:center; font-weight:700;">0.0%</td>
+                  <td class="js-gap" style="text-align:center; font-weight:700;">-2</td>
+                  <td class="js-status" style="text-align:center;">
+                    <span class="status-pill status-action khmer">
+                       ត្រូវកែលម្អ / Action required                     </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="dir-badge dir-Min">Min</span>
+                  </td>
+                </tr>
+                                        <tr class="section-banner">
+                <td colspan="9" class="khmer">
+                                      គ. វិន័យបុគ្គលិក / Staff Discipline
+                                  </td>
+              </tr>
+                                              <tr class="indicator-row" data-direction="Max" data-auto="0">
+                  <td style="text-align:center; font-weight:700;">10</td>
+                  <td>
+                    <div class="khmer" style="font-weight:600;">ការបំពានបទបញ្ជាផ្ទៃក្នុង</div>                    <div style="color:#475569; font-weight:400;">Internal rule violations</div>                                      </td>
+                  <td style="text-align:center;" class="khmer">
+                     ករណី / Cases                   </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="target-10" class="visually-hidden">Target for Internal rule violations</label>
+                    <input id="target-10" type="number" step="any" name="targets[10]" value="0" class="excel-num-input js-target">
+                  </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="actual-10" class="visually-hidden">Actual for Internal rule violations</label>
+                    <input id="actual-10" type="number" step="any" name="actuals[10]" value="0" class="excel-num-input js-actual">
+                    <input type="hidden" name="overrides[10]" value="0" class="js-override">
+                  </td>
+                  <td class="js-ratio" style="text-align:center; font-weight:700;">—</td>
+                  <td class="js-gap" style="text-align:center; font-weight:700;">0</td>
+                  <td class="js-status" style="text-align:center;">
+                    <span class="status-pill status-achieved khmer">
+                       សម្រេច / Achieved                     </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="dir-badge dir-Max">Max</span>
+                  </td>
+                </tr>
+                                              <tr class="indicator-row" data-direction="Max" data-auto="0">
+                  <td style="text-align:center; font-weight:700;">11</td>
+                  <td>
+                    <div class="khmer" style="font-weight:600;">ការប្រើទូរស័ព្ទដោយគ្មានការអនុញ្ញាត</div>                    <div style="color:#475569; font-weight:400;">Unauthorized phone usage</div>                                      </td>
+                  <td style="text-align:center;" class="khmer">
+                     ករណី / Cases                   </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="target-11" class="visually-hidden">Target for Unauthorized phone usage</label>
+                    <input id="target-11" type="number" step="any" name="targets[11]" value="0" class="excel-num-input js-target">
+                  </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="actual-11" class="visually-hidden">Actual for Unauthorized phone usage</label>
+                    <input id="actual-11" type="number" step="any" name="actuals[11]" value="0" class="excel-num-input js-actual">
+                    <input type="hidden" name="overrides[11]" value="0" class="js-override">
+                  </td>
+                  <td class="js-ratio" style="text-align:center; font-weight:700;">—</td>
+                  <td class="js-gap" style="text-align:center; font-weight:700;">0</td>
+                  <td class="js-status" style="text-align:center;">
+                    <span class="status-pill status-achieved khmer">
+                       សម្រេច / Achieved                     </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="dir-badge dir-Max">Max</span>
+                  </td>
+                </tr>
+                                              <tr class="indicator-row" data-direction="Min" data-auto="0">
+                  <td style="text-align:center; font-weight:700;">12</td>
+                  <td>
+                    <div class="khmer" style="font-weight:600;">ករណីវិន័យដែលបានតាមដាន</div>                    <div style="color:#475569; font-weight:400;">Disciplinary cases followed up</div>                                      </td>
+                  <td style="text-align:center;" class="khmer">
+                     ករណី / Cases                   </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="target-12" class="visually-hidden">Target for Disciplinary cases followed up</label>
+                    <input id="target-12" type="number" step="any" name="targets[12]" value="2" class="excel-num-input js-target">
+                  </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="actual-12" class="visually-hidden">Actual for Disciplinary cases followed up</label>
+                    <input id="actual-12" type="number" step="any" name="actuals[12]" value="0" class="excel-num-input js-actual">
+                    <input type="hidden" name="overrides[12]" value="0" class="js-override">
+                  </td>
+                  <td class="js-ratio" style="text-align:center; font-weight:700;">0.0%</td>
+                  <td class="js-gap" style="text-align:center; font-weight:700;">-2</td>
+                  <td class="js-status" style="text-align:center;">
+                    <span class="status-pill status-action khmer">
+                       ត្រូវកែលម្អ / Action required                     </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="dir-badge dir-Min">Min</span>
+                  </td>
+                </tr>
+                                        <tr class="section-banner">
+                <td colspan="9" class="khmer">
+                                      ឃ. លទ្ធផលការងារបុគ្គលិក / Staff Performance
+                                  </td>
+              </tr>
+                                              <tr class="indicator-row" data-direction="Min" data-auto="0">
+                  <td style="text-align:center; font-weight:700;">13</td>
+                  <td>
+                    <div class="khmer" style="font-weight:600;">ការងារប្រចាំថ្ងៃដែលបានបញ្ចប់</div>                    <div style="color:#475569; font-weight:400;">Daily tasks completed</div>                                      </td>
+                  <td style="text-align:center;" class="khmer">
+                     ការងារ / Tasks                   </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="target-13" class="visually-hidden">Target for Daily tasks completed</label>
+                    <input id="target-13" type="number" step="any" name="targets[13]" value="50" class="excel-num-input js-target">
+                  </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="actual-13" class="visually-hidden">Actual for Daily tasks completed</label>
+                    <input id="actual-13" type="number" step="any" name="actuals[13]" value="0" class="excel-num-input js-actual">
+                    <input type="hidden" name="overrides[13]" value="0" class="js-override">
+                  </td>
+                  <td class="js-ratio" style="text-align:center; font-weight:700;">0.0%</td>
+                  <td class="js-gap" style="text-align:center; font-weight:700;">-50</td>
+                  <td class="js-status" style="text-align:center;">
+                    <span class="status-pill status-action khmer">
+                       ត្រូវកែលម្អ / Action required                     </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="dir-badge dir-Min">Min</span>
+                  </td>
+                </tr>
+                                              <tr class="indicator-row" data-direction="Min" data-auto="0">
+                  <td style="text-align:center; font-weight:700;">14</td>
+                  <td>
+                    <div class="khmer" style="font-weight:600;">បុគ្គលិកសម្រេច KPI ប្រចាំថ្ងៃ</div>                    <div style="color:#475569; font-weight:400;">Staff achieving daily KPIs</div>                                      </td>
+                  <td style="text-align:center;" class="khmer">
+                     នាក់ / Staff                   </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="target-14" class="visually-hidden">Target for Staff achieving daily KPIs</label>
+                    <input id="target-14" type="number" step="any" name="targets[14]" value="17" class="excel-num-input js-target">
+                  </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="actual-14" class="visually-hidden">Actual for Staff achieving daily KPIs</label>
+                    <input id="actual-14" type="number" step="any" name="actuals[14]" value="0" class="excel-num-input js-actual">
+                    <input type="hidden" name="overrides[14]" value="0" class="js-override">
+                  </td>
+                  <td class="js-ratio" style="text-align:center; font-weight:700;">0.0%</td>
+                  <td class="js-gap" style="text-align:center; font-weight:700;">-17</td>
+                  <td class="js-status" style="text-align:center;">
+                    <span class="status-pill status-action khmer">
+                       ត្រូវកែលម្អ / Action required                     </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="dir-badge dir-Min">Min</span>
+                  </td>
+                </tr>
+                                              <tr class="indicator-row" data-direction="Min" data-auto="0">
+                  <td style="text-align:center; font-weight:700;">15</td>
+                  <td>
+                    <div class="khmer" style="font-weight:600;">បុគ្គលិកបានដាក់របាយការណ៍ប្រចាំថ្ងៃ</div>                    <div style="color:#475569; font-weight:400;">Staff submitting daily reports</div>                                      </td>
+                  <td style="text-align:center;" class="khmer">
+                     នាក់ / Staff                   </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="target-15" class="visually-hidden">Target for Staff submitting daily reports</label>
+                    <input id="target-15" type="number" step="any" name="targets[15]" value="17" class="excel-num-input js-target">
+                  </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="actual-15" class="visually-hidden">Actual for Staff submitting daily reports</label>
+                    <input id="actual-15" type="number" step="any" name="actuals[15]" value="0" class="excel-num-input js-actual">
+                    <input type="hidden" name="overrides[15]" value="0" class="js-override">
+                  </td>
+                  <td class="js-ratio" style="text-align:center; font-weight:700;">0.0%</td>
+                  <td class="js-gap" style="text-align:center; font-weight:700;">-17</td>
+                  <td class="js-status" style="text-align:center;">
+                    <span class="status-pill status-action khmer">
+                       ត្រូវកែលម្អ / Action required                     </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="dir-badge dir-Min">Min</span>
+                  </td>
+                </tr>
+                                              <tr class="indicator-row" data-direction="Min" data-auto="0">
+                  <td style="text-align:center; font-weight:700;">16</td>
+                  <td>
+                    <div class="khmer" style="font-weight:600;">ការបង្វឹកបុគ្គលិកម្នាក់ទល់ម្នាក់</div>                    <div style="color:#475569; font-weight:400;">Staff coaching (1-2-1)</div>                                      </td>
+                  <td style="text-align:center;" class="khmer">
+                     លើក / Sessions                   </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="target-16" class="visually-hidden">Target for Staff coaching (1-2-1)</label>
+                    <input id="target-16" type="number" step="any" name="targets[16]" value="2" class="excel-num-input js-target">
+                  </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="actual-16" class="visually-hidden">Actual for Staff coaching (1-2-1)</label>
+                    <input id="actual-16" type="number" step="any" name="actuals[16]" value="0" class="excel-num-input js-actual">
+                    <input type="hidden" name="overrides[16]" value="0" class="js-override">
+                  </td>
+                  <td class="js-ratio" style="text-align:center; font-weight:700;">0.0%</td>
+                  <td class="js-gap" style="text-align:center; font-weight:700;">-2</td>
+                  <td class="js-status" style="text-align:center;">
+                    <span class="status-pill status-action khmer">
+                       ត្រូវកែលម្អ / Action required                     </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="dir-badge dir-Min">Min</span>
+                  </td>
+                </tr>
+                                        <tr class="section-banner">
+                <td colspan="9" class="khmer">
+                                      ង. ប្រតិបត្តិការធនធានមនុស្ស / HR Operations
+                                  </td>
+              </tr>
+                                              <tr class="indicator-row" data-direction="Min" data-auto="0">
+                  <td style="text-align:center; font-weight:700;">17</td>
+                  <td>
+                    <div class="khmer" style="font-weight:600;">បេក្ខជនដែលបានសម្ភាស</div>                    <div style="color:#475569; font-weight:400;">Candidate interviews completed</div>                                      </td>
+                  <td style="text-align:center;" class="khmer">
+                     បេក្ខជន / Candidates                   </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="target-17" class="visually-hidden">Target for Candidate interviews completed</label>
+                    <input id="target-17" type="number" step="any" name="targets[17]" value="3" class="excel-num-input js-target">
+                  </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="actual-17" class="visually-hidden">Actual for Candidate interviews completed</label>
+                    <input id="actual-17" type="number" step="any" name="actuals[17]" value="0" class="excel-num-input js-actual">
+                    <input type="hidden" name="overrides[17]" value="0" class="js-override">
+                  </td>
+                  <td class="js-ratio" style="text-align:center; font-weight:700;">0.0%</td>
+                  <td class="js-gap" style="text-align:center; font-weight:700;">-3</td>
+                  <td class="js-status" style="text-align:center;">
+                    <span class="status-pill status-action khmer">
+                       ត្រូវកែលម្អ / Action required                     </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="dir-badge dir-Min">Min</span>
+                  </td>
+                </tr>
+                                              <tr class="indicator-row" data-direction="Min" data-auto="0">
+                  <td style="text-align:center; font-weight:700;">18</td>
+                  <td>
+                    <div class="khmer" style="font-weight:600;">ការណែនាំបុគ្គលិកថ្មី</div>                    <div style="color:#475569; font-weight:400;">New employee onboarding</div>                                      </td>
+                  <td style="text-align:center;" class="khmer">
+                     នាក់ / Staff                   </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="target-18" class="visually-hidden">Target for New employee onboarding</label>
+                    <input id="target-18" type="number" step="any" name="targets[18]" value="1" class="excel-num-input js-target">
+                  </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="actual-18" class="visually-hidden">Actual for New employee onboarding</label>
+                    <input id="actual-18" type="number" step="any" name="actuals[18]" value="0" class="excel-num-input js-actual">
+                    <input type="hidden" name="overrides[18]" value="0" class="js-override">
+                  </td>
+                  <td class="js-ratio" style="text-align:center; font-weight:700;">0.0%</td>
+                  <td class="js-gap" style="text-align:center; font-weight:700;">-1</td>
+                  <td class="js-status" style="text-align:center;">
+                    <span class="status-pill status-action khmer">
+                       ត្រូវកែលម្អ / Action required                     </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="dir-badge dir-Min">Min</span>
+                  </td>
+                </tr>
+                                              <tr class="indicator-row" data-direction="Min" data-auto="0">
+                  <td style="text-align:center; font-weight:700;">19</td>
+                  <td>
+                    <div class="khmer" style="font-weight:600;">សំណើ HR ដែលបានបញ្ចប់</div>                    <div style="color:#475569; font-weight:400;">HR requests completed</div>                                      </td>
+                  <td style="text-align:center;" class="khmer">
+                     សំណើ / Requests                   </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="target-19" class="visually-hidden">Target for HR requests completed</label>
+                    <input id="target-19" type="number" step="any" name="targets[19]" value="5" class="excel-num-input js-target">
+                  </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="actual-19" class="visually-hidden">Actual for HR requests completed</label>
+                    <input id="actual-19" type="number" step="any" name="actuals[19]" value="0" class="excel-num-input js-actual">
+                    <input type="hidden" name="overrides[19]" value="0" class="js-override">
+                  </td>
+                  <td class="js-ratio" style="text-align:center; font-weight:700;">0.0%</td>
+                  <td class="js-gap" style="text-align:center; font-weight:700;">-5</td>
+                  <td class="js-status" style="text-align:center;">
+                    <span class="status-pill status-action khmer">
+                       ត្រូវកែលម្អ / Action required                     </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="dir-badge dir-Min">Min</span>
+                  </td>
+                </tr>
+                                              <tr class="indicator-row" data-direction="Min" data-auto="0">
+                  <td style="text-align:center; font-weight:700;">20</td>
+                  <td>
+                    <div class="khmer" style="font-weight:600;">របាយការណ៍ HR ប្រចាំថ្ងៃដែលបានដាក់</div>                    <div style="color:#475569; font-weight:400;">Daily HR report submitted</div>                                      </td>
+                  <td style="text-align:center;" class="khmer">
+                     របាយការណ៍ / Report                   </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="target-20" class="visually-hidden">Target for Daily HR report submitted</label>
+                    <input id="target-20" type="number" step="any" name="targets[20]" value="1" class="excel-num-input js-target">
+                  </td>
+                  <td class="cell-input" style="text-align:center;">
+                    <label for="actual-20" class="visually-hidden">Actual for Daily HR report submitted</label>
+                    <input id="actual-20" type="number" step="any" name="actuals[20]" value="0" class="excel-num-input js-actual">
+                    <input type="hidden" name="overrides[20]" value="0" class="js-override">
+                  </td>
+                  <td class="js-ratio" style="text-align:center; font-weight:700;">0.0%</td>
+                  <td class="js-gap" style="text-align:center; font-weight:700;">-1</td>
+                  <td class="js-status" style="text-align:center;">
+                    <span class="status-pill status-action khmer">
+                       ត្រូវកែលម្អ / Action required                     </span>
+                  </td>
+                  <td style="text-align:center;">
+                    <span class="dir-badge dir-Min">Min</span>
+                  </td>
+                </tr>
+                                    </tbody>
+        </table>
+      </div>
+
+      <div class="panel-body no-print" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; background:#f8fafc; border-top:1px solid #cbd5e1;">
+        <div style="font-size:0.82rem; color:#475569;">
+          Tip: You can edit targets/actuals directly in blue cells, or click <strong>Reset Overrides &amp; Sync</strong> to pull live HR records.
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <button type="submit" form="sync-auto-form" class="btn btn-outline">Reset Overrides &amp; Sync</button>
+          <button type="submit" class="btn btn-navy">Save Daily HR Dashboard</button>
+        </div>
+      </div>
+    </form>
+
+    <form id="sync-auto-form" method="POST" action="./dashboard.html/sync" class="visually-hidden">
+      <input type="hidden" name="_token" value="Zz2mI7W1GmbUlZSlz4BTcYsldMVCx1OrVIynhrgH" autocomplete="off">      <input type="hidden" name="report_date" value="2026-12-31">
+    </form>
+  </section>
+
+  <!-- Section F (Approved Leave Breakdown) & Section G (Corrective Actions) -->
+  <section class="split-panels split-equal-wide-right" aria-label="Approved leave breakdown and corrective actions">
+    <div class="excel-card" style="margin-block-end:0;">
+      <div class="excel-instruction-bar khmer">
+        ច. ប្រភេទការឈប់សម្រាកដែលបានអនុម័ត (ព័ត៌មានប៉ុណ្ណោះ) / Approved leave breakdown (information only)
+      </div>
+      <div tabindex="0" role="region" aria-label="Approved leave breakdown" class="table-wrapper">
+        <table class="excel-table">
+          <thead>
+            <tr>
+              <th scope="col" style="text-align:start;">ប្រភេទការឈប់សម្រាក<br>Leave type</th>
+              <th scope="col" style="width:105px;">ឯកតា<br>Unit</th>
+              <th scope="col" style="width:90px;">បុគ្គលិក<br>Staff</th>
+              <th scope="col" style="width:110px;">ចំនួនថ្ងៃសរុប<br>Person-days</th>
+            </tr>
+          </thead>
+          <tbody>
+                          <tr>
+                <td>
+                  <div class="khmer" style="font-weight:600;">ច្បាប់ឈប់សម្រាកប្រចាំឆ្នាំ</div>                  <div style="color:#475569;">Annual leave</div>                </td>
+                <td style="text-align:center;" class="khmer">ចំនួន / Count</td>
+                <td class="cell-input" style="text-align:center; font-weight:700;">0</td>
+                <td class="cell-input" style="text-align:center; font-weight:700;">0</td>
+              </tr>
+                          <tr>
+                <td>
+                  <div class="khmer" style="font-weight:600;">ច្បាប់ឈប់សម្រាកពេលឈឺ</div>                  <div style="color:#475569;">Sick leave</div>                </td>
+                <td style="text-align:center;" class="khmer">ចំនួន / Count</td>
+                <td class="cell-input" style="text-align:center; font-weight:700;">0</td>
+                <td class="cell-input" style="text-align:center; font-weight:700;">0</td>
+              </tr>
+                          <tr>
+                <td>
+                  <div class="khmer" style="font-weight:600;">ច្បាប់ឈប់សម្រាកពិសេស</div>                  <div style="color:#475569;">Special leave</div>                </td>
+                <td style="text-align:center;" class="khmer">ចំនួន / Count</td>
+                <td class="cell-input" style="text-align:center; font-weight:700;">0</td>
+                <td class="cell-input" style="text-align:center; font-weight:700;">0</td>
+              </tr>
+                          <tr>
+                <td>
+                  <div class="khmer" style="font-weight:600;">ច្បាប់ឈប់សម្រាកមាតុភាព</div>                  <div style="color:#475569;">Maternity leave</div>                </td>
+                <td style="text-align:center;" class="khmer">ចំនួន / Count</td>
+                <td class="cell-input" style="text-align:center; font-weight:700;">0</td>
+                <td class="cell-input" style="text-align:center; font-weight:700;">0</td>
+              </tr>
+                          <tr>
+                <td>
+                  <div class="khmer" style="font-weight:600;">ច្បាប់ឈប់សម្រាកគ្មានប្រាក់ឈ្នួល</div>                  <div style="color:#475569;">Unpaid leave</div>                </td>
+                <td style="text-align:center;" class="khmer">ចំនួន / Count</td>
+                <td class="cell-input" style="text-align:center; font-weight:700;">0</td>
+                <td class="cell-input" style="text-align:center; font-weight:700;">0</td>
+              </tr>
+                        <tr style="background:#f8fafc; font-weight:700;">
+              <td colspan="2" class="khmer">សរុបការឈប់សម្រាកដែលបានអនុម័ត / Total approved leave</td>
+              <td style="text-align:center;">0</td>
+              <td style="text-align:center;">0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="excel-card" style="margin-block-end:0;">
+      <div class="excel-instruction-bar khmer">
+        ឆ. វិធានការកែលម្អ និងតាមដាន / G. Corrective actions &amp; follow-up
+      </div>
+      <div tabindex="0" role="region" aria-label="Corrective actions" class="table-wrapper">
+        <table class="excel-table">
+          <thead>
+            <tr>
+              <th scope="col" style="text-align:start;">បញ្ហា / វិធានការ<br>Problem / action</th>
+              <th scope="col" style="white-space:nowrap;">អ្នកទទួលខុសត្រូវ<br>Owner</th>
+              <th scope="col">កាលកំណត់<br>Deadline</th>
+              <th scope="col">ស្ថានភាព<br>Status</th>
+              <th scope="col" class="no-print" style="width:60px;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+                                      <tr>
+                <td colspan="5" style="text-align:center; color:#64748b; padding:1rem;">No corrective actions logged for 2026-12-31.</td>
+              </tr>
+                      </tbody>
+        </table>
+      </div>
+
+      <form method="POST" action="#" data-demo-form="1" class="panel-body no-print" style="border-top:1px solid #e2e8f0; background:#f8fafc;">
+        <input type="hidden" name="_token" value="Zz2mI7W1GmbUlZSlz4BTcYsldMVCx1OrVIynhrgH" autocomplete="off">        <input type="hidden" name="report_date" value="2026-12-31">
+        <div style="font-weight:700; font-size:0.84rem; margin-block-end:0.5rem;">Add Corrective Action / វិធានការ HR</div>
+        <div class="form-grid-2">
+          <div class="field" style="margin:0;">
+            <label for="ca-problem">Problem / Action</label>
+            <input type="text" id="ca-problem" name="problem_action" required placeholder="e.g. Issue warning for repeated lateness">
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="ca-emp">Employee (Optional)</label>
+            <select id="ca-emp" name="employee_id">
+              <option value="">— General / Multiple Staff —</option>
+                              <option value="8">BOPHA KIM (EMP-008)</option>
+                              <option value="4">CHAN DARA (EMP-004)</option>
+                              <option value="9">CHEA RATTANA (EMP-009)</option>
+                              <option value="12">HENG VIRAK (EMP-012)</option>
+                              <option value="13">KIM SREYNEANG (EMP-013)</option>
+                              <option value="17">LENG MALY (EMP-017)</option>
+                              <option value="3">LONG THANNAT (EMP-003)</option>
+                              <option value="18">LY SOPHANITH (EMP-018)</option>
+                              <option value="10">MEAS SOKHA (EMP-010)</option>
+                              <option value="2">MORM SOKCHEA (EMP-002)</option>
+                              <option value="19">MOTH PUTUTDOM (EMP-019)</option>
+                              <option value="11">NEANG SOPHEAP (EMP-011)</option>
+                              <option value="16">OUK SAMNANG (EMP-016)</option>
+                              <option value="14">PHAN BUNTHOEUN (EMP-014)</option>
+                              <option value="7">RITHY SOVANN (EMP-007)</option>
+                              <option value="15">SOK CHANDY (EMP-015)</option>
+                              <option value="1">SRENG SREYNATH (EMP-001)</option>
+                              <option value="5">SREY LEAK (EMP-005)</option>
+                              <option value="6">VANNA PISETH (EMP-006)</option>
+                              <option value="20">YOU SEA (EMP-020)</option>
+                          </select>
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="ca-owner">Owner</label>
+            <input type="text" id="ca-owner" name="owner" required value="HR Officer">
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="ca-deadline">Deadline</label>
+            <input type="text" id="ca-deadline" name="deadline" required value="Today">
+          </div>
+          <div class="field" style="margin:0; grid-column: span 2;">
+            <label for="ca-status-new">HR Status / នីតិវិធី HR សកលលោក</label>
+            <select id="ca-status-new" name="status" class="khmer">
+                              <option value="Open">បើកករណី / Open</option>
+                              <option value="Call for Meeting">កោះហៅប្រជុំពិភាក្សា / Call for Meeting</option>
+                              <option value="Verbal Counseling">ណែនាំផ្ទាល់មាត់ / Verbal Counseling</option>
+                              <option value="Written Warning (1st)">លិខិតព្រមានលើកទី១ / Written Warning (1st)</option>
+                              <option value="Final Written Warning">លិខិតព្រមានចុងក្រោយ / Final Written Warning</option>
+                              <option value="PIP">ផែនការកែលម្អលទ្ធផលការងារ / PIP (Improvement Plan)</option>
+                              <option value="HR Investigation">ស៊ើបអង្កេតតាមនីតិវិធី HR / HR Investigation</option>
+                              <option value="Suspension">ព្យួរការងារបណ្ដោះអាសន្ន / Suspension</option>
+                              <option value="Termination Review">ពិនិត្យបញ្ចប់កិច្ចសន្យា / Termination Review</option>
+                              <option value="In Progress">កំពុងដំណើរការ / In Progress</option>
+                              <option value="Followed Up">បានតាមដាន / Followed Up</option>
+                              <option value="Completed">បានបញ្ចប់ / Completed</option>
+                              <option value="Overdue">ហួសកាលកំណត់ / Overdue</option>
+                          </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm" style="margin-top:0.65rem;">+ Add Action / បន្ថែមវិធានការ</button>
+      </form>
+    </div>
+  </section>
+      </main>
+
+      <footer class="app-footer">
+        <div>Powered by <strong>Sokha HR Company</strong> &mdash; Daily HR Dashboard (Khmer / English)</div>
+        <div style="display:flex; gap:1rem;">
+          <a href="./dashboard.html/export-xlsx">Export Excel</a>
+          <a href="./dashboard.html/export-csv">Export CSV</a>
+          <a href="./dashboard.html/print" target="_blank" rel="noopener">Print Report</a>
+          <a href="#demo-backend">KPI Targets</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="./js/hr-system.js"></script>
+  <style>
+  .gh-demo-bar {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9998;
+    background: rgba(20, 44, 80, 0.94);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .gh-demo-bar .tag {
+    background: #f5c000;
+    color: #142c50;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .gh-demo-bar a {
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 2px 6px;
+    border-radius: 999px;
+  }
+  .gh-demo-bar a:hover { background: rgba(255,255,255,0.16); color: #fff; }
+  @media (max-width: 640px) {
+    .gh-demo-bar { bottom: 8px; gap: 6px; font-size: 11px; padding: 5px 10px; }
+    .gh-demo-bar .tag { display: none; }
+  }
+</style>
+<nav class="gh-demo-bar" aria-label="GitHub Pages preview navigation">
+  <span class="tag">Preview</span>
+  <a href="./index.html">Home</a>
+  <a href="./dashboard.html">Dashboard</a>
+  <a href="./radar.html">Radar</a>
+  <a href="./scan.html">Scan</a>
+  <a href="./staff.html">Staff App</a>
+</nav>
+<script>
+  document.addEventListener('submit', function (e) {
+    if (e.target.matches('[data-demo-form]')) {
+      e.preventDefault();
+      alert('This is a static GitHub Pages preview. Run the Laravel 12 app locally (or deploy to Render / Railway / PHP hosting) for live database saving.');
+    }
+  });
+  document.addEventListener('click', function (e) {
+    const a = e.target.closest('a[href="#demo-backend"]');
+    if (a) {
+      e.preventDefault();
+      alert('Full backend module (available in the Laravel 12 source code on GitHub). Preview pages available: Dashboard, Live Office Floor (Radar), Scan Kiosk, and Staff App.');
+    }
+  });
+</script>
+</body>
+</html>

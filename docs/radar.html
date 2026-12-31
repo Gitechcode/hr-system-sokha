@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Office Floor | Sokha HR Company</title>
+  <link rel="stylesheet" href="./css/hr-system.css">
+  <style>
+  /* Brand Colors (same palette as Dashboard, completely unique layout & design!) */
+  :root {
+    --b-green: #0d8a3e;
+    --b-yellow: #f5c000;
+    --b-red: #db3b48;
+    --b-blue: #0070b8;
+    --b-sky: #2f96e2;
+    --b-slate: #6c757d;
+    --b-ink: #1f2933;
+    --b-muted: #64748b;
+  }
+
+  /* 1. Sleek Single-Row Command Ribbon (replaces cloned KPI boxes!) */
+  .cmd-ribbon {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 0.72rem 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .cmd-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .cf-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.36rem;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: var(--b-ink);
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .cf-chip:hover { border-color: #94a3b8; }
+  .cf-chip svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .cf-chip .cf-n {
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 0.7rem;
+  }
+  .cf-chip[data-filter="working"] { color: var(--b-green); }
+  .cf-chip[data-filter="late"] { color: #9c7a00; }
+  .cf-chip[data-filter="missing"] { color: var(--b-red); }
+  .cf-chip[data-filter="done"] { color: var(--b-slate); }
+  .cf-chip[data-filter="off"] { color: var(--b-blue); }
+
+  .cf-chip[data-filter="all"].active { background: var(--b-blue); border-color: var(--b-blue); color: #fff; }
+  .cf-chip[data-filter="working"].active { background: var(--b-green); border-color: var(--b-green); color: #fff; }
+  .cf-chip[data-filter="late"].active { background: var(--b-yellow); border-color: var(--b-yellow); color: #212529; }
+  .cf-chip[data-filter="missing"].active { background: var(--b-red); border-color: var(--b-red); color: #fff; }
+  .cf-chip[data-filter="done"].active { background: var(--b-slate); border-color: var(--b-slate); color: #fff; }
+  .cf-chip[data-filter="off"].active { background: var(--b-sky); border-color: var(--b-sky); color: #fff; }
+  .cf-chip.active .cf-n { background: rgba(255, 255, 255, 0.25); color: inherit; }
+
+  .cmd-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .cmd-in {
+    padding: 0.34rem 0.65rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    background: #f8fafc;
+    color: var(--b-ink);
+  }
+  .cmd-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+    padding: 0.36rem 0.8rem;
+    border-radius: 999px;
+    border: 0;
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+  .cmd-btn:hover { opacity: 0.92; }
+  .cmd-btn:active { transform: scale(0.96); }
+  .cmd-btn-yellow { background: var(--b-yellow); color: #212529; }
+  .cmd-btn-blue { background: var(--b-blue); color: #fff; }
+  .cmd-btn-ghost { background: #eef2f6; color: var(--b-ink); }
+
+  /* 2. Unique Asymmetric Stage: Blueprint Floorplan (Left) + Live Feed Rail (Right) */
+  .radar-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 308px;
+    gap: 1rem;
+    align-items: start;
+  }
+  @media (max-width: 1120px) {
+    .radar-stage { grid-template-columns: 1fr; }
+  }
+
+  /* Architectural Dot-Grid Office Blueprint Canvas */
+  .blueprint-canvas {
+    background-color: #f8fafc;
+    background-image: radial-gradient(#cfd8e3 1px, transparent 1px);
+    background-size: 18px 18px;
+    border: 1px solid #dbe4ee;
+    border-radius: 16px;
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 0.9rem;
+  }
+  @media (max-width: 780px) {
+    .blueprint-canvas { grid-template-columns: 1fr; }
+    .pod-span-8, .pod-span-4, .pod-span-6 { grid-column: 1 / -1 !important; }
+  }
+
+  .pod-span-8 { grid-column: span 8; }
+  .pod-span-4 { grid-column: span 4; }
+  .pod-span-6 { grid-column: span 6; }
+
+  .room-pod {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 0.85rem 0.95rem 1rem;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    transition: opacity 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+    position: relative;
+  }
+  .room-pod.dimmed { opacity: 0.35; }
+  .room-pod.p-working { border-top: 3px solid var(--b-green); }
+  .room-pod.p-missing { border-top: 3px solid var(--b-red); background: #fff9f9; }
+  .room-pod.p-late { border-top: 3px solid var(--b-yellow); }
+  .room-pod.p-done { border-top: 3px solid var(--b-slate); }
+  .room-pod.p-off { border-top: 3px solid var(--b-blue); }
+
+  .pod-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.72rem;
+  }
+  .pod-label {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .pod-ico {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .p-working .pod-ico { background: rgba(13, 138, 62, 0.12); color: var(--b-green); }
+  .p-missing .pod-ico { background: rgba(219, 59, 72, 0.12); color: var(--b-red); }
+  .p-late .pod-ico { background: rgba(245, 192, 0, 0.22); color: #9c7a00; }
+  .p-done .pod-ico { background: rgba(108, 117, 125, 0.14); color: var(--b-slate); }
+  .p-off .pod-ico { background: rgba(0, 112, 184, 0.12); color: var(--b-blue); }
+
+  .pod-title { font-size: 0.86rem; font-weight: 800; color: var(--b-ink); line-height: 1.15; }
+  .pod-km { font-size: 0.67rem; color: var(--b-muted); }
+  .pod-badge {
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 0.14rem 0.5rem;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: var(--b-ink);
+  }
+  .p-missing .pod-badge { background: rgba(219, 59, 72, 0.12); color: var(--b-red); }
+  .p-working .pod-badge { background: rgba(13, 138, 62, 0.12); color: var(--b-green); }
+
+  .desk-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .staff-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.22rem;
+    width: 72px;
+    padding: 0.35rem 0.2rem;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    color: var(--b-ink);
+    transition: background 0.14s ease, transform 0.14s ease, border-color 0.14s ease;
+  }
+  .staff-chip:hover {
+    background: #fff;
+    border-color: #cbd5e1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+  }
+  .chip-ava {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 0.8rem;
+    background: #f1f5f9;
+    border: 2.5px solid #cbd5e1;
+  }
+  .chip-ava img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .p-working .chip-ava { border-color: var(--b-green); color: var(--b-green); background: #eef9f2; }
+  .p-missing .chip-ava { border-color: var(--b-red); color: var(--b-red); background: #fdf0f1; }
+  .p-late .chip-ava { border-color: var(--b-yellow); color: #8c6d00; background: #fffbe6; }
+  .p-done .chip-ava { border-color: var(--b-slate); color: var(--b-slate); background: #f1f3f5; }
+  .p-off .chip-ava { border-color: var(--b-blue); color: var(--b-blue); background: #eaf3fb; }
+
+  .chip-dot-mood {
+    position: absolute;
+    bottom: -2px;
+    right: -3px;
+    font-size: 0.78rem;
+    background: #fff;
+    border-radius: 50%;
+    line-height: 1;
+    padding: 1px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+  }
+  .chip-name {
+    font-size: 0.71rem;
+    font-weight: 700;
+    max-width: 70px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .chip-time {
+    font-size: 0.62rem;
+    font-weight: 600;
+    color: var(--b-muted);
+    font-variant-numeric: tabular-nums;
+    margin-top: -2px;
+  }
+  .spot-flash {
+    outline: 3px solid var(--b-yellow) !important;
+    background: #fffdf0 !important;
+  }
+
+  /* Right Rail: Distinct Minimal Live Feed (NOT Dashboard blue headers!) */
+  .live-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .rail-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 0.9rem 1rem;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .rail-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--b-ink);
+    margin-bottom: 0.7rem;
+  }
+  .rail-title-left { display: flex; align-items: center; gap: 0.4rem; }
+
+  .health-seg {
+    display: flex;
+    height: 8px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #f1f5f9;
+    gap: 2px;
+    margin-top: 0.4rem;
+  }
+
+  .star-item {
+    display: flex;
+    align-items: center;
+    gap: 0.62rem;
+    padding: 0.48rem 0.5rem;
+    border-radius: 10px;
+    border: 0;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    transition: background 0.12s ease;
+  }
+  .star-item:hover { background: #f8fafc; }
+  .star-rank {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.7rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .sr-1 { background: rgba(245, 192, 0, 0.24); color: #8c6d00; }
+  .sr-2 { background: rgba(108, 117, 125, 0.18); color: var(--b-slate); }
+  .sr-3 { background: rgba(0, 112, 184, 0.14); color: var(--b-blue); }
+
+  .star-ava {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #eaf3fb;
+    color: var(--b-blue);
+    display: grid;
+    place-items: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .star-ava img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Clean Vertical Arrival Feed (zero overlapping dots!) */
+  .arrival-list {
+    max-height: 295px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .arr-row {
+    display: flex;
+    align-items: center;
+    gap: 0.58rem;
+    padding: 0.42rem 0.45rem;
+    border-radius: 8px;
+    border: 0;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    color: var(--b-ink);
+    cursor: pointer;
+    position: relative;
+  }
+  .arr-row:hover { background: #f8fafc; }
+  .arr-time {
+    font-size: 0.71rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    width: 40px;
+    color: var(--b-green);
+    flex-shrink: 0;
+  }
+  .arr-time.late { color: #b45309; }
+  .arr-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--b-green);
+    flex-shrink: 0;
+  }
+  .arr-dot.late { background: var(--b-yellow); }
+
+  /* Crisp Spot-Check Dialog */
+  dialog#spot-dialog {
+    width: min(440px, calc(100% - 24px));
+    max-width: 100%;
+    margin: auto;
+    padding: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #fff;
+    color: var(--b-ink);
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.25);
+    overflow: auto;
+  }
+  dialog#spot-dialog:modal { overscroll-behavior: contain; }
+  dialog#spot-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(3px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+  .sd-top {
+    padding: 1rem 1.15rem 0.85rem;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .sd-close {
+    width: 32px; height: 32px; border-radius: 999px; border: 0;
+    background: #f1f5f9; color: var(--b-slate); font-size: 1.15rem; cursor: pointer;
+  }
+  .sd-body { padding: 1rem 1.15rem 1.15rem; }
+  .sd-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 0.8rem; }
+  .sd-stat { background: #f8fafc; border-radius: 10px; padding: 0.55rem; text-align: center; }
+  .sd-stat strong { display: block; font-size: 0.98rem; color: var(--b-ink); }
+  .sd-stat span { font-size: 0.66rem; color: var(--b-muted); }
+  .quick-status-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; margin-top: 0.5rem; }
+  #hr-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 10000; }
+</style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Left Dark Charcoal Sidebar (CheckinMe-inspired) -->
+    <aside id="app-sidebar" class="sidebar" aria-label="Sidebar">
+      <a href="./dashboard.html" class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">HR</div>
+        <div class="brand-meta">
+          <div class="brand-name">Sokha HR Company</div>
+          <div class="brand-code">Code: SHR-2026</div>
+        </div>
+      </a>
+
+      <div class="sidebar-search">
+        <label for="sidebar-search-input" class="visually-hidden">Search menu</label>
+        <input type="search" id="sidebar-search-input" placeholder="Search" autocomplete="off">
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary">
+        <ul id="sidebar-menu">
+          <li class="sidebar-item">
+            <a href="./dashboard.html" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 13l4-4"/><circle cx="12" cy="12" r="9"/></svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Employees</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Attendances</span>
+              <span class="sidebar-badge badge-blue">Live</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="./radar.html" class="sidebar-link"  aria-current="page" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><line x1="12" y1="12" x2="19" y2="5"/></svg>
+              <span>Staff Radar</span>
+              <span class="sidebar-badge badge-gold">New</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="./scan.html" class="sidebar-link" target="_blank" rel="noopener">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span>Scan Check-In</span>
+              <span class="sidebar-badge badge-gold">QR</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="./staff.html" class="sidebar-link" target="_blank" rel="noopener">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              <span>Staff Mobile App</span>
+              <span class="sidebar-badge badge-blue">App</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Shifts</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              <span>Holidays</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="18" y1="8" x2="23" y2="13"/><line x1="23" y1="8" x2="18" y2="13"/></svg>
+              <span>Leave</span>
+              <span class="sidebar-badge badge-gold">1</span>            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span>Overtime</span>
+                          </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Discipline</span>
+              <span class="sidebar-badge badge-gold">New</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>Coaching (1-2-1)</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span>HR Operations</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <span>Payrolls</span>
+              <span class="sidebar-badge badge-gold">New</span>
+            </a>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span>Feedback</span>
+              <span class="sidebar-badge badge-blue">1</span>            </a>
+          </li>
+
+          <li class="sidebar-item">
+                        <button type="button" class="sidebar-group-btn" aria-expanded="false" aria-controls="submenu-setup">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Setup</span>
+              <span class="sidebar-chevron" aria-hidden="true">&#8250;</span>
+            </button>
+            <ul id="submenu-setup" class="sidebar-submenu"  hidden >
+              <li>
+                <a href="#demo-backend" class="sidebar-link" >
+                  <span>Branches &amp; Depts</span>
+                </a>
+              </li>
+              <li>
+                <a href="#demo-backend" class="sidebar-link" >
+                  <span>Company &amp; KPI Targets</span>
+                </a>
+              </li>
+              <li>
+                <a href="#demo-backend" class="sidebar-link" >
+                  <span>User Accounts</span>
+                </a>
+              </li>
+              <li>
+                <a href="#demo-backend" class="sidebar-link" target="_blank" rel="noopener">
+                  <span>Staff QR ID Badges</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="sidebar-item">
+            <a href="#demo-backend" class="sidebar-link" >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span>Reports</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        Daily HR System v1.0<br>
+        Laravel 12 &bull; SQLite
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="sidebar-toggle" class="icon-btn" aria-label="Toggle sidebar" aria-controls="app-sidebar" aria-expanded="true">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <span class="khmer" style="font-size:0.84rem; color:#495057; font-weight:600;">
+                          ក្រុមហ៊ុន សុខា / Sokha HR Company
+                      </span>
+        </div>
+
+        <div class="topbar-right">
+          <form method="POST" action="#" data-demo-form="1" class="locale-switcher" aria-label="Language display mode">
+            <input type="hidden" name="_token" value="Zz2mI7W1GmbUlZSlz4BTcYsldMVCx1OrVIynhrgH" autocomplete="off">            <button type="submit" name="locale" value="both" class="locale-btn is-active" title="Khmer + English">KM/EN</button>
+            <button type="submit" name="locale" value="en" class="locale-btn " title="English">EN</button>
+            <button type="submit" name="locale" value="km" class="locale-btn " title="Khmer">ខ្មែរ</button>
+          </form>
+
+          <div class="user-chip">
+            <span class="user-avatar" aria-hidden="true">S</span>
+            <span>Sokha Admin</span>
+          </div>
+
+          <button type="button" id="fullscreen-toggle" class="icon-btn" aria-label="Toggle fullscreen">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          </button>
+
+          <form method="POST" action="#" data-demo-form="1" style="margin:0;">
+            <input type="hidden" name="_token" value="Zz2mI7W1GmbUlZSlz4BTcYsldMVCx1OrVIynhrgH" autocomplete="off">            <button type="submit" class="btn btn-outline btn-sm">Logout</button>
+          </form>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content">
+        
+        
+          <canvas id="hr-confetti" aria-hidden="true"></canvas>
+
+  <div class="page-header" style="margin-bottom:0.75rem;">
+    <div class="page-title-wrap">
+      <h1 class="page-title">Live Office Floor</h1>
+      <span class="status-pill status-achieved khmer">ផែនទីការិយាល័យផ្ទាល់</span>
+    </div>
+    <div class="breadcrumb">Dashboard &bull; Staff Radar &bull; 2026-12-31</div>
+  </div>
+
+  <!-- 1. Compact Floating Command Ribbon (Brand Colors + Clean SVG Icons!) -->
+  <section class="cmd-ribbon" aria-label="Floor controls and filters">
+    <div class="cmd-filters" role="group" aria-label="Filter room">
+      <button type="button" class="cf-chip active" data-filter="all">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>All</span><span class="cf-n">20</span>
+      </button>
+      <button type="button" class="cf-chip" data-filter="working">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><polyline points="9 12 11 14 15 10"/></svg>
+        <span>At Work</span><span class="cf-n">0</span>
+      </button>
+      <button type="button" class="cf-chip" data-filter="late">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+        <span>Late</span><span class="cf-n">1</span>
+      </button>
+      <button type="button" class="cf-chip" data-filter="missing">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>Missing</span><span class="cf-n">18</span>
+      </button>
+      <button type="button" class="cf-chip" data-filter="done">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Done</span><span class="cf-n">1</span>
+      </button>
+      <button type="button" class="cf-chip" data-filter="off">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
+        <span>Off</span><span class="cf-n">0</span>
+      </button>
+    </div>
+
+    <div class="cmd-actions">
+      <form method="GET" action="./radar.html" style="display:flex; gap:0.35rem; align-items:center;">
+        <input type="date" name="date" value="2026-12-31" class="cmd-in" aria-label="Date" onchange="this.form.submit()">
+        <select name="branch_id" class="cmd-in" aria-label="Branch" onchange="this.form.submit()">
+          <option value="">All Branches</option>
+                      <option value="3" >Battambang Branch</option>
+                      <option value="1" >Phnom Penh HQ</option>
+                      <option value="2" >Siem Reap Branch</option>
+                  </select>
+      </form>
+      <input type="search" id="floor-search" placeholder="Find staff..." class="cmd-in" style="width:140px;" aria-label="Find staff">
+      <button type="button" id="celebrate-btn" class="cmd-btn cmd-btn-ghost">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--b-green)" stroke-width="2.3"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+        <span>Celebrate</span>
+      </button>
+      <button type="button" id="random-spot-btn" class="cmd-btn cmd-btn-yellow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Spot Check</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 2. Asymmetric Stage: Interactive Dot-Grid Floorplan (Left) + Live Rail (Right) -->
+  <div class="radar-stage">
+    <section class="blueprint-canvas" aria-label="Interactive office floorplan">
+      
+                      <div class="room-pod pod-span-8 p-working" data-zone="working" >
+          <div class="pod-head">
+            <div class="pod-label">
+              <div class="pod-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+              <div>
+                <div class="pod-title">Main Workspace</div>
+                <div class="pod-km khmer">កំពុងធ្វើការផ្ទាល់</div>
+              </div>
+            </div>
+            <span class="pod-badge">0</span>
+          </div>
+
+          <div class="desk-grid">
+                          <div style="font-size:0.78rem; color:var(--b-muted); padding:0.5rem 0;">All clear — no staff here.</div>
+                      </div>
+        </div>
+                      <div class="room-pod pod-span-4 p-missing" data-zone="missing" >
+          <div class="pod-head">
+            <div class="pod-label">
+              <div class="pod-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+              <div>
+                <div class="pod-title">Missing Alert</div>
+                <div class="pod-km khmer">មិនទាន់ឃើញ</div>
+              </div>
+            </div>
+            <span class="pod-badge">18</span>
+          </div>
+
+          <div class="desk-grid">
+                          <button type="button"
+                class="staff-chip js-open-spot js-filterable"
+                data-search="morm sokchea emp-002 operations staff"
+                data-bucket="missing"
+                data-card="{&quot;id&quot;:2,&quot;code&quot;:&quot;EMP-002&quot;,&quot;name&quot;:&quot;MORM SOKCHEA&quot;,&quot;name_km&quot;:&quot;\u1798\u17bb\u17c6 \u179f\u17bb\u1781\u1787\u17b6&quot;,&quot;position&quot;:&quot;Operations Staff&quot;,&quot;branch&quot;:&quot;Phnom Penh HQ&quot;,&quot;dept&quot;:&quot;Operations&quot;,&quot;initials&quot;:&quot;MO&quot;,&quot;bucket&quot;:&quot;missing&quot;,&quot;zone&quot;:&quot;missing&quot;,&quot;status_label&quot;:&quot;Missing&quot;,&quot;arrival_mins&quot;:null,&quot;mood&quot;:null,&quot;mood_emoji&quot;:&quot;&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:null,&quot;check_out&quot;:null,&quot;method&quot;:null,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:4,&quot;late_pass&quot;:1,&quot;level&quot;:4,&quot;xp&quot;:310,&quot;kudos&quot;:3,&quot;score&quot;:46,&quot;profile_url&quot;:&quot;#demo-profile\/2&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=2&amp;note=Spot%20check%20follow-up%20%28Missing%29%20on%202026-12-31&quot;}">
+                <div class="chip-ava">
+                                      MO
+                                                    </div>
+                <div class="chip-name">Morm</div>
+                <div class="chip-time">No log</div>
+              </button>
+                          <button type="button"
+                class="staff-chip js-open-spot js-filterable"
+                data-search="long thannat emp-003 system specialist"
+                data-bucket="missing"
+                data-card="{&quot;id&quot;:3,&quot;code&quot;:&quot;EMP-003&quot;,&quot;name&quot;:&quot;LONG THANNAT&quot;,&quot;name_km&quot;:&quot;\u17a1\u17bb\u1784 \u1790\u17b6\u1793\u17cb\u178e\u17b6\u178f&quot;,&quot;position&quot;:&quot;System Specialist&quot;,&quot;branch&quot;:&quot;Phnom Penh HQ&quot;,&quot;dept&quot;:&quot;Information Technology&quot;,&quot;initials&quot;:&quot;LO&quot;,&quot;bucket&quot;:&quot;missing&quot;,&quot;zone&quot;:&quot;missing&quot;,&quot;status_label&quot;:&quot;Missing&quot;,&quot;arrival_mins&quot;:null,&quot;mood&quot;:null,&quot;mood_emoji&quot;:&quot;&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:null,&quot;check_out&quot;:null,&quot;method&quot;:null,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:1,&quot;level&quot;:2,&quot;xp&quot;:175,&quot;kudos&quot;:0,&quot;score&quot;:38,&quot;profile_url&quot;:&quot;#demo-profile\/3&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=3&amp;note=Spot%20check%20follow-up%20%28Missing%29%20on%202026-12-31&quot;}">
+                <div class="chip-ava">
+                                      LO
+                                                    </div>
+                <div class="chip-name">Long</div>
+                <div class="chip-time">No log</div>
+              </button>
+                          <button type="button"
+                class="staff-chip js-open-spot js-filterable"
+                data-search="chan dara emp-004 operations lead"
+                data-bucket="missing"
+                data-card="{&quot;id&quot;:4,&quot;code&quot;:&quot;EMP-004&quot;,&quot;name&quot;:&quot;CHAN DARA&quot;,&quot;name_km&quot;:&quot;\u1785\u17b6\u1793\u17cb \u178a\u17b6\u179a\u17c9\u17b6&quot;,&quot;position&quot;:&quot;Operations Lead&quot;,&quot;branch&quot;:&quot;Phnom Penh HQ&quot;,&quot;dept&quot;:&quot;Operations&quot;,&quot;initials&quot;:&quot;CH&quot;,&quot;bucket&quot;:&quot;missing&quot;,&quot;zone&quot;:&quot;missing&quot;,&quot;status_label&quot;:&quot;Missing&quot;,&quot;arrival_mins&quot;:null,&quot;mood&quot;:null,&quot;mood_emoji&quot;:&quot;&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:null,&quot;check_out&quot;:null,&quot;method&quot;:null,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:1,&quot;level&quot;:1,&quot;xp&quot;:0,&quot;kudos&quot;:0,&quot;score&quot;:38,&quot;profile_url&quot;:&quot;#demo-profile\/4&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=4&amp;note=Spot%20check%20follow-up%20%28Missing%29%20on%202026-12-31&quot;}">
+                <div class="chip-ava">
+                                      CH
+                                                    </div>
+                <div class="chip-name">Chan</div>
+                <div class="chip-time">No log</div>
+              </button>
+                          <button type="button"
+                class="staff-chip js-open-spot js-filterable"
+                data-search="srey leak emp-005 sales supervisor"
+                data-bucket="missing"
+                data-card="{&quot;id&quot;:5,&quot;code&quot;:&quot;EMP-005&quot;,&quot;name&quot;:&quot;SREY LEAK&quot;,&quot;name_km&quot;:&quot;\u179f\u17d2\u179a\u17b8 \u179b\u1780\u17d2\u1781\u178e\u17cd&quot;,&quot;position&quot;:&quot;Sales Supervisor&quot;,&quot;branch&quot;:&quot;Phnom Penh HQ&quot;,&quot;dept&quot;:&quot;Sales &amp; Marketing&quot;,&quot;initials&quot;:&quot;SR&quot;,&quot;bucket&quot;:&quot;missing&quot;,&quot;zone&quot;:&quot;missing&quot;,&quot;status_label&quot;:&quot;Missing&quot;,&quot;arrival_mins&quot;:null,&quot;mood&quot;:null,&quot;mood_emoji&quot;:&quot;&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:null,&quot;check_out&quot;:null,&quot;method&quot;:null,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:1,&quot;level&quot;:1,&quot;xp&quot;:0,&quot;kudos&quot;:0,&quot;score&quot;:38,&quot;profile_url&quot;:&quot;#demo-profile\/5&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=5&amp;note=Spot%20check%20follow-up%20%28Missing%29%20on%202026-12-31&quot;}">
+                <div class="chip-ava">
+                                      SR
+                                                    </div>
+                <div class="chip-name">Srey</div>
+                <div class="chip-time">No log</div>
+              </button>
+                          <button type="button"
+                class="staff-chip js-open-spot js-filterable"
+                data-search="vanna piseth emp-006 senior accountant"
+                data-bucket="missing"
+                data-card="{&quot;id&quot;:6,&quot;code&quot;:&quot;EMP-006&quot;,&quot;name&quot;:&quot;VANNA PISETH&quot;,&quot;name_km&quot;:&quot;\u179c\u178e\u17d2\u178e\u17b6 \u1796\u17b7\u179f\u17b7\u178a\u17d2\u178b&quot;,&quot;position&quot;:&quot;Senior Accountant&quot;,&quot;branch&quot;:&quot;Phnom Penh HQ&quot;,&quot;dept&quot;:&quot;Finance &amp; Accounting&quot;,&quot;initials&quot;:&quot;VA&quot;,&quot;bucket&quot;:&quot;missing&quot;,&quot;zone&quot;:&quot;missing&quot;,&quot;status_label&quot;:&quot;Missing&quot;,&quot;arrival_mins&quot;:null,&quot;mood&quot;:null,&quot;mood_emoji&quot;:&quot;&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:null,&quot;check_out&quot;:null,&quot;method&quot;:null,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:1,&quot;level&quot;:1,&quot;xp&quot;:0,&quot;kudos&quot;:0,&quot;score&quot;:38,&quot;profile_url&quot;:&quot;#demo-profile\/6&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=6&amp;note=Spot%20check%20follow-up%20%28Missing%29%20on%202026-12-31&quot;}">
+                <div class="chip-ava">
+                                      VA
+                                                    </div>
+                <div class="chip-name">Vanna</div>
+                <div class="chip-time">No log</div>
+              </button>
+                          <button type="button"
+                class="staff-chip js-open-spot js-filterable"
+                data-search="rithy sovann emp-007 web developer"
+                data-bucket="missing"
+                data-card="{&quot;id&quot;:7,&quot;code&quot;:&quot;EMP-007&quot;,&quot;name&quot;:&quot;RITHY SOVANN&quot;,&quot;name_km&quot;:&quot;\u179a\u17b7\u1791\u17d2\u1792\u17b8 \u179f\u17bb\u179c\u178e\u17d2\u178e&quot;,&quot;position&quot;:&quot;Web Developer&quot;,&quot;branch&quot;:&quot;Phnom Penh HQ&quot;,&quot;dept&quot;:&quot;Information Technology&quot;,&quot;initials&quot;:&quot;RI&quot;,&quot;bucket&quot;:&quot;missing&quot;,&quot;zone&quot;:&quot;missing&quot;,&quot;status_label&quot;:&quot;Missing&quot;,&quot;arrival_mins&quot;:null,&quot;mood&quot;:null,&quot;mood_emoji&quot;:&quot;&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:null,&quot;check_out&quot;:null,&quot;method&quot;:null,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:1,&quot;level&quot;:1,&quot;xp&quot;:0,&quot;kudos&quot;:0,&quot;score&quot;:38,&quot;profile_url&quot;:&quot;#demo-profile\/7&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=7&amp;note=Spot%20check%20follow-up%20%28Missing%29%20on%202026-12-31&quot;}">
+                <div class="chip-ava">
+                                      RI
+                                                    </div>
+                <div class="chip-name">Rithy</div>
+                <div class="chip-time">No log</div>
+              </button>
+                          <button type="button"
+                class="staff-chip js-open-spot js-filterable"
+                data-search="chea rattana emp-009 branch sales"
+                data-bucket="missing"
+                data-card="{&quot;id&quot;:9,&quot;code&quot;:&quot;EMP-009&quot;,&quot;name&quot;:&quot;CHEA RATTANA&quot;,&quot;name_km&quot;:&quot;\u1787\u17b6 \u179a\u178f\u1793\u17b6&quot;,&quot;position&quot;:&quot;Branch Sales&quot;,&quot;branch&quot;:&quot;Siem Reap Branch&quot;,&quot;dept&quot;:&quot;Sales &amp; Marketing&quot;,&quot;initials&quot;:&quot;CH&quot;,&quot;bucket&quot;:&quot;missing&quot;,&quot;zone&quot;:&quot;missing&quot;,&quot;status_label&quot;:&quot;Missing&quot;,&quot;arrival_mins&quot;:null,&quot;mood&quot;:null,&quot;mood_emoji&quot;:&quot;&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:null,&quot;check_out&quot;:null,&quot;method&quot;:null,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:1,&quot;level&quot;:1,&quot;xp&quot;:0,&quot;kudos&quot;:0,&quot;score&quot;:38,&quot;profile_url&quot;:&quot;#demo-profile\/9&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=9&amp;note=Spot%20check%20follow-up%20%28Missing%29%20on%202026-12-31&quot;}">
+                <div class="chip-ava">
+                                      CH
+                                                    </div>
+                <div class="chip-name">Chea</div>
+                <div class="chip-time">No log</div>
+              </button>
+                          <button type="button"
+                class="staff-chip js-open-spot js-filterable"
+                data-search="meas sokha emp-010 store keeper"
+                data-bucket="missing"
+                data-card="{&quot;id&quot;:10,&quot;code&quot;:&quot;EMP-010&quot;,&quot;name&quot;:&quot;MEAS SOKHA&quot;,&quot;name_km&quot;:&quot;\u1798\u17b6\u179f \u179f\u17bb\u1781\u17b6&quot;,&quot;position&quot;:&quot;Store Keeper&quot;,&quot;branch&quot;:&quot;Siem Reap Branch&quot;,&quot;dept&quot;:&quot;Operations&quot;,&quot;initials&quot;:&quot;ME&quot;,&quot;bucket&quot;:&quot;missing&quot;,&quot;zone&quot;:&quot;missing&quot;,&quot;status_label&quot;:&quot;Missing&quot;,&quot;arrival_mins&quot;:null,&quot;mood&quot;:null,&quot;mood_emoji&quot;:&quot;&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:null,&quot;check_out&quot;:null,&quot;method&quot;:null,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:1,&quot;level&quot;:1,&quot;xp&quot;:0,&quot;kudos&quot;:0,&quot;score&quot;:38,&quot;profile_url&quot;:&quot;#demo-profile\/10&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=10&amp;note=Spot%20check%20follow-up%20%28Missing%29%20on%202026-12-31&quot;}">
+                <div class="chip-ava">
+                                      ME
+                                                    </div>
+                <div class="chip-name">Meas</div>
+                <div class="chip-time">No log</div>
+              </button>
+                          <button type="button"
+                class="staff-chip js-open-spot js-filterable"
+                data-search="neang sopheap emp-011 support agent"
+                data-bucket="missing"
+                data-card="{&quot;id&quot;:11,&quot;code&quot;:&quot;EMP-011&quot;,&quot;name&quot;:&quot;NEANG SOPHEAP&quot;,&quot;name_km&quot;:&quot;\u1793\u17b6\u1784 \u179f\u17bb\u1797\u17b6\u1796&quot;,&quot;position&quot;:&quot;Support Agent&quot;,&quot;branch&quot;:&quot;Siem Reap Branch&quot;,&quot;dept&quot;:&quot;Customer Service&quot;,&quot;initials&quot;:&quot;NE&quot;,&quot;bucket&quot;:&quot;missing&quot;,&quot;zone&quot;:&quot;missing&quot;,&quot;status_label&quot;:&quot;Missing&quot;,&quot;arrival_mins&quot;:null,&quot;mood&quot;:null,&quot;mood_emoji&quot;:&quot;&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:null,&quot;check_out&quot;:null,&quot;method&quot;:null,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:1,&quot;level&quot;:1,&quot;xp&quot;:0,&quot;kudos&quot;:0,&quot;score&quot;:38,&quot;profile_url&quot;:&quot;#demo-profile\/11&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=11&amp;note=Spot%20check%20follow-up%20%28Missing%29%20on%202026-12-31&quot;}">
+                <div class="chip-ava">
+                                      NE
+                                                    </div>
+                <div class="chip-name">Neang</div>
+                <div class="chip-time">No log</div>
+              </button>
+                          <button type="button"
+                class="staff-chip js-open-spot js-filterable"
+                data-search="heng virak emp-012 field officer"
+                data-bucket="missing"
+                data-card="{&quot;id&quot;:12,&quot;code&quot;:&quot;EMP-012&quot;,&quot;name&quot;:&quot;HENG VIRAK&quot;,&quot;name_km&quot;:&quot;\u17a0\u17c1\u1784 \u179c\u17b7\u179a\u17c8&quot;,&quot;position&quot;:&quot;Field Officer&quot;,&quot;branch&quot;:&quot;Battambang Branch&quot;,&quot;dept&quot;:&quot;Operations&quot;,&quot;initials&quot;:&quot;HE&quot;,&quot;bucket&quot;:&quot;missing&quot;,&quot;zone&quot;:&quot;missing&quot;,&quot;status_label&quot;:&quot;Missing&quot;,&quot;arrival_mins&quot;:null,&quot;mood&quot;:null,&quot;mood_emoji&quot;:&quot;&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:null,&quot;check_out&quot;:null,&quot;method&quot;:null,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:1,&quot;level&quot;:1,&quot;xp&quot;:0,&quot;kudos&quot;:0,&quot;score&quot;:38,&quot;profile_url&quot;:&quot;#demo-profile\/12&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=12&amp;note=Spot%20check%20follow-up%20%28Missing%29%20on%202026-12-31&quot;}">
+                <div class="chip-ava">
+                                      HE
+                                                    </div>
+                <div class="chip-name">Heng</div>
+                <div class="chip-time">No log</div>
+              </button>
+                          <button type="button"
+                class="staff-chip js-open-spot js-filterable"
+                data-search="kim sreyneang emp-013 accountant"
+                data-bucket="missing"
+                data-card="{&quot;id&quot;:13,&quot;code&quot;:&quot;EMP-013&quot;,&quot;name&quot;:&quot;KIM SREYNEANG&quot;,&quot;name_km&quot;:&quot;\u1782\u17b9\u1798 \u179f\u17d2\u179a\u17b8\u1793\u17b6\u1784&quot;,&quot;position&quot;:&quot;Accountant&quot;,&quot;branch&quot;:&quot;Battambang Branch&quot;,&quot;dept&quot;:&quot;Finance &amp; Accounting&quot;,&quot;initials&quot;:&quot;KI&quot;,&quot;bucket&quot;:&quot;missing&quot;,&quot;zone&quot;:&quot;missing&quot;,&quot;status_label&quot;:&quot;Missing&quot;,&quot;arrival_mins&quot;:null,&quot;mood&quot;:null,&quot;mood_emoji&quot;:&quot;&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:null,&quot;check_out&quot;:null,&quot;method&quot;:null,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:1,&quot;level&quot;:1,&quot;xp&quot;:0,&quot;kudos&quot;:0,&quot;score&quot;:38,&quot;profile_url&quot;:&quot;#demo-profile\/13&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=13&amp;note=Spot%20check%20follow-up%20%28Missing%29%20on%202026-12-31&quot;}">
+                <div class="chip-ava">
+                                      KI
+                                                    </div>
+                <div class="chip-name">Kim</div>
+                <div class="chip-time">No log</div>
+              </button>
+                          <button type="button"
+                class="staff-chip js-open-spot js-filterable"
+                data-search="phan bunthoeun emp-014 logistics officer"
+                data-bucket="missing"
+                data-card="{&quot;id&quot;:14,&quot;code&quot;:&quot;EMP-014&quot;,&quot;name&quot;:&quot;PHAN BUNTHOEUN&quot;,&quot;name_km&quot;:&quot;\u1795\u17b6\u1793 \u1794\u17ca\u17bb\u1793\u1792\u17bf\u1793&quot;,&quot;position&quot;:&quot;Logistics Officer&quot;,&quot;branch&quot;:&quot;Phnom Penh HQ&quot;,&quot;dept&quot;:&quot;Operations&quot;,&quot;initials&quot;:&quot;PH&quot;,&quot;bucket&quot;:&quot;missing&quot;,&quot;zone&quot;:&quot;missing&quot;,&quot;status_label&quot;:&quot;Missing&quot;,&quot;arrival_mins&quot;:null,&quot;mood&quot;:null,&quot;mood_emoji&quot;:&quot;&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:null,&quot;check_out&quot;:null,&quot;method&quot;:null,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:1,&quot;level&quot;:1,&quot;xp&quot;:0,&quot;kudos&quot;:0,&quot;score&quot;:38,&quot;profile_url&quot;:&quot;#demo-profile\/14&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=14&amp;note=Spot%20check%20follow-up%20%28Missing%29%20on%202026-12-31&quot;}">
+                <div class="chip-ava">
+                                      PH
+                                                    </div>
+                <div class="chip-name">Phan</div>
+                <div class="chip-time">No log</div>
+              </button>
+                          <button type="button"
+                class="staff-chip js-open-spot js-filterable"
+                data-search="sok chandy emp-015 hr assistant"
+                data-bucket="missing"
+                data-card="{&quot;id&quot;:15,&quot;code&quot;:&quot;EMP-015&quot;,&quot;name&quot;:&quot;SOK CHANDY&quot;,&quot;name_km&quot;:&quot;\u179f\u17bb\u1781 \u1785\u17b6\u1793\u17cb\u178c\u17b8&quot;,&quot;position&quot;:&quot;HR Assistant&quot;,&quot;branch&quot;:&quot;Phnom Penh HQ&quot;,&quot;dept&quot;:&quot;Human Resources&quot;,&quot;initials&quot;:&quot;SO&quot;,&quot;bucket&quot;:&quot;missing&quot;,&quot;zone&quot;:&quot;missing&quot;,&quot;status_label&quot;:&quot;Missing&quot;,&quot;arrival_mins&quot;:null,&quot;mood&quot;:null,&quot;mood_emoji&quot;:&quot;&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:null,&quot;check_out&quot;:null,&quot;method&quot;:null,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:2,&quot;level&quot;:1,&quot;xp&quot;:30,&quot;kudos&quot;:0,&quot;score&quot;:38,&quot;profile_url&quot;:&quot;#demo-profile\/15&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=15&amp;note=Spot%20check%20follow-up%20%28Missing%29%20on%202026-12-31&quot;}">
+                <div class="chip-ava">
+                                      SO
+                                                    </div>
+                <div class="chip-name">Sok</div>
+                <div class="chip-time">No log</div>
+              </button>
+                          <button type="button"
+                class="staff-chip js-open-spot js-filterable"
+                data-search="ouk samnang emp-016 sales representative"
+                data-bucket="missing"
+                data-card="{&quot;id&quot;:16,&quot;code&quot;:&quot;EMP-016&quot;,&quot;name&quot;:&quot;OUK SAMNANG&quot;,&quot;name_km&quot;:&quot;\u17a2\u17ca\u17bb\u1780 \u179f\u17c6\u178e\u17b6\u1784&quot;,&quot;position&quot;:&quot;Sales Representative&quot;,&quot;branch&quot;:&quot;Siem Reap Branch&quot;,&quot;dept&quot;:&quot;Sales &amp; Marketing&quot;,&quot;initials&quot;:&quot;OU&quot;,&quot;bucket&quot;:&quot;missing&quot;,&quot;zone&quot;:&quot;missing&quot;,&quot;status_label&quot;:&quot;Missing&quot;,&quot;arrival_mins&quot;:null,&quot;mood&quot;:null,&quot;mood_emoji&quot;:&quot;&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:null,&quot;check_out&quot;:null,&quot;method&quot;:null,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:1,&quot;level&quot;:1,&quot;xp&quot;:0,&quot;kudos&quot;:0,&quot;score&quot;:38,&quot;profile_url&quot;:&quot;#demo-profile\/16&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=16&amp;note=Spot%20check%20follow-up%20%28Missing%29%20on%202026-12-31&quot;}">
+                <div class="chip-ava">
+                                      OU
+                                                    </div>
+                <div class="chip-name">Ouk</div>
+                <div class="chip-time">No log</div>
+              </button>
+                          <button type="button"
+                class="staff-chip js-open-spot js-filterable"
+                data-search="leng maly emp-017 receptionist"
+                data-bucket="missing"
+                data-card="{&quot;id&quot;:17,&quot;code&quot;:&quot;EMP-017&quot;,&quot;name&quot;:&quot;LENG MALY&quot;,&quot;name_km&quot;:&quot;\u17a1\u17c1\u1784 \u1798\u17c9\u17b6\u179b\u17b8&quot;,&quot;position&quot;:&quot;Receptionist&quot;,&quot;branch&quot;:&quot;Battambang Branch&quot;,&quot;dept&quot;:&quot;Customer Service&quot;,&quot;initials&quot;:&quot;LE&quot;,&quot;bucket&quot;:&quot;missing&quot;,&quot;zone&quot;:&quot;missing&quot;,&quot;status_label&quot;:&quot;Missing&quot;,&quot;arrival_mins&quot;:null,&quot;mood&quot;:null,&quot;mood_emoji&quot;:&quot;&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:null,&quot;check_out&quot;:null,&quot;method&quot;:null,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:1,&quot;level&quot;:1,&quot;xp&quot;:0,&quot;kudos&quot;:0,&quot;score&quot;:38,&quot;profile_url&quot;:&quot;#demo-profile\/17&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=17&amp;note=Spot%20check%20follow-up%20%28Missing%29%20on%202026-12-31&quot;}">
+                <div class="chip-ava">
+                                      LE
+                                                    </div>
+                <div class="chip-name">Leng</div>
+                <div class="chip-time">No log</div>
+              </button>
+                          <button type="button"
+                class="staff-chip js-open-spot js-filterable"
+                data-search="ly sophanith emp-018 sales executive"
+                data-bucket="missing"
+                data-card="{&quot;id&quot;:18,&quot;code&quot;:&quot;EMP-018&quot;,&quot;name&quot;:&quot;LY SOPHANITH&quot;,&quot;name_km&quot;:&quot;\u179b\u17b8 \u179f\u17bb\u1795\u17b6\u1793\u17b7\u178f&quot;,&quot;position&quot;:&quot;Sales Executive&quot;,&quot;branch&quot;:&quot;Phnom Penh HQ&quot;,&quot;dept&quot;:&quot;Sales &amp; Marketing&quot;,&quot;initials&quot;:&quot;LY&quot;,&quot;bucket&quot;:&quot;missing&quot;,&quot;zone&quot;:&quot;missing&quot;,&quot;status_label&quot;:&quot;Missing&quot;,&quot;arrival_mins&quot;:null,&quot;mood&quot;:null,&quot;mood_emoji&quot;:&quot;&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:null,&quot;check_out&quot;:null,&quot;method&quot;:null,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:1,&quot;level&quot;:1,&quot;xp&quot;:25,&quot;kudos&quot;:1,&quot;score&quot;:38,&quot;profile_url&quot;:&quot;#demo-profile\/18&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=18&amp;note=Spot%20check%20follow-up%20%28Missing%29%20on%202026-12-31&quot;}">
+                <div class="chip-ava">
+                                      LY
+                                                    </div>
+                <div class="chip-name">Ly</div>
+                <div class="chip-time">No log</div>
+              </button>
+                          <button type="button"
+                class="staff-chip js-open-spot js-filterable"
+                data-search="moth pututdom emp-019 finance analyst"
+                data-bucket="missing"
+                data-card="{&quot;id&quot;:19,&quot;code&quot;:&quot;EMP-019&quot;,&quot;name&quot;:&quot;MOTH PUTUTDOM&quot;,&quot;name_km&quot;:&quot;\u1798\u17c9\u17bb\u178f \u1796\u17bb\u1791\u17d2\u1792\u17a7\u178f\u17d2\u178f\u1798&quot;,&quot;position&quot;:&quot;Finance Analyst&quot;,&quot;branch&quot;:&quot;Phnom Penh HQ&quot;,&quot;dept&quot;:&quot;Finance &amp; Accounting&quot;,&quot;initials&quot;:&quot;MO&quot;,&quot;bucket&quot;:&quot;missing&quot;,&quot;zone&quot;:&quot;missing&quot;,&quot;status_label&quot;:&quot;Missing&quot;,&quot;arrival_mins&quot;:null,&quot;mood&quot;:null,&quot;mood_emoji&quot;:&quot;&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:null,&quot;check_out&quot;:null,&quot;method&quot;:null,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:1,&quot;level&quot;:1,&quot;xp&quot;:0,&quot;kudos&quot;:0,&quot;score&quot;:38,&quot;profile_url&quot;:&quot;#demo-profile\/19&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=19&amp;note=Spot%20check%20follow-up%20%28Missing%29%20on%202026-12-31&quot;}">
+                <div class="chip-ava">
+                                      MO
+                                                    </div>
+                <div class="chip-name">Moth</div>
+                <div class="chip-time">No log</div>
+              </button>
+                          <button type="button"
+                class="staff-chip js-open-spot js-filterable"
+                data-search="you sea emp-020 operations assistant"
+                data-bucket="missing"
+                data-card="{&quot;id&quot;:20,&quot;code&quot;:&quot;EMP-020&quot;,&quot;name&quot;:&quot;YOU SEA&quot;,&quot;name_km&quot;:&quot;\u1799\u17bc \u179f\u17c0&quot;,&quot;position&quot;:&quot;Operations Assistant&quot;,&quot;branch&quot;:&quot;Battambang Branch&quot;,&quot;dept&quot;:&quot;Operations&quot;,&quot;initials&quot;:&quot;YO&quot;,&quot;bucket&quot;:&quot;missing&quot;,&quot;zone&quot;:&quot;missing&quot;,&quot;status_label&quot;:&quot;Missing&quot;,&quot;arrival_mins&quot;:null,&quot;mood&quot;:null,&quot;mood_emoji&quot;:&quot;&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:null,&quot;check_out&quot;:null,&quot;method&quot;:null,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:1,&quot;level&quot;:1,&quot;xp&quot;:0,&quot;kudos&quot;:0,&quot;score&quot;:38,&quot;profile_url&quot;:&quot;#demo-profile\/20&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=20&amp;note=Spot%20check%20follow-up%20%28Missing%29%20on%202026-12-31&quot;}">
+                <div class="chip-ava">
+                                      YO
+                                                    </div>
+                <div class="chip-name">You</div>
+                <div class="chip-time">No log</div>
+              </button>
+                      </div>
+        </div>
+                      <div class="room-pod pod-span-6 p-done" data-zone="done" >
+          <div class="pod-head">
+            <div class="pod-label">
+              <div class="pod-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+              <div>
+                <div class="pod-title">Done Lounge</div>
+                <div class="pod-km khmer">ចប់វេន</div>
+              </div>
+            </div>
+            <span class="pod-badge">1</span>
+          </div>
+
+          <div class="desk-grid">
+                          <button type="button"
+                class="staff-chip js-open-spot js-filterable"
+                data-search="sreng sreynath emp-001 sale executive"
+                data-bucket="on_floor"
+                data-card="{&quot;id&quot;:1,&quot;code&quot;:&quot;EMP-001&quot;,&quot;name&quot;:&quot;SRENG SREYNATH&quot;,&quot;name_km&quot;:&quot;\u179f\u17d2\u179a\u17c1\u1784 \u179f\u17d2\u179a\u17b8\u178e\u17b6\u178f&quot;,&quot;position&quot;:&quot;Sale Executive&quot;,&quot;branch&quot;:&quot;Phnom Penh HQ&quot;,&quot;dept&quot;:&quot;Sales &amp; Marketing&quot;,&quot;initials&quot;:&quot;SR&quot;,&quot;bucket&quot;:&quot;on_floor&quot;,&quot;zone&quot;:&quot;done&quot;,&quot;status_label&quot;:&quot;Done&quot;,&quot;arrival_mins&quot;:780,&quot;mood&quot;:&quot;happy&quot;,&quot;mood_emoji&quot;:&quot;\ud83d\ude0a&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:&quot;13:00&quot;,&quot;check_out&quot;:&quot;13:00&quot;,&quot;method&quot;:&quot;fingerprint&quot;,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:3,&quot;level&quot;:5,&quot;xp&quot;:405,&quot;kudos&quot;:0,&quot;score&quot;:76,&quot;profile_url&quot;:&quot;#demo-profile\/1&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=1&amp;note=Spot%20check%20follow-up%20%28Done%29%20on%202026-12-31&quot;}">
+                <div class="chip-ava">
+                                      SR
+                                    <span class="chip-dot-mood" aria-hidden="true">😊</span>                </div>
+                <div class="chip-name">Sreng</div>
+                <div class="chip-time">13:00</div>
+              </button>
+                      </div>
+        </div>
+                      <div class="room-pod pod-span-6 p-late" data-zone="late" >
+          <div class="pod-head">
+            <div class="pod-label">
+              <div class="pod-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></div>
+              <div>
+                <div class="pod-title">On the Way / Late</div>
+                <div class="pod-km khmer">យឺត ឬស្ទះផ្លូវ</div>
+              </div>
+            </div>
+            <span class="pod-badge">1</span>
+          </div>
+
+          <div class="desk-grid">
+                          <button type="button"
+                class="staff-chip js-open-spot js-filterable"
+                data-search="bopha kim emp-008 customer care lead"
+                data-bucket="late"
+                data-card="{&quot;id&quot;:8,&quot;code&quot;:&quot;EMP-008&quot;,&quot;name&quot;:&quot;BOPHA KIM&quot;,&quot;name_km&quot;:&quot;\u1794\u17bb\u1794\u17d2\u1795\u17b6 \u1782\u17b9\u1798&quot;,&quot;position&quot;:&quot;Customer Care Lead&quot;,&quot;branch&quot;:&quot;Phnom Penh HQ&quot;,&quot;dept&quot;:&quot;Customer Service&quot;,&quot;initials&quot;:&quot;BO&quot;,&quot;bucket&quot;:&quot;late&quot;,&quot;zone&quot;:&quot;late&quot;,&quot;status_label&quot;:&quot;Late 300m&quot;,&quot;arrival_mins&quot;:780,&quot;mood&quot;:null,&quot;mood_emoji&quot;:&quot;&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:&quot;13:00&quot;,&quot;check_out&quot;:null,&quot;method&quot;:&quot;kiosk_code&quot;,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:1,&quot;level&quot;:1,&quot;xp&quot;:0,&quot;kudos&quot;:0,&quot;score&quot;:68,&quot;profile_url&quot;:&quot;#demo-profile\/8&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=8&amp;note=Spot%20check%20follow-up%20%28Late%20300m%29%20on%202026-12-31&quot;}">
+                <div class="chip-ava">
+                                      BO
+                                                    </div>
+                <div class="chip-name">Bopha</div>
+                <div class="chip-time">13:00</div>
+              </button>
+                      </div>
+        </div>
+                      <div class="room-pod pod-span-12 p-off" data-zone="off"  style="grid-column: 1 / -1;" >
+          <div class="pod-head">
+            <div class="pod-label">
+              <div class="pod-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <div>
+                <div class="pod-title">Out of Office (Leave / Dayoff)</div>
+                <div class="pod-km khmer">ឈប់សម្រាក</div>
+              </div>
+            </div>
+            <span class="pod-badge">0</span>
+          </div>
+
+          <div class="desk-grid">
+                          <div style="font-size:0.78rem; color:var(--b-muted); padding:0.5rem 0;">All clear — no staff here.</div>
+                      </div>
+        </div>
+          </section>
+
+    <!-- Right Rail: Team Pulse, Top 3 Stars & Clean Chronological Arrival Ticker -->
+    <aside class="live-rail" aria-label="Team spotlight and arrival feed">
+      <!-- Segmented Floor Health Bar -->
+      <div class="rail-card">
+        <div class="rail-title">
+          <span class="rail-title-left">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--b-sky)" stroke-width="2.3"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Team Pulse
+          </span>
+          <span style="color:var(--b-blue);">42/100</span>
+        </div>
+                <div class="health-seg" aria-label="Attendance distribution bar">
+          <div style="width:0%; background:var(--b-green);" title="At Work"></div>
+          <div style="width:5%; background:var(--b-slate);" title="Done"></div>
+          <div style="width:5%; background:var(--b-yellow);" title="Late"></div>
+          <div style="width:90%; background:var(--b-red);" title="Missing"></div>
+          <div style="width:0%; background:var(--b-blue);" title="Off"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.68rem; color:var(--b-muted); margin-top:0.42rem;">
+          <span>1 checked in</span>
+          <span>18 need check</span>
+        </div>
+      </div>
+
+      <!-- Top 3 Stars -->
+      <div class="rail-card">
+        <div class="rail-title">
+          <span class="rail-title-left">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c99700" stroke-width="2.3"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            Top 3 Stars
+          </span>
+          <span style="font-size:0.68rem; color:var(--b-muted); font-weight:600;">Score + Streak</span>
+        </div>
+                  <button type="button" class="star-item js-open-spot" data-card="{&quot;id&quot;:1,&quot;code&quot;:&quot;EMP-001&quot;,&quot;name&quot;:&quot;SRENG SREYNATH&quot;,&quot;name_km&quot;:&quot;\u179f\u17d2\u179a\u17c1\u1784 \u179f\u17d2\u179a\u17b8\u178e\u17b6\u178f&quot;,&quot;position&quot;:&quot;Sale Executive&quot;,&quot;branch&quot;:&quot;Phnom Penh HQ&quot;,&quot;dept&quot;:&quot;Sales &amp; Marketing&quot;,&quot;initials&quot;:&quot;SR&quot;,&quot;bucket&quot;:&quot;on_floor&quot;,&quot;zone&quot;:&quot;done&quot;,&quot;status_label&quot;:&quot;Done&quot;,&quot;arrival_mins&quot;:780,&quot;mood&quot;:&quot;happy&quot;,&quot;mood_emoji&quot;:&quot;\ud83d\ude0a&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:&quot;13:00&quot;,&quot;check_out&quot;:&quot;13:00&quot;,&quot;method&quot;:&quot;fingerprint&quot;,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:3,&quot;level&quot;:5,&quot;xp&quot;:405,&quot;kudos&quot;:0,&quot;score&quot;:76,&quot;profile_url&quot;:&quot;#demo-profile\/1&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=1&amp;note=Spot%20check%20follow-up%20%28Done%29%20on%202026-12-31&quot;}">
+            <span class="star-rank sr-1">1</span>
+            <span class="star-ava">
+               SR             </span>
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:0.78rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">SRENG SREYNATH</div>
+              <div style="font-size:0.68rem; color:var(--b-muted);">0d streak &bull; Lv.5</div>
+            </div>
+            <strong style="font-size:0.78rem; color:var(--b-green);">76</strong>
+          </button>
+                  <button type="button" class="star-item js-open-spot" data-card="{&quot;id&quot;:8,&quot;code&quot;:&quot;EMP-008&quot;,&quot;name&quot;:&quot;BOPHA KIM&quot;,&quot;name_km&quot;:&quot;\u1794\u17bb\u1794\u17d2\u1795\u17b6 \u1782\u17b9\u1798&quot;,&quot;position&quot;:&quot;Customer Care Lead&quot;,&quot;branch&quot;:&quot;Phnom Penh HQ&quot;,&quot;dept&quot;:&quot;Customer Service&quot;,&quot;initials&quot;:&quot;BO&quot;,&quot;bucket&quot;:&quot;late&quot;,&quot;zone&quot;:&quot;late&quot;,&quot;status_label&quot;:&quot;Late 300m&quot;,&quot;arrival_mins&quot;:780,&quot;mood&quot;:null,&quot;mood_emoji&quot;:&quot;&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:&quot;13:00&quot;,&quot;check_out&quot;:null,&quot;method&quot;:&quot;kiosk_code&quot;,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:1,&quot;level&quot;:1,&quot;xp&quot;:0,&quot;kudos&quot;:0,&quot;score&quot;:68,&quot;profile_url&quot;:&quot;#demo-profile\/8&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=8&amp;note=Spot%20check%20follow-up%20%28Late%20300m%29%20on%202026-12-31&quot;}">
+            <span class="star-rank sr-2">2</span>
+            <span class="star-ava">
+               BO             </span>
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:0.78rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">BOPHA KIM</div>
+              <div style="font-size:0.68rem; color:var(--b-muted);">0d streak &bull; Lv.1</div>
+            </div>
+            <strong style="font-size:0.78rem; color:var(--b-green);">68</strong>
+          </button>
+                  <button type="button" class="star-item js-open-spot" data-card="{&quot;id&quot;:2,&quot;code&quot;:&quot;EMP-002&quot;,&quot;name&quot;:&quot;MORM SOKCHEA&quot;,&quot;name_km&quot;:&quot;\u1798\u17bb\u17c6 \u179f\u17bb\u1781\u1787\u17b6&quot;,&quot;position&quot;:&quot;Operations Staff&quot;,&quot;branch&quot;:&quot;Phnom Penh HQ&quot;,&quot;dept&quot;:&quot;Operations&quot;,&quot;initials&quot;:&quot;MO&quot;,&quot;bucket&quot;:&quot;missing&quot;,&quot;zone&quot;:&quot;missing&quot;,&quot;status_label&quot;:&quot;Missing&quot;,&quot;arrival_mins&quot;:null,&quot;mood&quot;:null,&quot;mood_emoji&quot;:&quot;&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:null,&quot;check_out&quot;:null,&quot;method&quot;:null,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:4,&quot;late_pass&quot;:1,&quot;level&quot;:4,&quot;xp&quot;:310,&quot;kudos&quot;:3,&quot;score&quot;:46,&quot;profile_url&quot;:&quot;#demo-profile\/2&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=2&amp;note=Spot%20check%20follow-up%20%28Missing%29%20on%202026-12-31&quot;}">
+            <span class="star-rank sr-3">3</span>
+            <span class="star-ava">
+               MO             </span>
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:0.78rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">MORM SOKCHEA</div>
+              <div style="font-size:0.68rem; color:var(--b-muted);">4d streak &bull; Lv.4</div>
+            </div>
+            <strong style="font-size:0.78rem; color:var(--b-green);">46</strong>
+          </button>
+              </div>
+
+      <!-- Clean Vertical Arrival Feed (zero overlapping dots!) -->
+      <div class="rail-card">
+        <div class="rail-title">
+          <span class="rail-title-left">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--b-green)" stroke-width="2.3"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            Arrival Log
+          </span>
+          <span style="font-size:0.68rem; color:var(--b-muted); font-weight:600;">2 today</span>
+        </div>
+        <div class="arrival-list">
+                      <button type="button" class="arr-row js-open-spot" data-card="{&quot;id&quot;:1,&quot;code&quot;:&quot;EMP-001&quot;,&quot;name&quot;:&quot;SRENG SREYNATH&quot;,&quot;name_km&quot;:&quot;\u179f\u17d2\u179a\u17c1\u1784 \u179f\u17d2\u179a\u17b8\u178e\u17b6\u178f&quot;,&quot;position&quot;:&quot;Sale Executive&quot;,&quot;branch&quot;:&quot;Phnom Penh HQ&quot;,&quot;dept&quot;:&quot;Sales &amp; Marketing&quot;,&quot;initials&quot;:&quot;SR&quot;,&quot;bucket&quot;:&quot;on_floor&quot;,&quot;zone&quot;:&quot;done&quot;,&quot;status_label&quot;:&quot;Done&quot;,&quot;arrival_mins&quot;:780,&quot;mood&quot;:&quot;happy&quot;,&quot;mood_emoji&quot;:&quot;\ud83d\ude0a&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:&quot;13:00&quot;,&quot;check_out&quot;:&quot;13:00&quot;,&quot;method&quot;:&quot;fingerprint&quot;,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:3,&quot;level&quot;:5,&quot;xp&quot;:405,&quot;kudos&quot;:0,&quot;score&quot;:76,&quot;profile_url&quot;:&quot;#demo-profile\/1&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=1&amp;note=Spot%20check%20follow-up%20%28Done%29%20on%202026-12-31&quot;,&quot;timeline_pct&quot;:100}">
+              <span class="arr-time ">13:00</span>
+              <span class="arr-dot "></span>
+              <span style="font-size:0.76rem; font-weight:600; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                Sreng Sreynath
+              </span>
+              <span style="font-size:0.72rem; color:var(--b-muted);">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--b-green)" stroke-width="2.2"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M2 12a10 10 0 0 1 18-6"/></svg>              </span>
+            </button>
+                      <button type="button" class="arr-row js-open-spot" data-card="{&quot;id&quot;:8,&quot;code&quot;:&quot;EMP-008&quot;,&quot;name&quot;:&quot;BOPHA KIM&quot;,&quot;name_km&quot;:&quot;\u1794\u17bb\u1794\u17d2\u1795\u17b6 \u1782\u17b9\u1798&quot;,&quot;position&quot;:&quot;Customer Care Lead&quot;,&quot;branch&quot;:&quot;Phnom Penh HQ&quot;,&quot;dept&quot;:&quot;Customer Service&quot;,&quot;initials&quot;:&quot;BO&quot;,&quot;bucket&quot;:&quot;late&quot;,&quot;zone&quot;:&quot;late&quot;,&quot;status_label&quot;:&quot;Late 300m&quot;,&quot;arrival_mins&quot;:780,&quot;mood&quot;:null,&quot;mood_emoji&quot;:&quot;&quot;,&quot;mood_watch&quot;:false,&quot;check_in&quot;:&quot;13:00&quot;,&quot;check_out&quot;:null,&quot;method&quot;:&quot;kiosk_code&quot;,&quot;photo_url&quot;:null,&quot;daily_goal&quot;:null,&quot;goal_done&quot;:false,&quot;used_late_pass&quot;:false,&quot;traffic_eta&quot;:null,&quot;streak&quot;:0,&quot;late_pass&quot;:1,&quot;level&quot;:1,&quot;xp&quot;:0,&quot;kudos&quot;:0,&quot;score&quot;:68,&quot;profile_url&quot;:&quot;#demo-profile\/8&quot;,&quot;action_url&quot;:&quot;#demo-action?employee_id=8&amp;note=Spot%20check%20follow-up%20%28Late%20300m%29%20on%202026-12-31&quot;,&quot;timeline_pct&quot;:100}">
+              <span class="arr-time late">13:00</span>
+              <span class="arr-dot late"></span>
+              <span style="font-size:0.76rem; font-weight:600; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                Bopha Kim
+              </span>
+              <span style="font-size:0.72rem; color:var(--b-muted);">
+                              </span>
+            </button>
+                  </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Crisp Spot-Check Dialog (Brand Colors, Clean White Layout) -->
+  <dialog id="spot-dialog" closedby="any" aria-labelledby="sd-name">
+    <div class="sd-top">
+      <div>
+        <h1 id="sd-name" style="margin:0; font-size:1.08rem; font-weight:800;">Staff Name</h1>
+        <div id="sd-sub" style="font-size:0.76rem; color:var(--b-muted); margin-top:2px;"></div>
+      </div>
+      <button type="button" id="sd-close-btn" class="sd-close" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="sd-body">
+      <div id="sd-photo-wrap" style="display:none; margin-bottom:0.85rem; border-radius:10px; overflow:hidden; background:#1f2933;">
+        <img id="sd-photo" src="" alt="Face check-in photo" style="width:100%; max-height:210px; object-fit:cover; display:block;">
+      </div>
+
+      <div class="sd-stats">
+        <div class="sd-stat"><strong id="sd-score">0</strong><span>Trust Score</span></div>
+        <div class="sd-stat"><strong id="sd-streak">0d</strong><span>Streak</span></div>
+        <div class="sd-stat"><strong id="sd-level">Lv.1</strong><span>Level</span></div>
+      </div>
+
+      <div id="sd-details" style="font-size:0.8rem; color:var(--b-ink); background:#f8fafc; padding:0.72rem 0.88rem; border-radius:10px; line-height:1.58;"></div>
+
+      <div style="font-size:0.72rem; font-weight:700; color:var(--b-muted); margin-top:0.85rem;">Quick Update Status:</div>
+      <div class="quick-status-row">
+        <form method="POST" action="./radar.html/status">
+          <input type="hidden" name="_token" value="Zz2mI7W1GmbUlZSlz4BTcYsldMVCx1OrVIynhrgH" autocomplete="off">          <input type="hidden" name="employee_id" class="js-qs-emp" value="">
+          <input type="hidden" name="work_date" value="2026-12-31">
+          <input type="hidden" name="status" value="present">
+          <button type="submit" class="cmd-btn" style="width:100%; justify-content:center; background:var(--b-green); color:#fff;">Present</button>
+        </form>
+        <form method="POST" action="./radar.html/status">
+          <input type="hidden" name="_token" value="Zz2mI7W1GmbUlZSlz4BTcYsldMVCx1OrVIynhrgH" autocomplete="off">          <input type="hidden" name="employee_id" class="js-qs-emp" value="">
+          <input type="hidden" name="work_date" value="2026-12-31">
+          <input type="hidden" name="status" value="leave">
+          <button type="submit" class="cmd-btn" style="width:100%; justify-content:center; background:var(--b-blue); color:#fff;">Leave</button>
+        </form>
+        <form method="POST" action="./radar.html/status">
+          <input type="hidden" name="_token" value="Zz2mI7W1GmbUlZSlz4BTcYsldMVCx1OrVIynhrgH" autocomplete="off">          <input type="hidden" name="employee_id" class="js-qs-emp" value="">
+          <input type="hidden" name="work_date" value="2026-12-31">
+          <input type="hidden" name="status" value="absent">
+          <button type="submit" class="cmd-btn" style="width:100%; justify-content:center; background:var(--b-red); color:#fff;">Absent</button>
+        </form>
+      </div>
+
+      <form method="POST" action="./radar.html/kudos" style="margin-top:0.78rem; display:flex; gap:0.45rem;">
+        <input type="hidden" name="_token" value="Zz2mI7W1GmbUlZSlz4BTcYsldMVCx1OrVIynhrgH" autocomplete="off">        <input type="hidden" id="sd-kudos-emp" name="to_employee_id" value="">
+        <input type="text" name="message" placeholder="Send HR praise (+25 XP)..." class="cmd-in khmer" style="flex:1;">
+        <button type="submit" class="cmd-btn cmd-btn-yellow">Praise</button>
+      </form>
+
+      <div style="display:flex; gap:0.5rem; margin-top:0.75rem;">
+        <a id="sd-profile-link" href="#" class="cmd-btn cmd-btn-blue" style="flex:1; justify-content:center; text-decoration:none;">360° Profile</a>
+        <a id="sd-action-link" href="#" class="cmd-btn cmd-btn-ghost" style="flex:1; justify-content:center; text-decoration:none; color:var(--b-red);">HR Action</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // Room filter chips (spotlight chosen room)
+    const chips = document.querySelectorAll('.cf-chip');
+    const pods = document.querySelectorAll('.room-pod');
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        const target = chip.dataset.filter;
+        pods.forEach((pod) => {
+          pod.classList.toggle('dimmed', target !== 'all' && pod.dataset.zone !== target);
+        });
+      });
+    });
+
+    // Live search across blueprint chips
+    document.getElementById('floor-search')?.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('.js-filterable').forEach((el) => {
+        el.style.display = (!q || (el.dataset.search || '').includes(q)) ? '' : 'none';
+      });
+    });
+
+    // Spot-Check Dialog
+    const sd = document.getElementById('spot-dialog');
+    const sdClose = document.getElementById('sd-close-btn');
+
+    function openSpotCheck(data) {
+      document.getElementById('sd-name').textContent = `${data.name} ${data.mood_emoji || ''}`;
+      document.getElementById('sd-sub').textContent = `${data.code} • ${data.position} • ${data.branch}`;
+      document.getElementById('sd-score').textContent = `${data.score}/100`;
+      document.getElementById('sd-streak').textContent = `${data.streak}d`;
+      document.getElementById('sd-level').textContent = `Lv.${data.level}`;
+      document.getElementById('sd-kudos-emp').value = data.id;
+      document.querySelectorAll('.js-qs-emp').forEach((el) => { el.value = data.id; });
+      document.getElementById('sd-profile-link').href = data.profile_url;
+      document.getElementById('sd-action-link').href = data.action_url;
+
+      const pw = document.getElementById('sd-photo-wrap');
+      const pi = document.getElementById('sd-photo');
+      if (data.photo_url) { pi.src = data.photo_url; pw.style.display = 'block'; }
+      else { pw.style.display = 'none'; }
+
+      const methodTxt = data.method === 'fingerprint' ? 'Fingerprint / Biometric'
+        : (data.method === 'face_scan' ? 'Face Scan' : (data.method ? 'QR Code' : '—'));
+      const detailsEl = document.getElementById('sd-details');
+      detailsEl.textContent = '';
+      const addRow = (label, value, color = '') => {
+        const div = document.createElement('div');
+        const strong = document.createElement('strong');
+        strong.textContent = label + ' ';
+        if (color) strong.style.color = color;
+        div.appendChild(strong);
+        div.appendChild(document.createTextNode(value));
+        detailsEl.appendChild(div);
+      };
+      addRow('Status:', data.status_label);
+      addRow('Time:', `${data.check_in || '--:--'} – ${data.check_out || '--:--'}`);
+      addRow('Method:', `${methodTxt}${data.used_late_pass ? ' (Late Pass)' : ''}`);
+      addRow('Perks:', `${data.late_pass} Late Pass • ${data.kudos} Kudos`);
+      if (data.daily_goal) addRow("Today's Focus:", `${data.goal_done ? '✓' : '○'} ${data.daily_goal}`);
+      if (data.mood_watch) addRow('Care Alert:', 'Tired/unwell 3 consecutive days.', '#db3b48');
+
+      sd.showModal();
+    }
+
+    document.querySelectorAll('.js-open-spot').forEach((el) => {
+      el.addEventListener('click', () => openSpotCheck(JSON.parse(el.dataset.card)));
+    });
+
+    document.getElementById('random-spot-btn')?.addEventListener('click', () => {
+      const tokens = Array.from(document.querySelectorAll('.staff-chip'));
+      const checked = tokens.filter((t) => t.dataset.bucket === 'on_floor' || t.dataset.bucket === 'late');
+      const pool = checked.length ? checked : tokens;
+      if (!pool.length) return;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      tokens.forEach((t) => t.classList.remove('spot-flash'));
+      pick.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      pick.classList.add('spot-flash');
+      setTimeout(() => openSpotCheck(JSON.parse(pick.dataset.card)), 280);
+    });
+
+    function hrConfetti() {
+      const canvas = document.getElementById('hr-confetti');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#0070b8', '#0d8a3e', '#f5c000', '#db3b48', '#2f96e2'];
+      const pieces = Array.from({ length: 100 }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 260,
+        y: 120,
+        vx: (Math.random() - 0.5) * 14,
+        vy: Math.random() * -8 - 2,
+        s: Math.random() * 8 + 4,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        r: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.22,
+        life: 1,
+      }));
+      const tick = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        for (const p of pieces) {
+          p.vy += 0.26; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life -= 0.012;
+          if (p.life > 0) {
+            alive = true;
+            ctx.save(); ctx.globalAlpha = p.life; ctx.translate(p.x, p.y); ctx.rotate(p.r);
+            ctx.fillStyle = p.c; ctx.fillRect(-p.s/2, -p.s/2, p.s, p.s*0.6); ctx.restore();
+          }
+        }
+        if (alive) requestAnimationFrame(tick); else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      };
+      requestAnimationFrame(tick);
+    }
+    document.getElementById('celebrate-btn')?.addEventListener('click', hrConfetti);
+
+    sdClose?.addEventListener('click', () => sd.close());
+    if (sd && !('closedBy' in HTMLDialogElement.prototype)) {
+      const outR = (e) => {
+        const r = sd.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pOutR = false;
+      sd.addEventListener('pointerdown', (e) => { pOutR = outR(e); });
+      sd.addEventListener('pointerup', (e) => { if (pOutR && outR(e)) sd.close(); });
+    }
+  </script>
+      </main>
+
+      <footer class="app-footer">
+        <div>Powered by <strong>Sokha HR Company</strong> &mdash; Daily HR Dashboard (Khmer / English)</div>
+        <div style="display:flex; gap:1rem;">
+          <a href="./dashboard.html/export-xlsx">Export Excel</a>
+          <a href="./dashboard.html/export-csv">Export CSV</a>
+          <a href="./dashboard.html/print" target="_blank" rel="noopener">Print Report</a>
+          <a href="#demo-backend">KPI Targets</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="./js/hr-system.js"></script>
+  <style>
+  .gh-demo-bar {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9998;
+    background: rgba(20, 44, 80, 0.94);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .gh-demo-bar .tag {
+    background: #f5c000;
+    color: #142c50;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .gh-demo-bar a {
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 2px 6px;
+    border-radius: 999px;
+  }
+  .gh-demo-bar a:hover { background: rgba(255,255,255,0.16); color: #fff; }
+  @media (max-width: 640px) {
+    .gh-demo-bar { bottom: 8px; gap: 6px; font-size: 11px; padding: 5px 10px; }
+    .gh-demo-bar .tag { display: none; }
+  }
+</style>
+<nav class="gh-demo-bar" aria-label="GitHub Pages preview navigation">
+  <span class="tag">Preview</span>
+  <a href="./index.html">Home</a>
+  <a href="./dashboard.html">Dashboard</a>
+  <a href="./radar.html">Radar</a>
+  <a href="./scan.html">Scan</a>
+  <a href="./staff.html">Staff App</a>
+</nav>
+<script>
+  document.addEventListener('submit', function (e) {
+    if (e.target.matches('[data-demo-form]')) {
+      e.preventDefault();
+      alert('This is a static GitHub Pages preview. Run the Laravel 12 app locally (or deploy to Render / Railway / PHP hosting) for live database saving.');
+    }
+  });
+  document.addEventListener('click', function (e) {
+    const a = e.target.closest('a[href="#demo-backend"]');
+    if (a) {
+      e.preventDefault();
+      alert('Full backend module (available in the Laravel 12 source code on GitHub). Preview pages available: Dashboard, Live Office Floor (Radar), Scan Kiosk, and Staff App.');
+    }
+  });
+</script>
+</body>
+</html>
